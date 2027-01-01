@@ -1,0 +1,65 @@
+{
+  "scope": "Post hoc. Worst laser-only trajectory in blackout. One changed measurement.",
+  "motion": "turn",
+  "seed": 8,
+  "capture_ms": 6000,
+  "arrival_ms": 6083,
+  "error_injected_m": [
+    0.0,
+    6.0
+  ],
+  "original": {
+    "rmse_m": {
+      "lidar": 22.8378519437029,
+      "replay": 0.20209583571612474
+    },
+    "laser_rejections": 48,
+    "laser_prefixes": [
+      {
+        "t_ms": 6082,
+        "error_m": 4.663974078704352,
+        "processed": 38,
+        "rejected": 0
+      },
+      {
+        "t_ms": 6083,
+        "error_m": 6.160432161153635,
+        "processed": 39,
+        "rejected": 0
+      },
+      {
+        "t_ms": 12000,
+        "error_m": 52.297786784606906,
+        "processed": 87,
+        "rejected": 48
+      }
+    ]
+  },
+  "repaired": {
+    "rmse_m": {
+      "lidar": 1.0127846951902502,
+      "replay": 0.20004383745276205
+    },
+    "laser_rejections": 0,
+    "laser_prefixes": [
+      {
+        "t_ms": 6082,
+        "error_m": 4.663974078704352,
+        "processed": 38,
+        "rejected": 0
+      },
+      {
+        "t_ms": 6083,
+        "error_m": 0.14832056196398338,
+        "processed": 39,
+        "rejected": 0
+      },
+      {
+        "t_ms": 12000,
+        "error_m": 0.21962812545214228,
+        "processed": 87,
+        "rejected": 0
+      }
+    ]
+  }
+}

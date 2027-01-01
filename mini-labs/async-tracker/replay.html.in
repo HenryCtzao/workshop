@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline'">
+<title>异步雷达跟踪实验</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#192d3b;--green:#006d61;--accent:#0e947d;--muted:#556979;--paper:#f1f5f6;--line:#d8e2e6;--tint:#e9f6f1;--amber:#b45718}
+body{margin:0;background:var(--paper);font:14px/1.65 "Microsoft YaHei UI","Segoe UI",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+main{width:min(96%,1350px);margin:20px auto 30px}header,.bar,.actions,.play{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+header,.bar{justify-content:space-between}header{margin-bottom:16px}
+h1,h2,h3,p{margin:0}h1{font-size:27px}h2{font-size:17px}h3{font-size:15px}
+.kicker,.chip{font-size:11px;letter-spacing:.13em;color:var(--green);font-weight:700}.chip{padding:3px 8px;background:var(--tint);border-radius:5px;letter-spacing:.03em;font-size:12px}
+p,small{font-size:13px;color:var(--muted)}button,select{border:1px solid #c4d2d8;background:white;color:var(--ink);font:inherit;border-radius:7px;padding:6px 11px;cursor:pointer;max-width:100%}
+button:hover,select:hover{border-color:var(--green)}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #f6a459}button.on{background:var(--green);color:white;border-color:var(--green)}
+.deck{display:grid;grid-template-columns:1.25fr 1fr 1fr 1.4fr;gap:0;background:#182e3a;color:white;border-radius:12px;margin-bottom:14px;padding:15px 4px}
+.deck>div{padding:0 22px}.deck>div+div{border-left:1px solid #395464}.deck b{display:block;font:600 25px/1.4 "Segoe UI",sans-serif}
+.deck small{color:#c1d2dc;font-size:12px}.deck div:nth-child(3) b{color:#86f7c9}
+.layout{display:grid;gap:14px;grid-template-columns:minmax(0,1.86fr) minmax(363px,1fr);align-items:start}
+.card{background:white;border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}.column{display:grid;gap:14px;min-width:0}
+.plate{background:#122c38;border-radius:8px;margin:11px 0;overflow:hidden}
+canvas{display:block;width:100%;height:auto}#road{background:#112b38}#series{cursor:crosshair}input[type=range]{flex:1;min-width:120px;accent-color:var(--green);cursor:pointer}
+.play{flex-wrap:nowrap}.play output{min-width:66px;text-align:right;font:600 16px Consolas,monospace}
+.play button{min-width:38px}.actionbar{margin-top:9px}#incident{color:#94501a;border-color:#e8c3a1}.rowstatus{display:flex;flex-wrap:wrap;gap:14px}
+.rowstatus span{font-size:12px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:9px 0}
+th,td{font-weight:400;border-bottom:1px solid #e4eaee;text-align:right;padding:7px 5px;white-space:nowrap}
+td:first-child,th:first-child{text-align:left}th{color:var(--muted);font-size:12px}
+td button{border:none;padding:3px 4px;background:transparent;border-radius:4px;font-size:13px}
+tr.active{background:#edf8f4;color:var(--green)}tr.active td:first-child,tr.active button{font-weight:700;color:var(--green)}
+.swatch{display:inline-block;margin-right:7px;border-radius:50%;width:9px;height:9px}
+.note{margin-top:9px;font-size:13px;background:#eff5f5;border-radius:6px;padding:10px 13px;color:#37515d}
+#frame{font:600 13px Consolas,monospace}.segment{padding:4px;background:#f0f4f7;border-radius:8px}.segment button{font-size:12px;padding:5px 9px;border:none}
+.scroll{overflow-x:auto;min-width:0}#overview{margin-top:14px}.fine{margin-top:12px;font-size:12px;color:#667b88}.summary{color:var(--green);font-weight:600}
+@media(max-width:1050px){.layout{grid-template-columns:1fr}.column{grid-template-columns:1fr 1fr}.deck>div{padding:0 13px}.deck b{font-size:21px}}
+@media(max-width:700px){main{width:94%;margin:14px auto}h1{font-size:22px}h2{font-size:16px}.deck{grid-template-columns:1fr 1fr;gap:11px 0;padding:10px 0}.deck>div:nth-child(3){border-left:none}.column{grid-template-columns:1fr}.card{padding:11px}.deck b{font-size:19px}.deck small{font-size:11px}.deck>div{padding:0 10px}select,button{font-size:13px}select{width:100%}.play{gap:4px}.play button{padding:6px}.play input{min-width:60px}.play output{font-size:14px;min-width:56px}.segment{gap:4px;display:grid;width:100%;grid-template-columns:1fr 1fr}td,th{padding:6px 4px}.actions{gap:7px}#series{min-height:123px}.rowstatus{gap:7px}.swatch{margin-right:5px}#overview .scroll:before{content:"左右滑动查看各项指标";font-size:12px;color:var(--muted)}#overview td:first-child,#overview th:first-child{position:sticky;left:0;background:#fff;box-shadow:2px 0 2px #d8e2e680}#overview .active td:first-child{background:#edf8f4}}
+</style></head>
+<body><main>
+<header><div><div class="kicker">PERCEPTION LAB　/　ASYNCHRONOUS TRACKING</div>
+<h1>异步雷达跟踪实验</h1>
+<p>激光雷达与毫米波雷达　固定传感器 · 单目标仿真 · C++17</p></div>
+<span class="chip">离线回放　合成数据</span></header>
+<div class="deck">
+<div><small>主试验 · 轨迹 / 计分时刻</small><b id="n"></b></div>
+<div><small>按到达时间融合　RMSE</small><b id="baseline"></b></div>
+<div><small>按采样时间重放并门控</small><b id="best"></b></div>
+<div><small>误差降低量 · 95% 配对区间</small><b id="bounds"></b></div>
+</div>
+<div class="layout">
+<section class="card">
+<div class="bar"><h2>短时失联回放</h2><select id="scene" aria-label="选择仿真序列"></select></div>
+<div class="plate"><canvas id="road" width="1000" height="430" aria-label="参考轨迹与各方法的实时估计"></canvas></div>
+<div class="play"><button id="back" title="后退 50 毫秒" aria-label="后退一帧">−</button><button id="fwd" title="前进 50 毫秒" aria-label="前进一帧">+</button><input id="clock" type="range" min="0" max="240" step="1" value="116" aria-label="回放时间"><output id="stamp"></output></div>
+<div class="bar actionbar"><div class="actions"><button id="blackout">定位激光失联</button><button id="incident">下一次异常到达</button></div><span class="chip" id="phase"></span></div>
+<div style="margin-top:15px" class="bar"><h3>位置误差随时间变化</h3><small>点击曲线可跳转　浅橙区域为激光失联</small></div>
+<canvas id="series" width="1000" height="237" aria-label="位置误差折线图"></canvas>
+<div class="rowstatus"><span>0 至 1 s 为预热期</span><span>失联区间按采样时刻标出</span><span>曲线为事后全程对照</span></div>
+</section>
+<div class="column">
+<section class="card"><div class="bar"><h2>同一时刻的五种估计</h2><span id="frame"></span></div>
+<p>点选方法，查看当前误差与本条轨迹的整体表现。</p>
+<div class="scroll"><table><thead><tr><th>方法</th><th>当前误差</th><th>轨迹 RMSE</th></tr></thead><tbody id="instant"></tbody></table></div>
+<p class="note" id="logic"></p></section>
+<section class="card"><div class="bar"><h2>最近到达的测量</h2><span class="chip" id="count"></span></div>
+<div class="scroll"><table><thead><tr><th>传感器</th><th>采样 / s</th><th>到达 / s</th><th>延迟 / ms</th></tr></thead><tbody id="events"></tbody></table></div>
+<p>星号表示模拟器注入的异常。滤波器看不到该标签。重放只使用已经到达的观测，也不会回改此前发布的位置。</p></section>
+</div>
+</div>
+<section class="card" id="overview"><div class="bar"><h2>完整试验对照</h2><div class="segment actions" id="choices"></div></div>
+<p id="condition"></p>
+<div class="scroll"><table><thead><tr><th>方法</th><th>位置 RMSE / m</th><th>速度 RMSE / (m/s)</th><th>误差 &gt; 2 m</th><th>95% 椭圆覆盖率</th><th>最差轨迹 RMSE / m</th><th>平均重复更新次数</th></tr></thead><tbody id="summary"></tbody></table></div>
+<p id="assessment" class="note"></p>
+</section>
+<section class="card" style="margin-top:14px"><div class="bar"><h2>失联恢复后的异常点　事后个案复核</h2><button id="posthoc">回到异常点到达后的第一帧</button></div><p id="cause"></p></section>
+<p class="fine">每种条件模拟 3 种运动，各 60 个随机种子。各轨迹先单独计算 RMSE，再等权平均。大图只展示主试验的 5 个例子，坐标显示精度为 0.0001 m。整体统计使用未舍入值。全部结果用于模型与时间对齐研究，不代表实车性能。</p>
+</main>
+<script>
+'use strict';
+const D=/*STUDY*/null;
+const $=id=>document.getElementById(id), R=D.results;
+const methods={lidar:['仅激光雷达','#b16c2a','激光传感器暂停采样时，只能按上一次的速度外推。目标减速转向时，预测误差可能累积。'],
+arrival:['到达时间','#cc4a55','把数据到达时刻视为采样时刻。目标在传输期间仍会移动，延迟可能令估计位置落后。'],
+drop:['丢弃乱序包','#4375cc','采用真实采样时刻，但迟于更新进度才到达的旧包会被丢弃。计算量较小，也会损失信息。'],
+plain:['重放无门控','#905ecc','按采样时间插回最近 250 ms 的迟到数据，重新计算后续估计。异常测量仍会直接影响更新。'],
+replay:['重放并门控','#038677','把迟到的包插回最近 250 ms 的历史，再按顺序更新。用归一化新息平方拒绝偏差过大的观测。']};
+const cases={straight:'匀速直行',wrap:'穿越方位角边界',turn:'减速转弯'};
+const modes={synchronous:'无延迟',delay:'传输延迟',spike:'延迟与异常',blackout:'叠加激光失联'};
+const keys=Object.keys(methods), fmt=(v,k=3)=>v.toFixed(k), metre=v=>fmt(v)+' m',pct=v=>fmt(100*v,2)+'%';
+const overall=R.scenarios.blackout, pair=R.primary;
+$('n').textContent=R.episodes_per_condition+' / '+(R.episodes_per_condition*R.ticks_per_episode).toLocaleString('en');
+$('baseline').textContent=metre(overall.arrival.mean.position_rmse_m);
+$('best').textContent=metre(overall.replay.mean.position_rmse_m);
+$('bounds').textContent=pair.percentile95_m.map(v=>fmt(v)).join(' – ')+' m';
+let focus='replay', source, errors, totals, part='blackout';
+function distance(a,b){return Math.hypot(a[0]-b[0],a[1]-b[1])}
+function row(target,fields,active=false){
+ let tr=document.createElement('tr');
+ for(const x of fields){const cell=document.createElement('td');cell.append(x);tr.append(cell)}
+ tr.classList.toggle('active',active);$(target).append(tr)
+}
+function legend(k,interactive){
+ let node=document.createElement(interactive?'button':'span'),dot=document.createElement('i');
+ dot.className='swatch';dot.style.background=methods[k][1];node.append(dot,methods[k][0]);
+ if(interactive){node.setAttribute('aria-pressed',String(k===focus));node.onclick=()=>{focus=k;draw();summary()}}
+ return node;
+}
+for(const [i,c] of D.examples.entries()){
+ const item=document.createElement('option');item.value=i;
+ item.textContent=cases[c.motion]+' · 种子 '+c.seed+(i===4?' · 仅激光误差最大':c.seed?' · 重放误差最大':'');
+ $('scene').append(item);
+}
+for(const [k,n] of Object.entries(modes)){
+ const b=document.createElement('button');b.textContent=n;b.value=k;
+ b.onclick=()=>{part=k;summary()};$('choices').append(b)
+}
+function summary(){
+ const c=R.scenarios[part];$('summary').replaceChildren();
+ for(const b of $('choices').children){b.classList.toggle('on',b.value===part);b.setAttribute('aria-pressed',String(b.value===part))}
+ for(const k of keys){
+  const z=c[k],s=z.mean;
+  row('summary',[legend(k,false),fmt(s.position_rmse_m),fmt(s.velocity_rmse_mps),pct(s.fraction_over_2m),pct(s.ellipse95_coverage),fmt(z.worst_rmse_m),fmt(s.recomputed,1)],k===focus)
+ }
+ $('condition').textContent=modes[part]+'下，180 条轨迹等权平均。切换此表不影响上方主试验的回放。';
+ const tips={synchronous:'零延迟下，三种带门控的双传感器方法在每个时刻产生相同估计。此时无须补偿消息迟到。',
+ delay:'只有时延、没有注入异常时，重放无门控的平均误差略低。门控可能误拒正常的测量。',
+ spike:'异常值会破坏无门控的更新。门控只使用预测误差及协方差，不读取模拟器的异常标记。',
+ blackout:'将同一种子下三种运动一起配对重采样 '+pair.resamples+' 次，按到达时间融合减重放并门控的平均位置 RMSE 差为 '+metre(pair.observed_m)+'。此区间只描述本仿真的种子差异。'};
+ $('assessment').textContent=tips[part]
+}
+function choose(){
+ source=D.examples[+$('scene').value];errors={};totals={};
+ for(const key of keys){
+  const e=source.tracks[key].map((p,i)=>distance(p,source.truth[i]));
+  errors[key]=e;totals[key]=Math.sqrt(e.slice(20).reduce((s,v)=>s+v*v,0)/(e.length-20))
+ }
+ draw();
+}
+function pathLine(c,points,col,w,dash=[]){
+ c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.setLineDash(dash);
+ points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();c.setLineDash([])
+}
+function spot(c,x,y,r,color){
+ c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=color;c.fill();c.strokeStyle='#f8fffe';c.lineWidth=1.5;c.stroke()
+}
+function road(i){
+ const p=$('road'),c=p.getContext('2d'),estimate=source.tracks[focus],ref=source.truth;
+ const primary=methods[focus][1];
+ c.fillStyle='#102b37';c.fillRect(0,0,p.width,p.height);c.textAlign='left';
+ const all=[...estimate,...ref],xs=all.map(a=>a[0]),ys=all.map(a=>a[1]),lo=Math.min(...xs),hi=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+ const s=Math.min(520/Math.max(5,hi-lo),282/Math.max(5,y1-y0));
+ const project=([x,y])=>[307+(x-(lo+hi)/2)*s,227-(y-(y0+y1)/2)*s];
+ c.save();c.beginPath();c.rect(20,55,579,339);c.clip();
+ for(let x=Math.floor(lo/5)*5-150;x<hi+155;x+=5)pathLine(c,[project([x,y0-160]),project([x,y1+160])],'#234350',1);
+ for(let y=Math.floor(y0/5)*5-150;y<y1+155;y+=5)pathLine(c,[project([lo-160,y]),project([hi+160,y])],'#234350',1);
+ pathLine(c,ref.map(project),'#73919e',2,[8,8]);pathLine(c,ref.slice(0,i+1).map(project),'#e9f5f7',2.8);
+ pathLine(c,estimate.slice(0,i+1).map(project),primary,5);
+ spot(c,...project(ref[i]),8,'#fff');spot(c,...project(estimate[i]),6.5,primary);c.restore();
+ pathLine(c,[[617,22],[617,408]],'#38505c',1);
+ c.font='bold 21px Microsoft YaHei';c.fillStyle='#f1f9fa';c.fillText('全程轨迹',24,36);c.fillText('相对真实位置的偏差',643,36);
+ c.font='18px Microsoft YaHei';c.fillStyle='#b5cbd4';c.fillText('每格 5 m    白色为参考轨迹',156,35);c.fillText('x 向右，y 向上',24,413);
+ c.fillStyle='#ccebdd';c.fillText('当前方法　'+methods[focus][0],340,412);
+ const z=ref[i],d=Math.max(.5,Math.ceil(2.15*Math.max(...keys.map(k=>errors[k][i])))/2);
+ for(const r of [67,134]){c.beginPath();c.arc(810,221,r,0,Math.PI*2);c.strokeStyle='#466774';c.lineWidth=1.6;c.stroke()}
+ pathLine(c,[[656,221],[964,221]],'#446573',1);
+ pathLine(c,[[810,70],[810,373]],'#446573',1);
+ spot(c,810,221,4,'white');
+ for(const k of [...keys.filter(k=>k!==focus),focus]){
+  const xy=source.tracks[k][i],x=810+134*(xy[0]-z[0])/d,y=221-134*(xy[1]-z[1])/d;
+  if(k===focus)pathLine(c,[[810,221],[x,y]],'#f2f8ff',2,[3,3]);
+  spot(c,x,y,k===focus?9:5.2,methods[k][1])
+ }
+ c.fillStyle='#c7e0e7';c.fillText('外圈 '+fmt(d,1)+' m',657,411);c.fillText('误差 '+metre(errors[focus][i]),829,411);
+}
+function series(i){
+ const p=$('series'),c=p.getContext('2d'),a=66,w=905,y=193,h=172;
+ c.clearRect(0,0,p.width,p.height);
+ const peak=Math.max(...keys.map(k=>Math.max(...errors[k]))),height=Math.max(.5,Math.ceil(peak*2)/2);
+ const u=j=>a+w*j/240,v=e=>y-h*e/height;
+ c.fillStyle='#eef3f5';c.fillRect(a,21,w/12,h);
+ for(const [f,t] of [[80,120],[180,200]]){c.fillStyle='#fff0dd';c.fillRect(u(f),21,u(t)-u(f),h)}
+ c.fillStyle='#4a6671';c.font='19px Segoe UI';c.textAlign='right';
+ for(let m=0;m<=4;++m){
+  const level=height*m/4;pathLine(c,[[a,v(level)],[a+w,v(level)]],'#d6e2e5',1);
+  c.fillText(fmt(level,2),55,v(level)+6)
+ }
+ c.textAlign='center';for(let j=0;j<=12;j+=2)c.fillText(j+' s',u(j*20),219);
+ for(const k of [...keys.filter(k=>k!==focus),focus]){
+  c.globalAlpha=k===focus?1:.55;pathLine(c,errors[k].map((e,j)=>[u(j),v(e)]),methods[k][1],k===focus?3.8:1.9);
+ }
+ c.globalAlpha=1;pathLine(c,[[u(i),12],[u(i),195]],'#122b35',1.8,[4,3]);spot(c,u(i),v(errors[focus][i]),6,methods[focus][1])
+}
+function draw(){
+ const i=+$('clock').value,ms=i*50;
+ $('stamp').textContent=fmt(ms/1000,2)+' s';$('frame').textContent='t = '+ms+' ms';
+ const lost=(ms>=4000&&ms<6000)||(ms>=9000&&ms<10000);
+ $('phase').textContent=lost?'激光失联':ms<1000?'预热阶段':'正常采样';
+ $('instant').replaceChildren();
+ for(const k of keys)row('instant',[legend(k,true),metre(errors[k][i]),metre(totals[k])],focus===k);
+ $('logic').textContent=methods[focus][2];
+ const received=source.events.filter(z=>z[2]<=ms);
+ $('events').replaceChildren();$('count').textContent='已到达 '+received.length+' 包';
+ for(const pkt of received.slice(-4).reverse()){
+  row('events',[(pkt[0]==='L'?'激光':'毫米波')+(pkt[5]?' *':''),fmt(pkt[1]/1000),fmt(pkt[2]/1000),String(pkt[2]-pkt[1])])
+ }
+ road(i);series(i)
+}
+function go(k){$('clock').value=Math.min(240,Math.max(0,Math.round(k)));draw()}
+$('clock').oninput=draw;
+$('scene').onchange=choose;
+$('back').onclick=()=>go(+$('clock').value-1);$('fwd').onclick=()=>go(+$('clock').value+1);
+$('blackout').onclick=()=>go(+$('clock').value>=80&&+$('clock').value<180?180:80);
+$('incident').onclick=()=>{
+ const bad=source.events.filter(e=>e[5]);
+ const found=bad.find(e=>e[2]>50*Number($('clock').value))||bad[0];
+ if(found)go(Math.ceil(found[2]/50))
+};
+$('series').onclick=event=>{let r=$('series').getBoundingClientRect();go(((event.clientX-r.left)*1000/r.width-66)*240/905)};
+$('scene').value='2';choose();summary();
+const z=D.audit;
+$('cause').textContent='第 '+z.seed+' 号种子的减速转弯序列中，激光刚恢复时测到一个横向偏差 6 m 的点。仅激光方法接受该点后，累计拒绝了 '+z.original.laser_rejections+' 次观测。只将这一包换回同噪声、同时延的正常读数，单条轨迹的位置 RMSE 从 '+metre(z.original.rmse_m.lidar)+' 降至 '+metre(z.repaired.rmse_m.lidar)+'。该案例从结果中选出，不能代表整体发生率。';
+$('posthoc').onclick=()=>{$('scene').value='4';focus='lidar';$('clock').value='122';choose();summary();$('road').scrollIntoView({block:'center'})};
+</script></body></html>

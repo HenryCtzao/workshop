@@ -60,6 +60,8 @@ def gallery(data):
              for p in f['predictions'] if 'match' in p]
     def error(t,k='central'):
         return abs(t[2][k]-t[2]['truth'])
+    if not items:
+        return set()
     target = np.median([error(t) for t in items])
     used = set()
     for key in [error, lambda t:error(t,'whole'), lambda t:error(t,'yaw')-error(t),
