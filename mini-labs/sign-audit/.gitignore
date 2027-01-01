@@ -1,0 +1,10 @@
+local/
+__pycache__/
+.pytest_cache/
+*.zip
+*.npy
+*.npz
+*.pt
+*.onnx
+*.tmp
+*.html.out

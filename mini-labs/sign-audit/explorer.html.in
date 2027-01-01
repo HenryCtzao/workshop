@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>交通标志识别 · 邻帧与置信度审计</title>
+<style>
+*{box-sizing:border-box}body{--ink:#142435;--sub:#55687a;--green:#006955;--bg:#f2f5f6;--line:#dce3e7;--rust:#ac481b;font:14px/1.65 system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);margin:0;font-variant-numeric:tabular-nums}
+header{background:#122839;color:white;border-bottom:4px solid #56cfb0}main,.head{width:min(1180px,94%);margin:auto;padding:20px 0}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(22px,3.6vw,32px);line-height:1.35;letter-spacing:.01em}h2{font-size:18px}h3{font-size:15px}
+p,.quiet,small{color:var(--sub)}p{margin-top:6px}small{font-size:12.5px}.head p{color:#d5e7ee;max-width:820px}strong{font-weight:650}
+.kicker{font:600 12px/1.7 monospace;letter-spacing:.14em;color:#78d8bf;margin-bottom:8px}
+.flex,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.between{justify-content:space-between}
+.panel,.stat{background:white;border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}.stat{padding:14px 17px}
+nav{gap:12px 21px;padding-bottom:16px}label{display:flex;align-items:center;gap:7px;color:var(--sub);font-size:13px}
+select,button{font:inherit;color:var(--ink);border:1px solid #c8d4da;background:#fff;padding:7px 11px;border-radius:7px;cursor:pointer}
+button:hover{background:#e5f5ef}button:focus-visible,select:focus-visible{outline:3px solid #03826f}
+.stats,.dual{display:grid;gap:14px;margin-bottom:14px}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.dual{grid-template-columns:1.07fr 1fr}
+.n{font-size:clamp(21px,2.65vw,31px);font-weight:650;line-height:1.4;color:var(--green)}.rust{color:var(--rust)}
+.scroll{overflow-x:auto;margin:10px 0}table{border-collapse:collapse;width:100%;text-align:right;font-size:13px;white-space:nowrap}
+th,td{padding:8px 7px;border-bottom:1px solid #e5ebee}th:first-child,td:first-child{text-align:left}th{background:#f4f7f8;color:var(--sub);font-weight:550}
+tr.picked td{background:#e3f4ee;color:#005544}tbody tr:hover td{background:#eef4f7}
+.pill{font-size:12px;color:var(--green);background:#def3eb;padding:3px 9px;border-radius:30px}
+.legend{font-size:12px;gap:15px;color:#4c6273}.legend i{display:inline-block;width:9px;height:9px;margin-right:5px;border-radius:2px}
+#plot{margin-top:6px}svg{display:block;width:100%;max-height:233px}svg text{fill:#41576b;font:13px system-ui,sans-serif}
+#summary{background:#edf7f4;border-left:3px solid #047866;padding:10px 12px;margin-top:9px;color:#244d45}
+footer{padding:6px 0 15px;font-size:13px}a{color:var(--green)}.foot{max-width:1020px}
+@media(max-width:910px){.dual,.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.dual{grid-template-columns:1fr}}
+@media(max-width:540px){main,.head{width:94%}.head{padding:17px 5px}.stat,.panel{padding:12px}.stats,.dual{gap:9px}.stat small{font-size:12px}.stats{gap:7px}nav{display:grid;grid-template-columns:1fr 1fr;gap:8px}label{justify-content:space-between;font-size:12px}select{max-width:110px;padding:7px}th,td{font-size:12px;padding:7px 5px}}
+</style>
+<header><div class="head"><div class="kicker">GTSRB　/　43 CLASSES　·　12 RUNS</div>
+<h1>同一块路牌的相邻帧，会让验证分数提高多少？</h1>
+<p>把 1,566 个探测帧固定下来，仅用同类邻帧替换训练集中的等量图片。对比序列隔离与邻帧混入，再看官方测试集上的表现。</p></div></header>
+<main><nav aria-label="切换模型与评价条件">
+<label>网络<select id="model"><option value="plain">基础 CNN</option><option value="se">通道注意力</option></select></label>
+<label>训练集<select id="arm"><option value="isolated">序列隔离</option><option value="adjacent">混入邻帧</option></select></label>
+<label>测试条件<select id="condition"><option value="test">原图</option><option value="blur">模拟模糊</option></select></label>
+<label>统计<select id="seed"><option value="all">三次均值</option><option>42</option><option>43</option><option>44</option></select></label>
+</nav><section class="stats" id="stats" aria-live="polite"></section>
+<div class="dual">
+<section class="panel">
+<div class="flex between"><h2>同一批探测帧</h2><span class="pill">按 261 条序列配对</span></div>
+<p>每次固定探测帧、类别分布和训练预算。下表比较同一网络的两种划分，差值单位为百分点。</p>
+<div class="scroll"><table><thead><tr><th>种子</th><th>隔离</th><th>邻帧</th><th>差值</th><th>95% 区间</th></tr></thead><tbody id="pairs"></tbody></table></div>
+<p id="contrast"></p><small>每个种子按完整序列重抽 2,000 次。替换也会影响训练多样性，差值不能全归因于相邻帧相似性。</small></section>
+<section class="panel"><div class="flex between"><h2>官方测试集</h2><span class="pill">12,630 张 · 43 类</span></div>
+<p>绿色行对应当前选择。官方全量含 8 张重图，切换条件可看模糊的影响。</p>
+<div class="scroll"><table><thead><tr><th>网络与训练集</th><th>探测准确率</th><th>测试准确率</th><th>宏 F1</th></tr></thead><tbody id="methods"></tbody></table></div>
+<small>关注泛化时优先看序列隔离组。邻帧只从训练档案中抽取，官方训练和测试档案中存在 8 张重图，详见下表。探测集与官方测试集构成不同。</small></section>
+</div><section class="panel" style="margin-bottom:14px">
+<div class="flex between"><h2>官方训练集和测试集有 8 张完全相同的图片</h2><span class="pill">原始 PPM 文件逐字节核对</span></div>
+<p>8 张都来自第 14 类的同一条训练序列。下表对所有模型剔除相同的 8 张图片。再排除整个第 14 类可作对照，但会改变类别构成。</p>
+<div class="scroll"><table><thead><tr><th>网络与训练集</th><th>官方全量 · 12,630</th><th>排除重图 · 12,622</th><th>排除重图后宏 F1</th><th id="outside"></th></tr></thead><tbody id="sensitivity"></tbody></table></div>
+<small id="duplicates"></small>
+</section><div class="dual">
+<section class="panel">
+<div class="flex between"><h2>温度缩放前后的可靠性</h2><div class="flex legend"><span><i style="background:#8294ac"></i>缩放前</span><span><i style="background:#007763"></i>缩放后</span></div></div>
+<p>横轴为平均置信度，纵轴为实际准确率。虚线代表二者一致，圆越大表示该区间内的预测越多。</p>
+<div id="plot"></div><p id="summary"></p>
+<small>温度仅用 3,990 张独立校准图像拟合。图上按 15 个等宽区间合并所选运行，指标卡显示各次 ECE 的均值。缩放不改变最大分数对应的类别。</small>
+</section>
+<section class="panel"><div class="flex between"><h2>哪些类别受模糊影响大？</h2><button id="more" aria-expanded="false">展开 43 类</button></div>
+<p>按原图与模糊图的召回率差排序。转错和转对统计同一张图片在两种条件间的变化，均值模式显示每次平均张数。</p>
+<div class="scroll"><table><thead><tr><th>类别 ID</th><th>张数</th><th>原图</th><th>模糊</th><th>转错</th><th>转对</th></tr></thead><tbody id="classes"></tbody></table></div>
+<small>模糊模拟使用 30×30 输入上的 5×5 高斯核，σ=1.2。类别和分箱分析仅用于排查失败情形。</small>
+</section></div>
+<footer><strong>如何理解这组结果</strong>
+<p class="foot">三次训练共用一套官方测试图，不能将它们当成三倍独立样本。置信度 0.95 只用于展示覆盖率与正确率之间的关系。实验没有验证实际行车性能。详情见 <a href="../experiment.md">实验方案</a>、<a href="../amendment.md">重图核验说明</a> 和 <a href="../README.md">复现说明</a>。</p>
+</footer></main>
+<script>
+'use strict';
+const [report,extra,audit,secondary]=/*RESULTS*/null;
+const el=id=>document.getElementById(id),rows=report.runs;
+const mean=a=>a.reduce((s,v)=>s+v,0)/a.length;
+const percentage=v=>(100*v).toFixed(2)+'%';
+const points=v=>(v>0?'+':'')+(100*v).toFixed(2);
+const names={plain:'基础',se:'注意力',isolated:'隔离',adjacent:'邻帧'};
+const cell=a=>a.map(v=>'<td>'+v+'</td>').join('');
+const tr=(pick,a)=>'<tr'+(pick?' class="picked"':'')+'>'+cell(a)+'</tr>';
+let expanded=false;
+function scatter(s,a,b){
+ const X=x=>46+378*x,Y=y=>207-185*y;
+ let parts=['<svg role="img" aria-label="置信度与准确率散点图" viewBox="0 0 452 244">'];
+ for(let i=0;i<=4;i++){
+  const n=i/4,x=X(n),y=Y(n);
+  parts.push('<path d="M46 '+y+'H424M'+x+' 22V207" fill="none" stroke="#e4e9ee"/>',
+   '<text x="38" y="'+(y+4)+'" text-anchor="end">'+i*25+'%</text>',
+   '<text x="'+x+'" y="228" text-anchor="middle">'+i*25+'%</text>');
+ }
+ parts.push('<path d="M46 207L424 22" stroke="#596c81" stroke-dasharray="5 5"/>');
+ for(let k of [a,b])for(let i=0;i<15;i++){
+  let n=0,c=0,p=0;
+  for(let r of s){let v=r.bins[k][i];n+=v[0];c+=v[1];p+=v[2]}
+  if(!n)continue;
+  let name=k===a?'缩放前':'缩放后';
+  parts.push('<circle fill="'+(k===a?'#8294ac':'#007763')+'" fill-opacity=".72" stroke="white" cx="'+X(p/n)+'" cy="'+Y(c/n)+'" r="'+(3+8*Math.sqrt(n/(12630*s.length)))+'"><title>'+name+' · '+n+' 条预测 · 置信度 '+percentage(p/n)+' · 正确率 '+percentage(c/n)+'</title></circle>');
+ }
+ el('plot').innerHTML=parts.join('')+'</svg>';
+}
+function render(){
+ const m=el('model').value,a=el('arm').value,c=el('condition').value,t=c==='test'?'scaled':'scaled_blur',seed=el('seed').value;
+ const seedOK=r=>seed==='all'||+seed===r.seed;
+ const chosen=r=>seedOK(r)&&r.method===m&&r.arm===a;
+ const runs=rows.filter(chosen),slices=extra.filter(chosen),avg=(category,key,rs=runs)=>mean(rs.map(r=>r[category][key]));
+ const card=(title,num,detail)=>'<article class="stat"><small>'+title+'</small><div class="n">'+num+'</div><small>'+detail+'</small></article>';
+ el('stats').innerHTML=card('官方测试准确率',percentage(avg(c,'accuracy')),'宏 F1　'+avg(c,'macro_f1').toFixed(4))+
+ card('温度缩放后 ECE',percentage(avg(t,'ece')),'缩放前　'+percentage(avg(c,'ece')))+
+ card('置信度 ≥ 0.95 的覆盖率',percentage(avg(t,'coverage')),'缩放后 · 占全部测试图')+
+ card('保留样本准确率',percentage(avg(t,'accuracy_kept')),'仅在达到阈值的样本上计算');
+ let pairs=report.probe_differences.filter(r=>r.method===m);
+ el('pairs').innerHTML=pairs.map(r=>{
+  const get=arm=>rows.find(u=>u.seed===r.seed&&u.method===m&&u.arm===arm).probe.accuracy;
+  return tr(+seed===r.seed,[r.seed,percentage(get('isolated')),percentage(get('adjacent')),points(r.delta),'['+points(r.low)+', '+points(r.high)+']'])
+ }).join('');
+ const d=mean(pairs.filter(seedOK).map(r=>r.delta));
+ el('contrast').textContent=(seed==='all'?'三次平均差值':'本次差值')+'为 '+points(d)+' 个百分点。';
+ el('methods').innerHTML=report.summary.map(r=>{
+  const hold=rows.filter(x=>x.method===r.method&&x.arm===r.arm&&seedOK(x));
+  return tr(r.method===m&&r.arm===a,[names[r.method]+' · '+names[r.arm],percentage(avg('probe','accuracy',hold)),percentage(avg(c,'accuracy',hold)),avg(c,'macro_f1',hold).toFixed(4)])
+ }).join('');
+ el('outside').textContent='排除第 14 类 · '+secondary.outside_n.toLocaleString('en-US');
+ el('sensitivity').innerHTML=report.summary.map(r=>{
+  const match=x=>x.method===r.method&&x.arm===r.arm&&seedOK(x);
+  const hold=rows.filter(match),reduced=secondary.runs.filter(match);
+  const third=mean(reduced.map(q=>q.without_class14[c]/secondary.outside_n));
+  return tr(r.method===m&&r.arm===a,[names[r.method]+' · '+names[r.arm],percentage(avg(c,'accuracy',hold)),percentage(avg(c,'accuracy',reduced)),avg(c,'macro_f1',reduced).toFixed(4),percentage(third)])
+ }).join('');
+ el('duplicates').textContent='当前训练组实际用到的重图为 '+audit.membership.filter(seedOK).map(v=>'种子 '+v.seed+' 用到 '+v[a]+' 张').join('，')+'。测试档案缺少可核实的完整拍摄序列标识，剔除重图后仍不能排除相邻帧。';
+ scatter(slices,c,t);
+ let gap=avg(t,'ece')-avg(c,'ece');
+ el('summary').textContent='校准误差 ECE 变化 '+points(gap)+' 个百分点，负对数似然从 '+avg(c,'nll').toFixed(3)+' 变为 '+avg(t,'nll').toFixed(3)+'。这两项数值越低越好。';
+ let ranked=slices[0].support.map((n,i)=>{
+  let v=k=>mean(slices.map(h=>h[k][i]));
+  return {i,n,clean:v('clean')/n,blur:v('blur')/n,lost:v('lost'),back:v('recovered')}
+ }).sort((l,r)=>(r.clean-r.blur)-(l.clean-l.blur)||l.i-r.i);
+ el('classes').innerHTML=ranked.slice(0,expanded?43:7).map(v=>tr(false,['#'+String(v.i).padStart(2,'0'),v.n,percentage(v.clean),percentage(v.blur),v.lost.toFixed(seed==='all'?1:0),v.back.toFixed(seed==='all'?1:0)])).join('');
+ el('more').textContent=expanded?'收起列表':'展开 43 类';
+ el('more').setAttribute('aria-expanded',String(expanded));
+}
+el('more').onclick=()=>{expanded=!expanded;render()};
+for(let x of document.querySelectorAll('select'))x.onchange=render;
+render();
+</script></html>

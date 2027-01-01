@@ -1,0 +1,37 @@
+{
+  "train": 39209,
+  "test": 12630,
+  "unique_train": 39209,
+  "unique_test": 12630,
+  "same_input": 8,
+  "identical_source_files": 8,
+  "identical_original_rgb": 8,
+  "training_tracks": 1,
+  "class_ids": [
+    14
+  ],
+  "membership": [
+    {
+      "seed": 42,
+      "isolated": 8,
+      "adjacent": 8,
+      "probe": 0,
+      "cal": 0
+    },
+    {
+      "seed": 43,
+      "isolated": 0,
+      "adjacent": 2,
+      "probe": 2,
+      "cal": 0
+    },
+    {
+      "seed": 44,
+      "isolated": 8,
+      "adjacent": 8,
+      "probe": 0,
+      "cal": 0
+    }
+  ],
+  "common_sensitivity_n": 12622
+}
