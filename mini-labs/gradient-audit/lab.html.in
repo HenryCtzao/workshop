@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>两像素的偏移 · 数字识别实验</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#152f39;background:#f1f4f3;font:14px/1.6 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;--blue:#355778;--mint:#007963;--gray:#536774;--line:#dbe5e5}
+.wrap,main{max-width:1160px;margin:auto;width:94%}header{padding:24px 0 0;background:#102f39;color:#eef7f6}header small{letter-spacing:2px;color:#93dac6;font:600 12px ui-monospace,monospace}h1{font-size:clamp(24px,3vw,33px);letter-spacing:1px;margin:5px 0 6px}header p{color:#bfd6da;margin:0}nav,.row,.controls,.tags,.pair{display:flex;flex-wrap:wrap;align-items:center;gap:9px}nav{margin-top:17px;gap:22px}.row{justify-content:space-between}button,select{background:white;color:inherit;font:inherit;line-height:1.6;border:1px solid #c0cfd2;border-radius:7px;cursor:pointer;padding:7px 12px}button:hover{background:#ebf4ef}button[aria-pressed=true]{background:#00705f;color:white;border-color:#00705f}nav button,nav button[aria-pressed=true]{background:transparent;color:#c4d7d9;border:none;border-bottom:3px solid transparent;padding:8px 1px;border-radius:0}nav button:hover{color:white;background:transparent}nav button[aria-pressed=true]{border-color:#60e3ba;color:white;font-weight:700}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #d0742c;outline-offset:3px}main{padding:18px 0 28px}section,.card{border:1px solid var(--line);border-radius:12px;background:white;padding:18px;min-width:0}.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;margin:14px 0}.grid.equal{grid-template-columns:1fr 1fr}.controls{gap:10px 18px}label{display:flex;gap:8px;align-items:center}.strip{margin:15px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.card{padding:14px 17px}.card small,.hint,footer{color:var(--gray);font-size:13px}.big{font-size:27px;font-weight:690;line-height:1.4;margin:4px 0}b.green,.green{color:var(--mint)}h2{font-size:17px;margin:0 0 9px}h3{font-size:14px;margin:4px 0}p{margin:7px 0}p:last-child{margin-bottom:0}.hint{line-height:1.75}.key{display:inline-block;width:12px;height:10px;border-radius:2px;margin:0 6px 0 8px;background:var(--blue)}.key.alt{background:var(--mint)}.compare{display:grid;grid-template-columns:59px 1fr 58px;align-items:center;gap:3px 10px;margin:10px 0;padding:5px 9px;border:1px solid transparent;border-radius:9px}.compare.on{background:#f3faf7;border-color:#bfd8ce}.compare span:first-child{grid-row:span 2}.bar{height:11px;border-radius:3px;background:#edf2f4;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue)}.bar i.alt{background:var(--mint)}.right{text-align:right}.sm{font-size:12px}.classes{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:14px 0}.tile{text-align:center;padding:6px 2px;border-radius:6px;background:#eef5f2}.tile b{font-size:20px}.table{overflow:auto}table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap}td,th{padding:7px;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left}th{color:var(--gray);font-size:12px}tr:last-child td{border:none}.draw{display:grid;grid-template-columns:1.03fr 1.25fr;gap:16px;margin-top:14px}.canvases{display:grid;grid-template-columns:1fr .65fr;gap:14px;align-items:center;text-align:center}canvas{width:100%;aspect-ratio:1;background:#091d27;border-radius:9px;display:block;margin:6px auto}#ink{touch-action:none;cursor:crosshair}#view{image-rendering:pixelated}label.range{display:grid;grid-template-columns:65px 1fr 44px}input[type=range]{width:100%;accent-color:var(--mint)}.pred{display:grid;grid-template-columns:48px 1fr 61px;align-items:center;gap:10px;padding:4px 0}.pred span:first-child{font-size:19px;text-align:center}.pred .bar{height:13px}.tag{padding:4px 9px;color:#006657;border:1px solid #c3ded8;background:#f0f9f5;border-radius:6px;font-size:13px}footer{padding:7px 0 0}summary{cursor:pointer;font-weight:600}details{margin-top:15px}.math{background:#102f39;color:#d6faf1;border-radius:8px;padding:15px;font:14px/1.9 ui-monospace,monospace;overflow-wrap:anywhere;margin:12px 0} [hidden]{display:none!important}
+@media(max-width:780px){.grid,.grid.equal,.draw{grid-template-columns:1fr}.strip{gap:6px}.card{padding:10px 9px}.big{font-size:21px}.card small{font-size:12px}.compare{gap:3px 6px;padding:4px}.wrap,main{width:93%}section{padding:14px}nav{gap:15px}.controls{gap:9px 13px}.canvases{max-width:500px;margin:auto}}@media(max-width:510px){.big{font-size:clamp(17px,4.5vw,23px)}.card{padding:9px 7px}.strip{grid-template-columns:1fr 1fr}.card:last-child{grid-column:span 2}.card:last-child .big{display:inline;margin-right:10px}.card:last-child small{display:block}nav{gap:12px}nav button{font-size:13px}td,th{padding:6px 4px}label{font-size:13px}button,select{padding:6px 8px}.tile{font-size:11px}.controls label{flex-wrap:wrap}.classes{gap:4px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<header><div class="wrap"><small>NUMPY &nbsp; / &nbsp; MNIST &nbsp; • &nbsp; 28 × 28</small>
+<h1>数字平移两像素，还认得吗？</h1><p>固定训练预算，比较常规训练与水平平移增强。在训练时增加左右偏移，对上下偏移也有帮助吗？</p>
+<nav aria-label="查看内容"><button aria-pressed="true" data-pane="test">实验结果</button>
+<button data-pane="live" aria-pressed="false">手写试一试</button>
+<button data-pane="grad" aria-pressed="false">梯度核验</button></nav></div></header>
+<main><div class="controls" id="controls"><label>优化器 <select id="method"><option value="adam">Adam</option><option value="sgd">SGD</option></select></label>
+<label class="testOnly">图像条件 <select id="condition"><option value="clean">原图</option><option value="right" selected>右移 2 px</option><option value="left">左移 2 px</option><option value="down">下移 2 px</option></select></label>
+<label class="testOnly">训练种子 <select id="seed"><option value="-1">8 次均值</option></select></label>
+<span class="tag testOnly">官方测试集 · 10,000 张</span></div>
+<div id="test"><div id="numbers" class="strip" aria-live="polite"></div>
+<div class="grid">
+<section><div class="row"><h2>不同方向的识别准确率</h2><span class="hint"><i class="key"></i>原图训练 <i class="key alt"></i>水平增强</span></div><div id="bars"></div><p class="hint">横条从 0% 起算，满格为 100%。只在训练时随机左右移动 0 至 2 像素，移出画面的部分裁掉，空白处补零。</p></section>
+<section><h2>哪些数字最受影响？</h2><p class="hint">相同测试样本上，增强相对原图训练的准确率变化，单位为百分点。</p><div id="classes" class="classes"></div><p id="classNote"></p><p id="note" class="hint"></p></section></div>
+<section><div class="row"><h2>配对结果</h2><span class="hint">增强挽回了多少，又错了多少</span></div><div class="table"><table><thead><tr><th>种子</th><th>原图训练</th><th>水平增强</th><th>改对</th><th>改错</th><th>差值（百分点）</th></tr></thead><tbody id="detail"></tbody></table></div>
+<details><summary>训练过程与评价口径</summary><div id="history" class="table"></div>
+<p>训练用每类 1,200 张，验证用每类 300 张。相同种子的两个实验共享初始化与批次顺序。每次做 1,128 步更新，均使用第 12 轮。训练损失按样本数加权。种子区间来自 2,000 次配对重采样，只反映这一批图片下的训练波动。</p>
+<p>主比较是右移两像素。左移与下移是补充测试。实验未覆盖真实相机的噪声、工件字体或生产线。</p></details></section></div>
+<div id="live" hidden><div class="draw">
+<section><h2>试写一个数字</h2><div class="canvases"><div><canvas id="ink" width="280" height="280" aria-label="绘制数字"></canvas>原始笔迹</div>
+<div><canvas id="view" width="28" height="28" aria-label="平移后输入"></canvas>模型输入</div></div>
+<div class="pair" style="margin:13px 0"><button data-sample="2">示例 2</button><button data-sample="5">示例 5</button><button data-sample="7">反例 7</button><button id="clear">清空</button><button id="reset">居中</button></div>
+<label class="range">水平平移<input type="range" id="dx" min="-6" max="6" value="0"><output id="xv"></output></label>
+<label class="range">垂直平移<input type="range" id="dy" min="-6" max="6" value="0"><output id="yv"></output></label>
+<p class="hint">示例是合成笔迹。试试反例 7，观察两种模型怎样误判。点击画板会清掉示例，之后可连续书写。笔迹只留在本页。</p></section>
+<section><h2>两个模型如何判断</h2><div id="predictions" aria-live="polite"></div><p class="hint">固定种子 101。为缩小页面体积，演示把每组参数按各自尺度存为 16 位整数。柱长是归一化分数，不能当成正确概率。上方评估使用原始 32 位浮点参数。</p></section></div></div>
+<div id="grad" hidden><div class="grid equal">
+<section><h2>当正确答案的分数非常低</h2>
+<p>两个类别的原始输出分别是 0 和 −40，真实标签是第二类。概率上加常数可以避免取零的对数，但损失和梯度可能由此偏离。</p>
+<div class="math">−log(p + 10⁻⁸) ≈ 18.42<br>log(1 + exp(40)) ≈ 40.00</div>
+<p>第一种写法在这里对正确类别分数求数值导数，结果接近零。若更新仍按标准交叉熵，导数却接近 −1。此时日志已无法反映更新所用的目标。</p>
+<p>新实现先减去最大分数，再算对数归一化项，最后减去正确类别的平移后分数。损失与反向传播共用同一目标。</p></section>
+<section><h2>逐参数中心差分</h2><p>用双精度检查 4 → 5 → 3 的小网络。扰动前后不跨越 ReLU 的折点。下表为反向传播和数值导数的最大绝对差。</p>
+<div class="math">g ≈ [L(w + h) − L(w − h)] / (2h)<br>h = 0.00001</div><div id="gradient"></div><p class="hint">这项检查覆盖一个小网络的 43 个参数。完整分类器有 50,890 个参数。</p></section>
+</div></div><footer>MNIST · LeCun 与 Cortes · CC BY-SA 3.0　/　NumPy 教学实验，编程助手参与实现。所有交互均离线运行。</footer></main>
+<script>
+'use strict';
+const D=/*DATA*/null;
+const $=id=>document.getElementById(id), avg=a=>a.reduce((x,y)=>x+y,0)/a.length, fmt=(x,n=2)=>Number(x.toFixed(n)).toLocaleString('zh-CN',{minimumFractionDigits:n,maximumFractionDigits:n}),pct=x=>fmt(x)+'%',pp=x=>(x>0?'+':'')+fmt(x);
+const names={clean:'原图',right:'右移',left:'左移',down:'下移'}, arr=['plain','jitter'];
+let pane='test';
+for(let i=0;i<8;i++)$('seed').add(new Option(101+i,i));
+function bars(x,alt=false){return '<div class="bar"><i class="'+(alt?'alt':'')+'" style="width:'+Math.max(0,Math.min(100,x))+'%"></i></div>'}
+function update(){
+ let m=$('method').value, k=$('condition').value, active=+$('seed').value;
+ const ix=active<0?[0,1,2,3,4,5,6,7]:[active], group=a=>D.scores[m+'_'+a], hits=(a,t)=>avg(ix.map(i=>group(a)[i][t][0]))/100;
+ const both=arr.map(a=>hits(a,k)), ci=D.primary[m].ci;
+ let str='';
+ arr.forEach((a,j)=>{
+ let loss=avg(ix.map(i=>group(a)[i][k][1]));
+ str+='<div class="card"><small>'+(j?'水平增强':'原图训练')+' · 准确率</small><div class="big '+(j?'green':'')+'">'+pct(both[j])+'</div><small>对数损失 '+fmt(loss,3)+'</small></div>'
+ });
+ $('numbers').innerHTML=str+'<div class="card"><small>增强带来的变化</small><div class="big">'+pp(both[1]-both[0])+' 个百分点</div><small>'+(active===-1&&k==='right'?'种子重采样 95% 区间 ['+ci.map(x=>fmt(x)).join(', ')+']':'配对比较 · '+ix.length+' 个种子')+'</small></div>';
+ $('bars').innerHTML=Object.entries(names).map(([t,n])=>'<div class="compare '+(t===k?'on':'')+'"><span>'+n+'</span>'+arr.map((a,j)=>bars(hits(a,t),j===1)+'<div class="right sm">'+pct(hits(a,t))+'</div>').join('')+'</div>').join('');
+ let diffs=D.class_n.map((n,c)=>avg(ix.map(i=>(group('jitter')[i][k][4][c]-group('plain')[i][k][4][c])*100/n)));
+ $('classes').innerHTML=diffs.map((v,c)=>'<div class="tile" style="background:'+(v<0?'#fff0e4':'#e6f4ef')+'" title="'+D.class_n[c]+' 张"><b>'+c+'</b><br>'+pp(v)+'</div>').join('');
+ let best=diffs.indexOf(Math.max(...diffs)), low=diffs.indexOf(Math.min(...diffs));
+ $('classNote').textContent='变化最大的是数字 '+diffs.indexOf(diffs.reduce((a,b)=>Math.abs(a)>Math.abs(b)?a:b))+'（按绝对值）。最高增量为 '+pp(diffs[best])+'，最低为 '+pp(diffs[low])+'。';
+ const vs=arr.map(a=>avg(ix.map(i=>{let row=group(a)[i];return row[k][3]/row.clean[0]*100})));
+ $('note').textContent=k==='clean'?'同一类别以该数字的测试样本数为分母。训练增强也会改变原图上的判断。':'在原本识别正确的样本中，'+names[k]+'后转为错误的比例分别为 '+pct(vs[0])+' 和 '+pct(vs[1])+'。这是种子内计算后再取平均的结果。';
+ $('detail').innerHTML=ix.map(i=>{
+ const [, , ,a,b]=D.changes.find(r=>r[0]===101+i&&r[1]===m&&r[2]===k);
+ return '<tr><td>'+(i+101)+'</td>'+arr.map(t=>'<td>'+pct(group(t)[i][k][0]/100)+'</td>').join('')+'<td>'+a+'</td><td>'+b+'</td><td>'+pp((a-b)/100)+'</td></tr>'}).join('');
+ $('history').innerHTML='<table><thead><tr><th>轮次</th><th>原图损失</th><th>验证准确率</th><th>增强损失</th><th>验证准确率</th></tr></thead><tbody>'+
+ Array.from({length:12},(_,ep)=>'<tr><td>'+(ep+1)+'</td>'+arr.map(a=>{let rows=ix.map(i=>D.training[m+'_'+a][i][ep]);return '<td>'+fmt(avg(rows.map(r=>r[0])),4)+'</td><td>'+pct(avg(rows.map(r=>r[1]))/30)+'</td>'}).join('')+'</tr>').join('')+'</tbody></table>';
+}
+$('gradient').innerHTML='<table><tbody>'+Object.entries(D.checks.max_error).map(([k,v])=>'<tr><td>'+({w:'输入层权重',b:'隐藏层偏置',v:'输出层权重',c:'输出层偏置'})[k]+'</td><td>'+v.toExponential(3)+'</td></tr>').join('')+'</tbody></table>';
+document.querySelectorAll('nav button').forEach(btn=>btn.onclick=()=>{
+ pane=btn.dataset.pane;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+ for(let key of ['test','live','grad'])$(key).hidden=pane!==key;
+ $('controls').hidden=pane==='grad';document.querySelectorAll('.testOnly').forEach(e=>e.hidden=pane!=='test');
+ if(pane==='live') infer();else if(pane==='test')update();
+});
+for(let id of ['condition','seed','method'])$(id).onchange=()=>pane==='live'?infer():update();
+function decode(layers){
+ let out={};
+ for(let [k,[scale,b64]] of Object.entries(layers)){
+  let raw=Uint8Array.from(atob(b64),ch=>ch.charCodeAt(0)),view=new DataView(raw.buffer);
+  out[k]=Float64Array.from({length:raw.length/2},(_,i)=>scale*view.getInt16(2*i,true));
+ }
+ return out;
+}
+const models=Object.fromEntries(Object.entries(D.models).map(([k,v])=>[k,decode(v)]));
+function net(p,x){
+ let h=p.b.slice(),z=p.c.slice();
+ for(let i=0;i<784;i++)if(x[i])for(let j=0;j<64;j++)h[j]+=x[i]*p.w[64*i+j];
+ for(let j=0;j<64;j++)if(h[j]>0)for(let t=0;t<10;t++)z[t]+=h[j]*p.v[10*j+t];
+ let high=Math.max(...z),raw=Array.from(z,v=>Math.exp(v-high)),total=raw.reduce((a,b)=>a+b,0);
+ return raw.map(v=>v/total);
+}
+const ink=$('ink'),c=ink.getContext('2d',{willReadFrequently:true}),v=$('view').getContext('2d');
+let preset=true,draw=false;
+function wipe(){c.fillStyle='#091d27';c.fillRect(0,0,280,280);c.lineWidth=23;c.lineJoin=c.lineCap='round';c.strokeStyle='white'}
+function choose(n){
+ wipe();preset=true;
+ c.scale(10,10);c.lineWidth=2.3;
+ c.stroke(new Path2D(({2:'M7 9 Q10 3 16 5 Q23 7 18 13 L8 23 L22 22',5:'M21 5 L11 5 L8 14 Q18 9 20 15 Q22 21 14 23 Q9 25 6 21',7:'M6 6 Q10 5 22 6 L11 24'})[n]));
+ c.setTransform(1,0,0,1,0,0);
+ $('dx').value=$('dy').value=0;infer();
+}
+function pixels(){
+ let data=c.getImageData(0,0,280,280).data,im=v.createImageData(28,28),x=new Float64Array(784),dx=+$('dx').value,dy=+$('dy').value;
+ $('xv').value=dx+' px';$('yv').value=dy+' px';
+ for(let i=0;i<784;i++){
+  let row=Math.floor(i/28)-dy,col=i%28-dx;
+  if(row>=0&&row<28&&col>=0&&col<28){
+   for(let a=0;a<10;a++)for(let b=0;b<10;b++)x[i]+=(data[4*((row*10+a)*280+col*10+b)]-9)/24600;
+  }
+  let u=Math.round(x[i]*255); im.data.set([u,u,u,255],4*i);
+ }
+ v.putImageData(im,0,0);return x;
+}
+function infer(){
+ const x=pixels(),root=$('predictions'),m=$('method').value;
+ if(!x.some(n=>n>0)){root.textContent='请写下一个数字，或使用下方示例。';return}
+ root.innerHTML=arr.map((tag,j)=>{
+ const q=net(models[m+'_'+tag],x);
+ const top=q.map((t,i)=>[t,i]).sort((a,b)=>b[0]-a[0]).slice(0,3);
+ return '<h3>'+(j?'水平增强':'原图训练')+' · 判断为 '+top[0][1]+'</h3>'+top.map(([f,d])=>'<div class="pred"><span>'+d+'</span>'+bars(f*100,j===1)+'<span class="right">'+pct(f*100)+'</span></div>').join('')+(j?'':'<hr style="border:0;border-top:1px solid var(--line);margin:14px 0">')
+ }).join('');
+}
+function pos(e){let r=ink.getBoundingClientRect();return [(e.clientX-r.left)*280/r.width,(e.clientY-r.top)*280/r.height]}
+ink.onpointerdown=e=>{e.preventDefault();if(draw!==false)return;draw=e.pointerId;ink.setPointerCapture(draw);if(preset){wipe();preset=false}let [x,y]=pos(e);c.beginPath();c.moveTo(x,y);c.lineTo(x+.01,y+.01);c.stroke();infer()};
+ink.onpointermove=e=>{if(draw!==e.pointerId)return;c.lineTo(...pos(e));c.stroke();infer()};
+ink.onpointerup=ink.onpointercancel=ink.onlostpointercapture=e=>{if(draw===e.pointerId)draw=false};
+$('clear').onclick=()=>{wipe();preset=false;infer()};
+$('reset').onclick=()=>{$('dx').value=$('dy').value=0;infer()};
+for(let id of ['dx','dy'])$(id).oninput=infer;
+document.querySelectorAll('[data-sample]').forEach(b=>b.onclick=()=>choose(+b.dataset.sample));
+if(!Object.keys(models).length)document.querySelector('[data-pane=live]').hidden=true;else choose(5);
+update();
+</script></body></html>
