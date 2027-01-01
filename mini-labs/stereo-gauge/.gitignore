@@ -1,0 +1,8 @@
+local/
+*.jpg
+*.png
+*.npz
+.pytest_cache/
+__pycache__/
+*.pyc
+*.tmp
