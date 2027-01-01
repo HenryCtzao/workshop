@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>表面缺陷复核台 · Kolektor</title>
+<style>
+:root{color-scheme:light;--ink:#162926;--muted:#536965;--teal:#00685f;--border:#d8e1db;--cream:#f2f5f0;--red:#a43d2c;--amber:#995108}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:14px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,figure{margin:0}button,input,select{color:inherit;font:inherit;border:1px solid var(--border);border-radius:7px;background:white;padding:7px 11px;min-width:0}button,select,label,input[type=checkbox]{cursor:pointer}button:hover:not(:disabled){background:#eef6f3;border-color:#76aaa0}button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #399f93;outline-offset:2px}button:disabled{cursor:default;opacity:.4}button[aria-pressed=true],button[aria-pressed=true]:hover{background:var(--teal);border-color:var(--teal);color:white}input{accent-color:var(--teal)}a{color:var(--teal)}.mono,code,.num{font-family:Consolas,"SFMono-Regular",monospace}small,.sub{font-size:12px;color:var(--muted)}[hidden]{display:none!important}
+header{background:#122d29;color:white}.wrap{max-width:1430px;padding:0 3.8%;margin:auto}.heading,.bar,nav,.row,.tools,footer,.pager,.fighead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.heading{padding:19px 0 15px;justify-content:space-between}.brand{display:flex;gap:15px;align-items:center}h1{font-size:23px;letter-spacing:1px}h2{font-size:18px}h3{font-size:15px}.mark{display:grid;grid-template-columns:repeat(3,7px);gap:3px;transform:rotate(-5deg)}.mark b{width:7px;height:7px;border-radius:1px;background:#7dd4bf}.mark b:nth-child(5){background:#ffc078;border-radius:8px}.es{font:11px/1.5 Consolas,monospace;letter-spacing:1.75px;color:#acd2c9}.pill{border:1px solid #53736d;border-radius:16px;padding:4px 12px;color:#c6e2db;font-size:12px}.pill:before{content:"";display:inline-block;width:6px;height:6px;background:#82d3af;border-radius:8px;margin:0 7px 2px 0}nav{gap:26px}nav button,nav button[aria-pressed=true],nav button[aria-pressed=true]:hover,nav button:hover:not(:disabled){border:0;border-bottom:3px solid transparent;color:#acc8c2;background:none;border-radius:0;padding:10px 1px}nav button[aria-pressed=true],nav button[aria-pressed=true]:hover{color:white;border-bottom-color:#7dd4bf}nav button:hover:not(:disabled){color:white}
+.bar{justify-content:space-between;margin:18px 0 14px}.bar select{font-weight:600}.stage{font-weight:600;color:#83440e;background:#fff0d8;padding:5px 10px;border-radius:5px;font-size:12px}.stage.test{color:#185f55;background:#deefe8}.card{background:white;border:1px solid var(--border);border-radius:11px;overflow:hidden}.pad{padding:19px 21px}.metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:12px 0}.metric{display:flex;flex-direction:column;align-items:flex-start;padding:11px 18px;line-height:1.45}.metric b{font-size:25px;letter-spacing:-.7px}.metric span{font-size:12px}.metric[aria-pressed=false] span{color:var(--muted)}.metric[aria-pressed=false][data-status=fn] b{color:var(--red)}.metric[aria-pressed=false][data-status=fp] b{color:var(--amber)}
+.grid{display:grid;grid-template-columns:248px minmax(0,1fr) 258px;gap:12px}.left{display:flex;flex-direction:column;min-width:0}.queue{padding:13px 12px 11px}.queue input{width:100%;padding:7px 10px;margin-top:10px}.spread,.pager,.fighead,footer{justify-content:space-between}.items{overflow:auto;min-height:0;flex:1;height:415px;border-top:1px solid var(--border);position:relative}.items>div{position:absolute;inset:0}.sample{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:0;border-bottom:1px solid #edf0eb;border-radius:0;padding:10px 12px;background:white}.sample strong{font:13px/1.4 Consolas,monospace;overflow-wrap:anywhere}.sample small{display:block;font:11px/1.4 Consolas,monospace}.sample[aria-current=true]{background:#e3f1eb;box-shadow:inset 3px 0 var(--teal)}.sample span:last-child{min-width:0}.badge{border-radius:5px;font-weight:600;font-size:12px;padding:3px 8px;white-space:nowrap}.fn{background:#fce4df;color:var(--red)}.fp{background:#fff0d8;color:var(--amber)}.tp{background:#d9f1e8;color:#14594a}.tn{background:#ecf0f3;color:#48606a}.pager{font-size:13px;padding:9px 11px;border-top:1px solid var(--border);gap:5px}.pager button{padding:4px 10px}
+.fighead{padding:11px 15px;gap:7px}.fighead button{font-size:12px;padding:5px 9px}.fighead strong{overflow-wrap:anywhere}.images{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px 12px 17px;background:#172724;min-height:250px}figure{text-align:center;color:#dce9e4;line-height:1.5}figcaption{font-size:12px;margin:0 0 8px}canvas{display:block;background:#344843;margin:auto;max-width:100%;width:clamp(106px,21vh,175px);height:auto;aspect-ratio:3/8;cursor:zoom-in}.dot{display:inline-block;width:7px;height:7px;margin:0 6px 1px 0;border-radius:100%}.gold{background:#ffbb61}.cyan{background:#44e5ed}.tools{padding:11px 15px;font-size:12px;justify-content:space-between}.tools label{display:flex;align-items:center;gap:4px}.details{display:flex;flex-direction:column;gap:10px}.decision{font-size:23px;line-height:1.5;font-weight:600}.line{height:1px;background:var(--border);margin:3px 0}.details .row{justify-content:space-between;font-size:13px;gap:7px}.details .num{font-weight:bold}.callout{background:#f0f5f1;border-radius:8px;padding:11px 13px;font-size:12px;color:#395a54;line-height:1.75}.note{font-size:12px;color:var(--muted);margin-top:12px}.empty{padding:42px 20px;text-align:center}.bench{display:grid;gap:12px}.bench p{margin:6px 0 2px;max-width:86ch}.bench .note{margin:10px 0}.table{overflow:auto;margin:14px -2px 5px}table{border-collapse:collapse;width:100%;text-align:right;white-space:nowrap}td,th{padding:10px 12px;border-bottom:1px solid #e5ebe6}th{color:var(--muted);font-size:12px;background:#f1f5f2}td:first-child,th:first-child{text-align:left}.bars{display:grid;grid-template-columns:110px 1fr 70px;gap:9px;align-items:center;margin-top:18px}.track{height:11px;background:#edf0ef;border-radius:2px;overflow:hidden}.fill{height:100%;background:#278978}.dual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}footer{padding:20px 0 26px;color:var(--muted);font-size:12px}details>summary{cursor:pointer;font-weight:600}
+@media(max-width:1100px){.grid{grid-template-columns:215px minmax(0,1fr)}.details{grid-column:span 2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 22px}.details .line{display:none}.details .callout,.details .sub{grid-column:1/-1}.details .row,.details .decision{align-self:center}.details .decision{font-size:18px}.metric{padding:10px 13px}}
+@media(max-width:750px){.wrap{padding:0 12px}.heading{padding:15px 0 9px}.pill{display:none}h1{font-size:20px}.bar{margin:11px 0;gap:8px}.bar .row{gap:6px}.bar select{max-width:100%;font-size:13px;padding:6px}.metrics{gap:4px}.metric{padding:8px 6px}.metric b{font-size:20px}.metric span{font-size:11px}.grid,.dual{grid-template-columns:minmax(0,1fr)}.left{order:3}.items{flex:auto;height:215px}.details{grid-column:1;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 12px}.pad{padding:14px}.details .row{font-size:12px}.fighead{padding:9px}.tools{padding:8px 10px;gap:8px}.images{gap:5px;padding:10px 7px 12px}.images canvas{width:100%}.fighead strong{font-size:12px}nav{gap:20px}nav button{font-size:13px}.bars{grid-template-columns:91px 1fr 62px;font-size:12px}.stage{font-size:11px}.es{font-size:10px}.badge{padding:2px 6px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="heading"><div class="brand"><div class="mark" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div><div><div class="es">KOLEKTOR / INSPECTION</div><h1>表面缺陷复核台</h1></div></div><span class="pill">离线查看 · 图像仅存本地</span></div>
+<nav aria-label="查看内容"><button data-tab="review" aria-pressed="true">样本复核</button><button data-tab="compare" aria-pressed="false">实验对照</button><button data-tab="deploy" aria-pressed="false">部署核验</button></nav></div></header>
+<main class="wrap">
+<div class="bar"><div class="row"><select aria-label="数据集" id="dataset"><option value="ksdd2">KolektorSDD2</option><option value="ksdd">KolektorSDD</option></select><select aria-label="检测方法" id="method"></select><span class="stage" id="stage"></span></div><span id="scope" class="sub"></span></div>
+<section id="review">
+<div id="metrics" class="metrics" aria-label="按核验结果筛选"></div>
+<div class="grid">
+<aside class="card left"><div class="queue"><div class="row spread"><h3>复核队列</h3><small id="found"></small></div><input id="query" type="search" placeholder="搜索图像编号" aria-label="搜索图像编号"></div>
+<div class="items"><div id="items"></div></div>
+<div class="pager"><button id="prev" title="上一张 ←">← 上一张</button><span class="mono" id="position"></span><button id="next" title="下一张 →">下一张 →</button></div></aside>
+<article class="card" id="stageCard">
+<div class="fighead"><strong id="sample" class="mono" aria-live="polite"></strong><div class="row"><button id="reset" aria-pressed="true">全图</button><button id="zoom" aria-pressed="false">峰值 3×</button></div></div>
+<div class="images" id="images">
+<figure><figcaption>灰度输入</figcaption><canvas width="144" height="384" id="raw" aria-label="原图"></canvas></figure>
+<figure><figcaption><i class="dot cyan"></i>人工标注</figcaption><canvas width="144" height="384" id="actual" aria-label="人工标注"></canvas></figure>
+<figure><figcaption><i class="dot gold"></i>预测区域</figcaption><canvas width="144" height="384" id="predicted" aria-label="预测区域"></canvas></figure>
+</div>
+<div id="empty" class="empty" hidden>没有符合条件的样本，请切换筛选条件。</div>
+<div class="tools"><label><input type="checkbox" id="overlap">叠加标注轮廓</label><label><input type="checkbox" id="maskonly">仅看掩膜</label><span class="sub">点击图像局部放大 · ← → 翻页</span></div>
+</article>
+<aside id="details" class="card pad details" aria-live="polite"></aside>
+</div>
+<p class="note" id="caption"></p>
+</section>
+<section id="compare" class="bench" hidden></section>
+<section id="deploy" class="bench" hidden></section>
+<footer><span>图像和标注源自 ViCoS · Tabernik 等、Božič 等 · 已缩放至 144 × 384 并叠加预测</span><span><a href="https://www.vicos.si/resources/kolektorsdd/">KSDD</a> · <a href="https://www.vicos.si/resources/kolektorsdd2/">KSDD2</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></span></footer>
+</main>
+<script>
+'use strict';
+const data=/*BUNDLE*/null;
+const $=id=>document.getElementById(id);
+const label={fn:'漏检',fp:'误报',tp:'命中',tn:'正常',all:'全部'};
+const methodName={gray:'灰度网络',contrast:'局部对比网络',residual:'局部残差规则',transfer:'跨域直用'};
+const info={fn:'存在人工标注的缺陷，整图得分低于报警阈值。检查标注的宽度、对比度和峰值位置。',fp:'整图分数达到报警阈值，图像没有缺陷标注。检查边缘纹理和背景亮点。',tp:'报警与人工标注一致。仍需核对定位，整图命中不能保证缺陷区域重合。',tn:'整图分数低于报警阈值，图像也没有缺陷标注。局部像素仍可能超过掩膜阈值。'};
+const val=data.stage==='validation', pct=v=>(v*100).toFixed(2)+'%', fix=(v,k=4)=>Number(v).toFixed(k);
+const bounded=(v,min,max)=>Math.min(max,Math.max(min,v));
+const fmt=v=>Number.isInteger(v)?String(v):fix(v,2);
+const node=(tag,txt='',cl='')=>{let p=document.createElement(tag);p.textContent=txt;p.className=cl;return p};
+function pair(parent,a,b){let r=node('div','','row');r.append(node('span',a),node('span',b,'num'));parent.append(r)}
+let ds='ksdd2',method='contrast',status='all',tab='review',idx=0,version=0,all=[],shown=[],focus=null,planes=null,mode='full';
+function clear(n){n.replaceChildren()}
+function init(){
+ ds=$('dataset').value;
+ let m=$('method');clear(m);
+ const methods=Object.keys(data.datasets[ds].rows[0].models);
+ if(!methods.includes(method))method='contrast';
+ methods.forEach(k=>{let opt=node('option',methodName[k]);opt.value=k;m.append(opt)});
+ m.value=method;
+ $('stage').textContent=val?'验证集 · 调参可见':'独立测试 · 阈值冻结';
+ $('stage').className='stage'+(val?'':' test');
+ $('scope').textContent=val?'ONNX Runtime · 第 0 折 · 种子 17':(ds==='ksdd'?'三折去重 · 逐图展示':'官方测试集 · 逐图展示');
+ $('caption').textContent=val?'本页用验证集检查部署和复核操作。模型选择与阈值确定均使用过这些图片，不据此推断泛化性能。':'逐图展示种子 17 的结果，规则法无随机种子。实验对照页汇总全部预设种子。图像得分取网格最高的 24 个值的平均值。';
+ $('query').value='';status='all';mode='full';
+ choose();comparison();deployment();
+}
+function choose(){
+ method=$('method').value;
+ all=data.datasets[ds].rows.map(r=>{
+  const m=r.models[method], alarm=m.score>=m.threshold;
+  return {r,m,alarm,type:r.area?(alarm?'tp':'fn'):(alarm?'fp':'tn'),gap:m.score-m.threshold};
+ });
+ const rank={fn:0,fp:1,tp:2,tn:3};
+ all.sort((a,b)=>rank[a.type]-rank[b.type]||(a.r.area?a.gap-b.gap:b.gap-a.gap)||a.r.name.localeCompare(b.r.name));
+ renderMetrics();filter();
+}
+function renderMetrics(){
+ clear($('metrics'));
+ for(const k of ['all','fn','fp','tp','tn']){
+  let button=node('button','','metric');button.dataset.status=k;button.setAttribute('aria-pressed',String(k===status));
+  button.append(node('span',label[k]),node('b',k==='all'?all.length:all.filter(e=>e.type===k).length));
+  button.onclick=()=>{status=k;$('query').value='';renderMetrics();filter()};$('metrics').append(button);
+ }
+}
+function filter(){
+ const q=$('query').value.trim().toLowerCase();
+ shown=all.filter(e=>(status==='all'||e.type===status)&&e.r.name.toLowerCase().includes(q));
+ $('found').textContent=shown.length+' 张';idx=0;
+ const list=$('items');clear(list);
+ const fragment=document.createDocumentFragment();
+ shown.forEach(({r,m,type},i)=>{
+  let entry=node('button','','sample');entry.append(node('span',label[type],'badge '+type));
+  let title=node('span');title.append(node('strong',r.name.replace(/^(test|train)\//,'').replace(/\.(png|jpg)$/i,'')),node('small','S '+fix(m.score,3)+'  /  T '+fix(m.threshold,3)));entry.append(title);entry.onclick=()=>select(i);fragment.append(entry);
+ });list.append(fragment);list.parentNode.scrollTop=0;select(0);
+}
+function decode(src){
+ if(!src)return Promise.resolve(new Uint8ClampedArray(144*384*4));
+ return new Promise((resolve,reject)=>{
+  const im=new Image();
+  im.onload=()=>{const c=document.createElement('canvas');c.width=144;c.height=384;
+   const g=c.getContext('2d');g.drawImage(im,0,0);resolve(g.getImageData(0,0,144,384).data)};
+  im.onerror=reject;im.src='data:image/png;base64,'+src;
+ });
+}
+function showDetails(e){
+ const {r,m,type,gap}=e, panel=$('details');clear(panel);
+ panel.append(node('div','判定结果','sub'));
+ const heading=node('div',(e.alarm?'报警':'未报警')+' · '+label[type],'decision');heading.style.color=type==='fn'?'#a43d2c':type==='fp'?'#995108':'#00685f';
+ panel.append(heading,node('div','','line'));
+ pair(panel,'整图得分',fix(m.score,5));pair(panel,'冻结阈值',fix(m.threshold,5));pair(panel,'距离阈值',(gap>=0?'+':'')+fix(gap,5));
+ if(val&&Math.abs(gap)<=.002)panel.append(node('div','数值边界 · 建议复核','badge fp'));
+ panel.append(node('div','','line'));
+ pair(panel,'标注像素',String(r.area));pair(panel,'预测像素',String(m.pixels));pair(panel,'区域 Dice',r.area?fix(m.dice):'—');
+ pair(panel,'峰值 (x, y)',(m.peak%144)+', '+Math.floor(m.peak/144));pair(panel,'掩膜阈值',fix(m.pixelCut,2));
+ panel.append(node('p',info[type],'callout'),node('div',method==='residual'?'整图得分为局部残差强度。':'整图得分为原始输出的均值，不能解读为概率。','sub'));
+}
+async function select(i){
+ const ticket=++version;idx=i;planes=null;focus=null;
+ const list=$('items'), entry=list.children[i];list.querySelector('[aria-current]')?.removeAttribute('aria-current');
+ $('prev').disabled=i===0;$('next').disabled=i>=shown.length-1;
+ $('position').textContent=(shown.length?idx+1:0)+' / '+shown.length;
+ $('images').hidden=!entry;$('empty').hidden=!!entry;
+ $('stageCard').querySelector('.tools').hidden=!entry;
+ $('reset').disabled=$('zoom').disabled=!entry;
+ $('sample').textContent='';clear($('details'));
+ if(!entry)return;
+ entry.setAttribute('aria-current','true');
+ const box=list.parentNode,top=entry.offsetTop,low=top+entry.offsetHeight;
+ if(top<box.scrollTop)box.scrollTop=top;
+ if(low>box.scrollTop+box.clientHeight)box.scrollTop=low-box.clientHeight;
+ const e=shown[idx];$('sample').textContent=e.r.name+' · F'+e.r.fold;
+ showDetails(e);
+ for(const id of ['raw','actual','predicted'])$(id).getContext('2d').clearRect(0,0,144,384);
+ const result=await Promise.all([decode(e.r.gray),decode(e.r.truth),decode(e.m.mask)]);
+ if(ticket!==version)return;
+ planes=result;
+ if(mode==='custom')mode='full';
+ paint();
+}
+function paint(){
+ if(!planes)return;
+ const [raw,truth,pred]=planes, peak=shown[idx].m.peak;
+ const target=focus||[peak%144,Math.floor(peak/144)],zoom=mode==='full'?1:3;
+ const ox=bounded(Math.floor(target[0]-72/zoom),0,144-144/zoom);
+ const oy=bounded(Math.floor(target[1]-192/zoom),0,384-384/zoom);
+ $('zoom').setAttribute('aria-pressed',String(mode==='peak'));$('reset').setAttribute('aria-pressed',String(mode==='full'));
+ const outline=$('overlap').checked,maskonly=$('maskonly').checked;
+ for(const [k,id] of ['raw','actual','predicted'].entries()){
+  const c=$(id),g=c.getContext('2d'),buf=g.createImageData(144,384);c.style.cursor=zoom===1?'zoom-in':'zoom-out';
+  for(let i=0;i<144*384;i++){
+   const x=ox+Math.floor(i%144/zoom),y=oy+Math.floor(Math.floor(i/144)/zoom),s=4*(y*144+x);
+   const boundary=truth[s]&&(x===0||y===0||x===143||y===383||!truth[s-4]||!truth[s+4]||!truth[s-576]||!truth[s+576]);
+   let base=(maskonly&&k)?16:raw[s],color=null,strength=.66;
+   if(k===1&&truth[s])color=[55,239,250];
+   if(k===2&&pred[s])color=[255,169,52];
+   if(k===2&&outline&&boundary){color=[56,239,245];strength=1}
+   if(maskonly)strength=1;
+   for(let a=0;a<3;a++)buf.data[i*4+a]=color?base*(1-strength)+color[a]*strength:base;
+   buf.data[i*4+3]=255;
+  }
+  g.putImageData(buf,0,0);
+ }
+}
+function table(headers,rows){
+ const holder=node('div','','table'),t=node('table'),thead=node('thead'),th=node('tr'),body=node('tbody');
+ headers.forEach(s=>th.append(node('th',s)));thead.append(th);
+ for(const row of rows){let r=node('tr');for(const item of row)r.append(node('td',item));body.append(r)}
+ t.append(thead,body);holder.append(t);return holder;
+}
+function card(header,txt){
+ const c=node('article','','card pad');c.append(node('h2',header),node('p',txt,'sub'));return c;
+}
+function comparison(){
+ const panel=$('compare');clear(panel);
+ const k1=ds==='ksdd';
+ if(val){
+  const c=card('验证集只用于开发','模型和阈值都利用了本页的标注。以下数字只说明当前复核队列的构成。');
+  const count=k=>all.filter(e=>e.type===k).length;
+  c.append(table(['样本','带缺陷标注','报警','漏检','误报'],[[all.length,count('fn')+count('tp'),count('tp')+count('fp'),count('fn'),count('fp')]]));panel.append(c);
+ }else{
+  const result=data.summary.results[ds],rows=Object.entries(result.methods),ci=result.paired_ap;
+  const c=card('方法对照','AP 为图像级平均精度。每个种子先在折间平均，再跨种子平均。误报、漏检与示例成本先按折合计再取种子均值。');
+  c.append(table(['方法','种子数','AP','召回率','误报率','漏检','误报','示例成本','阳性 Dice'],rows.map(([k,v])=>{
+    let m=v.mean;return [methodName[k],v.by_seed.length,pct(m.ap),pct(m.recall),pct(m.fpr),fmt(m.fn),fmt(m.fp),fmt(m.cost),fix(m.dice_positive)];
+  })));
+  const bars=node('div','','bars');for(let [name,v] of rows){let track=node('div','','track'),fill=node('div','','fill');fill.style.width=pct(v.mean.ap);track.append(fill);bars.append(node('span',methodName[name]),track,node('span',pct(v.mean.ap),'num'))}
+  c.append(bars);panel.append(c);
+  const s=card('加入局部对比通道后，AP 变化多少？','配对重抽样以'+(k1?'工件':'图像')+'为单位，同时复用各模型和种子的抽样索引。有效重复 '+ci.draws+' / '+ci.requested+'。');
+  const pp=v=>(v>0?'+':'')+fix(v*100,2);
+  s.append(node('p','平均变化 '+pp(ci.difference)+' 个百分点，95% 分位区间 ['+pp(ci.low)+', '+pp(ci.high)+']。'+(ci.low<=0&&ci.high>=0?'区间包含零，数据不能确认稳定改善。':'该区间仅反映已训练模型的测试样本不确定性。')));
+  s.append(node('p','未包含重新训练带来的不确定性。','note'));panel.append(s);
+  const d=node('details','','card pad');d.append(node('summary','查看各折和种子的冻结阈值'));
+  d.append(table(['方法','折','种子','阈值','AP','漏检','误报','阳性 Dice'],data.summary.folds.filter(r=>r.dataset===ds).map(r=>[methodName[r.method],r.fold,r.seed||'—',fix(r.threshold,5),pct(r.ap),r.fn,r.fp,fix(r.dice_positive)])));panel.append(d);
+ }
+ let plans=node('div','','dual');
+ const a=card('隔离样本',k1?'399 张图中有 16 对原始图像字节相同。每对保留按文件名排序在前的一张。':'使用官方测试集。训练目录每 20 个连续编号作为一组，每五组抽一组做验证。');
+ a.append(node('p',k1?'去重后共 383 张，48 个工件组。沿用保留样本的原折号，验证集另留 7 个工件。此划分与原始基准有差异。':'开发训练 1,871 张，验证 460 张，独立测试 1,004 张。文件编号不能证明来自不同工件或产线。'));
+ const b=card('报警与定位分开评估','图像得分取最高 24 个像素值的平均数。验证集上最小化 5 × 漏检 + 误报，冻结后按得分 ≥ 阈值报警。');
+ b.append(node('p','像素级掩膜另用固定阈值。只在人工标注非空时计算平均 Dice。5∶1 是示例权重，实际应用需另行估算。'));
+ plans.append(a,b);panel.append(plans);
+}
+function deployment(){
+ const d=data.datasets[ds].deployment,panel=$('deploy');clear(panel);
+ const h=card('CPU 推理耗时 · '+d.n+' 张验证图','模型 '+d.model+'，批量 1，单线程，预热 '+d.warmup+' 帧。只计 ONNX Runtime 的 Run 调用，未计图像解码、缩放、后处理、进程通信及设备动作。');
+ const times=[['Python',d.ort_python],['C++17',d.ort_cpp]].filter(r=>r[1]);
+ h.append(table(['接口','测量帧数','P50 (ms)','P95 (ms)','P99 (ms)'],times.map(([a,b])=>[a,b.frames,fix(b.p50_ms,2),fix(b.p95_ms,2),fix(b.p99_ms,2)])));
+ h.append(node('p','ONNX Runtime '+d.onnxruntime+' · opset '+d.opset+' · '+d.parameters.toLocaleString()+' 个参数 · '+(d.bytes/1024).toFixed(1)+' KiB · '+d.cpu,'note'));panel.append(h);
+ const cards=node('div','','dual');
+ const a=card('PyTorch 与 ONNX','以 PyTorch CPU 为参照，统计浮点差异。');
+ pair(a,'最大得分差',d.max_abs_score_error.toExponential(3));pair(a,'整图判定变化',d.decision_changes+' / '+d.n);pair(a,'掩膜像素变化',d.changed_mask_pixels+' / '+d.total_mask_pixels.toLocaleString());
+ const b=card('Python 与 C++','两端加载同一个 ONNX，比较分数、判定与掩膜面积。');
+ if(d.cpp_vs_python){const cpp=d.cpp_vs_python;pair(b,'最大得分差',cpp.max_abs_score_error);pair(b,'整图判定变化',cpp.decision_changes);pair(b,'掩膜像素数不符',cpp.pixel_count_changes)}else b.append(node('p','未运行原生核验。'));
+ cards.append(a,b);panel.append(cards);
+ const c=card('阈值附近需复核','距离冻结阈值不超过 '+d.manual_review_band+' 时额外标记。本次有 '+d.review_count+' 张落在该范围，原始报警判定保留。');
+ c.append(node('p','复核带用于提示浮点数边界。它不代表模型置信度，也不能直接确定实际工厂的放行规则。测试期间设备有其他负载，耗时只作本机参考。'));panel.append(c);
+}
+function switchTab(target){
+ tab=target;
+ for(const b of document.querySelectorAll('nav button')){
+  const active=tab===b.dataset.tab;b.setAttribute('aria-pressed',String(active));$(b.dataset.tab).hidden=!active;
+ }
+ $('method').hidden=tab!=='review';
+ $('stage').hidden=tab==='deploy';
+ $('scope').hidden=tab!=='review';
+}
+for(const b of document.querySelectorAll('nav button'))b.onclick=()=>switchTab(b.dataset.tab);
+$('dataset').onchange=init;
+$('method').onchange=()=>{status='all';$('query').value='';choose()};
+$('query').oninput=filter;
+$('prev').onclick=()=>select(idx-1);$('next').onclick=()=>select(idx+1);
+$('zoom').onclick=()=>{mode='peak';focus=null;paint()};$('reset').onclick=()=>{mode='full';focus=null;paint()};
+$('overlap').onchange=paint;$('maskonly').onchange=paint;
+for(const c of document.querySelectorAll('canvas'))c.onclick=e=>{
+ const b=c.getBoundingClientRect();
+ if(mode==='full'){mode='custom';focus=[(e.clientX-b.left)*144/b.width,(e.clientY-b.top)*384/b.height]}
+ else{mode='full';focus=null}paint();
+};
+window.addEventListener('keydown',e=>{
+ if(tab!=='review'||e.altKey||e.ctrlKey||e.metaKey||['INPUT','SELECT'].includes(e.target.tagName))return;
+ if(e.key==='ArrowLeft'&&idx>0){e.preventDefault();select(idx-1)}
+ if(e.key==='ArrowRight'&&idx<shown.length-1){e.preventDefault();select(idx+1)}
+});
+init();
+</script>
+</body>
+</html>

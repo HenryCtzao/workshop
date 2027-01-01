@@ -1,0 +1,188 @@
+{
+  "description": "Post hoc profiling, first 25 KSDD2 validation frames. Kernel sums include profiler overhead. Use the separate unprofiled benchmark for latency.",
+  "warmup": 5,
+  "recorded_frames": 20,
+  "batch": 1,
+  "threads": 1,
+  "onnxruntime": "1.23.2",
+  "fp32": {
+    "median_recorded_kernel_ms": 81.6575,
+    "operators": {
+      "Conv": {
+        "share_of_recorded_time": 0.6211730494398386,
+        "mean_ms_per_frame": 51.223699999999994,
+        "calls_per_frame": 15.0
+      },
+      "ReorderInput": {
+        "share_of_recorded_time": 0.10946019935037414,
+        "mean_ms_per_frame": 9.026399999999999,
+        "calls_per_frame": 14.0
+      },
+      "QuickGelu": {
+        "share_of_recorded_time": 0.10704638512978874,
+        "mean_ms_per_frame": 8.82735,
+        "calls_per_frame": 14.0
+      },
+      "ReorderOutput": {
+        "share_of_recorded_time": 0.07393935572200087,
+        "mean_ms_per_frame": 6.09725,
+        "calls_per_frame": 15.0
+      },
+      "Concat": {
+        "share_of_recorded_time": 0.04011382095088879,
+        "mean_ms_per_frame": 3.3079,
+        "calls_per_frame": 4.0
+      },
+      "Resize": {
+        "share_of_recorded_time": 0.021271396756236294,
+        "mean_ms_per_frame": 1.7541,
+        "calls_per_frame": 3.0
+      },
+      "MaxPool": {
+        "share_of_recorded_time": 0.008920380510739078,
+        "mean_ms_per_frame": 0.7356,
+        "calls_per_frame": 3.0
+      },
+      "AveragePool": {
+        "share_of_recorded_time": 0.006522937298431961,
+        "mean_ms_per_frame": 0.5378999999999999,
+        "calls_per_frame": 1.0
+      },
+      "ReduceMean": {
+        "share_of_recorded_time": 0.003049251875238365,
+        "mean_ms_per_frame": 0.25145,
+        "calls_per_frame": 2.0
+      },
+      "Sub": {
+        "share_of_recorded_time": 0.0027521483916697034,
+        "mean_ms_per_frame": 0.22694999999999999,
+        "calls_per_frame": 2.0
+      },
+      "Clip": {
+        "share_of_recorded_time": 0.002342266851072938,
+        "mean_ms_per_frame": 0.19315,
+        "calls_per_frame": 2.0
+      },
+      "Cast": {
+        "share_of_recorded_time": 0.0013636443562161627,
+        "mean_ms_per_frame": 0.11245000000000001,
+        "calls_per_frame": 1.0
+      },
+      "Mul": {
+        "share_of_recorded_time": 0.0010538078662088444,
+        "mean_ms_per_frame": 0.0869,
+        "calls_per_frame": 1.0
+      },
+      "Div": {
+        "share_of_recorded_time": 0.0008385594240315487,
+        "mean_ms_per_frame": 0.06915,
+        "calls_per_frame": 1.0
+      },
+      "Sqrt": {
+        "share_of_recorded_time": 0.00015279607726388308,
+        "mean_ms_per_frame": 0.0126,
+        "calls_per_frame": 1.0
+      }
+    }
+  },
+  "int8": {
+    "median_recorded_kernel_ms": 109.1175,
+    "operators": {
+      "Conv": {
+        "share_of_recorded_time": 0.6653096534095276,
+        "mean_ms_per_frame": 78.3296,
+        "calls_per_frame": 14.0
+      },
+      "QuantizeLinear": {
+        "share_of_recorded_time": 0.09364750469384175,
+        "mean_ms_per_frame": 11.0255,
+        "calls_per_frame": 29.0
+      },
+      "DequantizeLinear": {
+        "share_of_recorded_time": 0.0756297774518077,
+        "mean_ms_per_frame": 8.9042,
+        "calls_per_frame": 71.0
+      },
+      "Mul": {
+        "share_of_recorded_time": 0.04848767200312908,
+        "mean_ms_per_frame": 5.7086500000000004,
+        "calls_per_frame": 15.0
+      },
+      "Sigmoid": {
+        "share_of_recorded_time": 0.038239574702475625,
+        "mean_ms_per_frame": 4.5021,
+        "calls_per_frame": 14.0
+      },
+      "Concat": {
+        "share_of_recorded_time": 0.03159111573924451,
+        "mean_ms_per_frame": 3.71935,
+        "calls_per_frame": 4.0
+      },
+      "QLinearConv": {
+        "share_of_recorded_time": 0.012264931003392817,
+        "mean_ms_per_frame": 1.444,
+        "calls_per_frame": 1.0
+      },
+      "Resize": {
+        "share_of_recorded_time": 0.011258849924894286,
+        "mean_ms_per_frame": 1.32555,
+        "calls_per_frame": 3.0
+      },
+      "ReorderInput": {
+        "share_of_recorded_time": 0.007267226431096186,
+        "mean_ms_per_frame": 0.8555999999999999,
+        "calls_per_frame": 3.0
+      },
+      "MaxPool": {
+        "share_of_recorded_time": 0.004500821979707655,
+        "mean_ms_per_frame": 0.5299,
+        "calls_per_frame": 3.0
+      },
+      "AveragePool": {
+        "share_of_recorded_time": 0.003399611242457046,
+        "mean_ms_per_frame": 0.40025000000000005,
+        "calls_per_frame": 1.0
+      },
+      "ReorderOutput": {
+        "share_of_recorded_time": 0.002623709963260416,
+        "mean_ms_per_frame": 0.3089,
+        "calls_per_frame": 3.0
+      },
+      "Transpose": {
+        "share_of_recorded_time": 0.0016944970465213758,
+        "mean_ms_per_frame": 0.1995,
+        "calls_per_frame": 2.0
+      },
+      "Sub": {
+        "share_of_recorded_time": 0.0015157042503846593,
+        "mean_ms_per_frame": 0.17845,
+        "calls_per_frame": 2.0
+      },
+      "ReduceMean": {
+        "share_of_recorded_time": 0.0008693321940424202,
+        "mean_ms_per_frame": 0.10235000000000001,
+        "calls_per_frame": 2.0
+      },
+      "Clip": {
+        "share_of_recorded_time": 0.0006149452940759279,
+        "mean_ms_per_frame": 0.07239999999999999,
+        "calls_per_frame": 2.0
+      },
+      "Div": {
+        "share_of_recorded_time": 0.000552941141496449,
+        "mean_ms_per_frame": 0.0651,
+        "calls_per_frame": 1.0
+      },
+      "Cast": {
+        "share_of_recorded_time": 0.00043870061379864194,
+        "mean_ms_per_frame": 0.051649999999999995,
+        "calls_per_frame": 1.0
+      },
+      "Sqrt": {
+        "share_of_recorded_time": 9.343091484579015e-05,
+        "mean_ms_per_frame": 0.011,
+        "calls_per_frame": 1.0
+      }
+    }
+  }
+}

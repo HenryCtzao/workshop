@@ -1,0 +1,167 @@
+{
+  "n": 460,
+  "cutoff": 1.3302280902862549,
+  "changed_mask_pixels": 7426,
+  "total_mask_pixels": 25436160,
+  "mean_abs_logit_error": 0.12679208215582166,
+  "max_abs_score_error": 2.622478326161703,
+  "mean_abs_score_error": 0.11306266330546982,
+  "decision_changes": 4,
+  "newly_missed": 0,
+  "recovered": 0,
+  "new_false_alarms": 3,
+  "removed_false_alarms": 1,
+  "median_paired_fp32_over_int8": 0.5792234016008966,
+  "fp32": {
+    "n": 460,
+    "tp": 57,
+    "fn": 4,
+    "fp": 25,
+    "tn": 374,
+    "ap": 0.9092951849110569,
+    "recall": 0.9344262295081968,
+    "precision": 0.6951219512195121,
+    "fpr": 0.06265664160401002,
+    "cost": 45,
+    "dice_positive": 0.568912580889783,
+    "p50_ms": 80.7992,
+    "p95_ms": 221.03309999999968,
+    "p99_ms": 340.06666499999994,
+    "bytes": 396590,
+    "sha256": "72495690344f70c56fe7f1da181c0286c8edefb9837e75228d666ecb3bf3dfc9"
+  },
+  "int8": {
+    "n": 460,
+    "tp": 57,
+    "fn": 4,
+    "fp": 27,
+    "tn": 372,
+    "ap": 0.9079077700626357,
+    "recall": 0.9344262295081968,
+    "precision": 0.6785714285714286,
+    "fpr": 0.06766917293233082,
+    "cost": 47,
+    "dice_positive": 0.5648798158930851,
+    "p50_ms": 132.38400000000001,
+    "p95_ms": 399.9812099999995,
+    "p99_ms": 525.4563709999995,
+    "bytes": 130930,
+    "sha256": "79cf4e8757836906602a1876924310298d090b8028cc7dc45eaebec4c5be9ff1"
+  },
+  "checks": {
+    "p95_10pct_lower": false,
+    "no_new_misses": true,
+    "cost_no_higher": false,
+    "ap_within_half_point": true
+  },
+  "qualifies_for_further_study": false,
+  "model": "ksdd2-0-contrast-17",
+  "split": "validation",
+  "graph": "Explicit U8S8 QLinearConv",
+  "training_hash": "bbc9734bb026f27abc1cfa7cf62adc420ae7f2c84b2332c10048497196d570a5",
+  "batch": 1,
+  "threads": 1,
+  "warmup_per_session": 15,
+  "provider": "CPUExecutionProvider",
+  "onnxruntime": "1.23.2",
+  "source_qdq_sha256": "6487644465d40b0be59e827254bc0b060eb05dbad11fa1e57b421751c032b8bf",
+  "timing": "Alternating order by frame. Only session.run timed, concurrent load possible.",
+  "profile": {
+    "median_recorded_kernel_ms": 160.0535,
+    "operators": {
+      "QLinearConv": {
+        "share_of_recorded_time": 0.42501182645945124,
+        "mean_ms_per_frame": 70.66185,
+        "calls_per_frame": 15.0
+      },
+      "Resize": {
+        "share_of_recorded_time": 0.2956500582977537,
+        "mean_ms_per_frame": 49.15435,
+        "calls_per_frame": 3.0
+      },
+      "DequantizeLinear": {
+        "share_of_recorded_time": 0.054490129981285176,
+        "mean_ms_per_frame": 9.05945,
+        "calls_per_frame": 29.0
+      },
+      "QuantizeLinear": {
+        "share_of_recorded_time": 0.052667366580545785,
+        "mean_ms_per_frame": 8.7564,
+        "calls_per_frame": 15.0
+      },
+      "Mul": {
+        "share_of_recorded_time": 0.05032162255715571,
+        "mean_ms_per_frame": 8.3664,
+        "calls_per_frame": 15.0
+      },
+      "Concat": {
+        "share_of_recorded_time": 0.0446142469063997,
+        "mean_ms_per_frame": 7.4174999999999995,
+        "calls_per_frame": 4.0
+      },
+      "Sigmoid": {
+        "share_of_recorded_time": 0.039777503172017316,
+        "mean_ms_per_frame": 6.61335,
+        "calls_per_frame": 14.0
+      },
+      "ReorderInput": {
+        "share_of_recorded_time": 0.017108293077258283,
+        "mean_ms_per_frame": 2.8444,
+        "calls_per_frame": 3.0
+      },
+      "Transpose": {
+        "share_of_recorded_time": 0.008469639606504447,
+        "mean_ms_per_frame": 1.40815,
+        "calls_per_frame": 8.0
+      },
+      "MaxPool": {
+        "share_of_recorded_time": 0.003577861108496375,
+        "mean_ms_per_frame": 0.59485,
+        "calls_per_frame": 3.0
+      },
+      "AveragePool": {
+        "share_of_recorded_time": 0.003316220428964405,
+        "mean_ms_per_frame": 0.55135,
+        "calls_per_frame": 1.0
+      },
+      "ReorderOutput": {
+        "share_of_recorded_time": 0.001573152177737626,
+        "mean_ms_per_frame": 0.26155,
+        "calls_per_frame": 3.0
+      },
+      "Sub": {
+        "share_of_recorded_time": 0.0012754231286150395,
+        "mean_ms_per_frame": 0.21205,
+        "calls_per_frame": 2.0
+      },
+      "ReduceMean": {
+        "share_of_recorded_time": 0.000602074299336786,
+        "mean_ms_per_frame": 0.1001,
+        "calls_per_frame": 2.0
+      },
+      "Div": {
+        "share_of_recorded_time": 0.0005792183319293955,
+        "mean_ms_per_frame": 0.0963,
+        "calls_per_frame": 1.0
+      },
+      "Cast": {
+        "share_of_recorded_time": 0.0004065956307209464,
+        "mean_ms_per_frame": 0.06760000000000001,
+        "calls_per_frame": 1.0
+      },
+      "Clip": {
+        "share_of_recorded_time": 0.00038584481820634186,
+        "mean_ms_per_frame": 0.06415,
+        "calls_per_frame": 2.0
+      },
+      "Sqrt": {
+        "share_of_recorded_time": 0.00017292343762170427,
+        "mean_ms_per_frame": 0.028749999999999998,
+        "calls_per_frame": 1.0
+      }
+    },
+    "warmup": 5,
+    "frames": 20,
+    "notes": "First 25 validation frames. Includes profiler overhead."
+  }
+}

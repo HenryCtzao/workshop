@@ -1,0 +1,96 @@
+[
+  {
+    "model": "ksdd-0-contrast-17",
+    "partition": "validation",
+    "n": 56,
+    "warmup": 15,
+    "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "threads": 1,
+    "batch": 1,
+    "timing": "CPU Run only. Excludes decoding, resize, threshold and IPC.",
+    "reference": "PyTorch CPU, channels last, batches up to 8, float32",
+    "onnxruntime": "1.23.2",
+    "torch": "2.9.1+cu126",
+    "opset": 17,
+    "parameters": 96985,
+    "bytes": 396590,
+    "mean_abs_logit_error": 6.591842996276195e-06,
+    "max_abs_logit_error": 0.0006232261657714844,
+    "max_abs_score_error": 0.00018016497294226497,
+    "decision_changes": 1,
+    "manual_review_band": 0.002,
+    "review_count": 1,
+    "max_change_margin": 9.5367431640625e-07,
+    "changed_mask_pixels": 0,
+    "total_mask_pixels": 3096576,
+    "ort_python": {
+      "frames": 56,
+      "p50_ms": 63.33025,
+      "p95_ms": 109.57635,
+      "p99_ms": 230.89888500000046
+    },
+    "ort_cpp": {
+      "frames": 56,
+      "p50_ms": 69.41005,
+      "p95_ms": 159.60057500000002,
+      "p99_ms": 334.087555000001
+    },
+    "cpp_vs_python": {
+      "max_abs_score_error": 0.0,
+      "review_changes": 0,
+      "decision_changes": 0,
+      "pixel_count_changes": 0
+    },
+    "model_sha256": "c27721105fc5a3e493752773cf4f417e562233c47a9e217857180785df2893f1",
+    "cutoff": 10.147909164428711,
+    "config_hash": "bbc9734bb026f27abc1cfa7cf62adc420ae7f2c84b2332c10048497196d570a5",
+    "best_epoch": 29
+  },
+  {
+    "model": "ksdd2-0-contrast-17",
+    "partition": "validation",
+    "n": 460,
+    "warmup": 15,
+    "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "threads": 1,
+    "batch": 1,
+    "timing": "CPU Run only. Excludes decoding, resize, threshold and IPC.",
+    "reference": "PyTorch CPU, channels last, batches up to 8, float32",
+    "onnxruntime": "1.23.2",
+    "torch": "2.9.1+cu126",
+    "opset": 17,
+    "parameters": 96985,
+    "bytes": 396590,
+    "mean_abs_logit_error": 8.874431986844625e-06,
+    "max_abs_logit_error": 0.0009760856628417969,
+    "max_abs_score_error": 0.00025388598442077637,
+    "decision_changes": 0,
+    "manual_review_band": 0.002,
+    "review_count": 1,
+    "max_change_margin": 0.0,
+    "changed_mask_pixels": 2,
+    "total_mask_pixels": 25436160,
+    "ort_python": {
+      "frames": 460,
+      "p50_ms": 57.67515,
+      "p95_ms": 86.54396,
+      "p99_ms": 134.81884999999997
+    },
+    "ort_cpp": {
+      "frames": 460,
+      "p50_ms": 55.32410000000001,
+      "p95_ms": 96.80693,
+      "p99_ms": 134.1285449999999
+    },
+    "cpp_vs_python": {
+      "max_abs_score_error": 0.0,
+      "review_changes": 0,
+      "decision_changes": 0,
+      "pixel_count_changes": 0
+    },
+    "model_sha256": "72495690344f70c56fe7f1da181c0286c8edefb9837e75228d666ecb3bf3dfc9",
+    "cutoff": 1.3302280902862549,
+    "config_hash": "bbc9734bb026f27abc1cfa7cf62adc420ae7f2c84b2332c10048497196d570a5",
+    "best_epoch": 13
+  }
+]
