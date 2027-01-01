@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>质检追溯 · 班次监测</title>
+<style>
+:root{--navy:#182e42;--muted:#546576;--b:#d9e1e7;--t:#05675e;--alert:#b24220;--bg:#f2f5f7}
+*{box-sizing:border-box}body{font:14px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;background:var(--bg);color:var(--navy);margin:0}
+h1,h2,h3,p{margin:0}h1{font-size:25px}h2{font-size:17px}h3{font-size:15px}p,small,footer{color:var(--muted);font-size:13px}button,select{color:inherit;font:inherit;cursor:pointer;padding:5px 10px;border:1px solid var(--b);background:white;border-radius:6px;max-width:100%}button:hover,button:focus-visible,select:focus-visible{border-color:var(--t);background:#e9f5f3}button:disabled{cursor:default;opacity:.45}button[aria-pressed=true]{background:var(--navy);color:white;border-color:var(--navy)}
+.wrap{max-width:1330px;padding:0 4%;margin:auto}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{background:var(--navy);color:white;padding:22px 0}.strap{font:12px/1.5 Consolas,monospace;letter-spacing:2px;color:#99cfd0}#origin{font-size:12px;color:#ffdda1;border:1px solid #907854;background:#413d38;padding:5px 9px;border-radius:6px}.controls{margin:20px 0 12px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.panel{padding:18px 20px;background:white;border:1px solid var(--b);border-radius:10px;min-width:0}.metric{padding:12px 18px}.metric strong{display:block;font-size:26px;line-height:1.45;letter-spacing:-.5px}.grid{display:grid;grid-template-columns:minmax(0,1fr) 315px;gap:12px;margin:12px 0}.tag{background:#e7f3ef;color:#145f55;font-size:12px;border-radius:5px;padding:3px 8px;white-space:nowrap}.warn{color:var(--alert);background:#fff0e7}.muted{background:#edf1f4;color:var(--muted)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:14px 0 0}.legend span:before{content:"";width:19px;display:inline-block;border-top:3px solid #126c87;margin:0 6px 3px 0}.legend span:nth-child(2):before{border-top:2px dashed #008878}.legend span:nth-child(3):before{border-top:2px dashed #bf7a34}.legend span:nth-child(4):before{border-top:6px solid #be4c21;width:6px;border-radius:4px}
+.scroller{overflow-x:auto;margin-top:10px}svg{display:block;width:100%;min-width:540px;margin:0 auto 5px}svg text{font:12px "Segoe UI","Microsoft YaHei",sans-serif;fill:#53667a}svg [role=button]{cursor:pointer}svg [role=button]:focus-visible circle{stroke:#142e47;stroke-width:3}
+#detail{display:flex;flex-direction:column;gap:10px}#detail .value{font-weight:600;font-size:28px;color:var(--navy)}#detail .pair{display:flex;justify-content:space-between;gap:10px}#detail .comparison{display:grid;grid-template-columns:1fr 1fr;gap:6px}.item{padding:9px 13px;border-radius:7px;background:#f0f5f6}.item strong{display:block;font-size:19px}.item.bad strong{color:var(--alert)}.hint{padding:10px 12px;border-radius:6px;background:#f0f5f6;font-size:13px}.hint.amber{background:#fff2e6;color:#844816}.hint.red{color:#8e351b;background:#fcefe8}
+table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right}td,th{padding:8px 11px;border-bottom:1px solid #e5eaed;font-size:13px}th{font-weight:500;color:var(--muted);background:#f2f6f8}td:first-child,th:first-child{text-align:left}td button{font-size:12px;padding:3px 6px}tr.selected{background:#e9f4f6}#examples,details{margin-top:12px}summary{cursor:pointer;font-weight:600}.switch{display:flex;gap:6px}.switch button{font-size:12px}footer{padding:14px 0 24px}footer p{margin-top:5px}.extra{font-size:12px;padding:8px 0 0}.note{margin-top:8px}a{color:var(--t)}
+@media(max-width:980px){.grid{grid-template-columns:minmax(0,1fr)}#detail .comparison{grid-template-columns:repeat(4,minmax(0,1fr))}.wrap{padding:0 16px}.metrics{gap:7px}.metric{padding:11px}.metric strong{font-size:22px}}
+@media(max-width:650px){.metrics,#detail .comparison{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:22px}.panel{padding:13px}.wrap{padding:0 11px}.legend{gap:6px 12px}.scroller{margin-top:6px}.row{gap:7px}}
+</style>
+</head>
+<body>
+<header><div class="wrap row"><div><div class="strap">QUALITY / TRACE</div><h1>质检追溯与班次监测</h1></div><div id="origin"></div></div></header>
+<main class="wrap">
+<div class="row controls"><select aria-label="工位和模型" id="recipe"></select><span id="state"></span></div>
+<div class="metrics" id="metrics"></div>
+<div class="grid">
+<section class="panel">
+<div class="row"><h2>首检报警率</h2><button id="alert">下一个异常班次 →</button></div>
+<p class="note">按班次起点排列。点选图中的班次，查看报警和复核的差异。</p>
+<div class="legend"><span>报警率</span><span>基准线</span><span>控制限</span><span>超出控制限</span></div>
+<div class="scroller"><svg id="plot" aria-label="按班次首检报警率和上下控制限"></svg></div>
+<p class="extra" id="scope"></p>
+</section>
+<aside id="detail" class="panel" aria-live="polite"></aside>
+</div>
+<section class="panel">
+<div class="row"><h2>班次记录</h2><div class="switch" id="filters"><button data-k="all">所有班次</button><button data-k="alert">超限</button><button data-k="pending">复核未齐</button></div></div>
+<div class="scroller" id="list"></div></section>
+<section id="examples" class="panel" hidden><div class="row"><h2>单件事件记录</h2><div class="switch" id="switch"></div></div><div id="trace"></div></section>
+<details class="panel"><summary>统计口径</summary>
+<p class="note">工位、批次和序列号共同定位一个产品。复检另记次数，首检指标只用第 1 次，改判取该次的最高复核版本。无标注时，漏检和误报均无法核实。仅复核报警产品会产生选择偏差。</p>
+<p class="note">按北京时间 08:00 和 20:00 换班，跨午夜仍归前一夜班。对每组工位、模型与阈值，使用冻结的历史报警比例 p 和当班首检量 n 计算 p ± 3√(p(1−p)/n)，截断在 0 至 1。当预计任一类别少于 5 件、历史无波动或没有基准时，暂停超限判断。</p>
+<p class="note">控制图假设参考期稳定且产品观测近似独立。报警比例变化只提示调查，无法判定根因。</p></details>
+<footer><p id="global"></p><p>本地快照 · 无网络请求 · 不控制生产设备 · <a href="https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc332.htm">NIST 比例控制图</a></p></footer>
+</main>
+<script>
+'use strict';
+const source=/*DATA*/null;
+const report=source.report,$=id=>document.getElementById(id),node=(tag,t='',c='')=>{let n=document.createElement(tag);n.textContent=t;n.className=c;return n};
+const pct=x=>x===null?'—':(100*x).toFixed(2)+'%',alarm=r=>['low','high'].includes(r.signal);
+const names={reference:'基准期',inside:'区间内',high:'高于上限',low:'低于下限',unavailable:'无有效基准'};
+const groups=new Map();let rows=[],selected=0,filter='all';
+$('origin').textContent=source.origin;
+for(let r of report.shifts){let key=JSON.stringify([r.station,r.model,r.cutoff]);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(r)}
+const all=Array.from(groups.values());
+for(let [i,list] of all.entries()){const r=list[0],o=node('option',r.station+' / '+r.model+' / 阈值 '+r.cutoff);o.value=i;$('recipe').append(o)}
+function badge(r){return node('span',names[r.signal],'tag '+(alarm(r)?'warn':['reference','unavailable'].includes(r.signal)?'muted':''))}
+function table(parent,cols,data){
+ parent.replaceChildren();let t=node('table'),head=node('tr'),h=node('thead'),body=node('tbody');
+ for(let c of cols)head.append(node('th',c));h.append(head);
+ for(let [values,current] of data){let tr=node('tr');if(current)tr.className='selected';
+  for(let v of values){let td=node('td');if(v instanceof Node)td.append(v);else td.textContent=v;tr.append(td)}body.append(tr)}
+ t.append(h,body);parent.append(t);if(!data.length)parent.append(node('p','暂无符合条件的班次。','note'));
+}
+function showList(){
+ for(const b of $('filters').children)b.setAttribute('aria-pressed',b.dataset.k===filter);
+ let visible=[];rows.forEach((r,i)=>{
+  if(filter==='pending'&&r.reviewed===r.n||filter==='alert'&&!alarm(r))return;
+  const b=node('button',r.shift);b.onclick=()=>pick(i);
+  visible.push([[b,r.n,r.alerts,pct(r.rate),r.reviewed+' / '+r.n,pct(r.confirmed_rate),r.reviewed?r.fp:'—',r.reviewed?r.fn:'—',badge(r)],i===selected]);
+ });
+ table($('list'),['班次起点','首检','报警','报警率','已复核','已复核中缺陷占比','误报','漏检','报警率状态'],visible);
+}
+function draw(){
+ const svg=$('plot');svg.replaceChildren();
+ const w=Math.max(690,rows.length*26+60),h=278,base=236,x=i=>48+(i+.5)*(w-62)/rows.length;
+ svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.style.minWidth=Math.max(540,rows.length*21+60)+'px';
+ const top=rows.reduce((y,r)=>Math.max(y,r.rate,r.limits?.upper||0),.05);
+ const max=Math.min(1,Math.ceil(top*1.09*20)/20);
+ const y=n=>base-n/max*(base-16);
+ const add=(type,attrs,txt='',parent=svg)=>{let n=document.createElementNS('http://www.w3.org/2000/svg',type);for(let [k,v] of Object.entries(attrs))n.setAttribute(k,v);if(txt)n.textContent=txt;parent.append(n);return n};
+ add('rect',{x:x(selected)-10,y:12,width:20,height:base-12,rx:4,fill:'#e5eff3'});
+ for(let i=0;i<=5;i++){let v=i/5*max,b=y(v);add('line',{x1:48,y1:b,x2:w-14,y2:b,stroke:'#dce5ea'});add('text',{x:41,y:b+4,'text-anchor':'end'},(100*v).toFixed(0)+'%')}
+ for(const [k,color] of [['center','#008878'],['upper','#bf7a34'],['lower','#bf7a34']]){
+  let d='';for(let [i,r] of rows.entries()){if(r.limits){let v=y(r.limits[k]);d+=(i&&rows[i-1].limits?'L':'M')+x(i)+' '+v+' '}}
+  if(d)add('path',{d,fill:'none',stroke:color,'stroke-dasharray':'5 4','stroke-width':1.7});
+ }
+ add('polyline',{points:rows.map((r,i)=>x(i)+','+y(r.rate)).join(' '),fill:'none',stroke:'#126c87','stroke-width':2.5});
+ rows.forEach((r,i)=>{
+  if(i%Math.max(1,Math.floor(75/((w-64)/rows.length)))===0&&i<rows.length){
+   add('text',{x:x(i),y:256,'text-anchor':'middle'},r.shift.slice(5,10));add('text',{x:x(i),y:271,'text-anchor':'middle'},r.shift.includes('08:')?'白班':'夜班');
+  }
+  let g=add('g',{role:'button',tabindex:0,'aria-label':r.shift+' 报警率 '+pct(r.rate)});
+  add('circle',{cx:x(i),cy:y(r.rate),r:i===selected?7:4.5,fill:alarm(r)?'#be4c21':'#126c87',stroke:'#fff','stroke-width':1.6},'',g);
+  add('rect',{x:x(i)-11,y:8,width:22,height:base-6,fill:'transparent'},'',g);
+  add('title',{},r.shift+' · '+pct(r.rate),g);g.onclick=()=>pick(i);g.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();pick(i)}};
+ });
+}
+function pick(i){
+ selected=i;const r=rows[i],d=$('detail');d.replaceChildren();let head=node('div','','row');head.append(node('h2',r.shift),badge(r));d.append(head);
+ d.append(node('div',pct(r.rate),'value'),node('p','首检 '+r.n+' 件，报警 '+r.alerts+' 件。'));
+ if(r.limits)d.append(node('p','控制区间 '+pct(r.limits.lower)+' 至 '+pct(r.limits.upper)));
+ let m=node('div','','comparison');
+ for(let [k,title] of [['tp','命中'],['fp','误报'],['fn','漏检'],['tn','正常']]){
+  let n=node('div','','item '+(['fp','fn'].includes(k)?'bad':''));n.append(node('small',title),node('strong',r.reviewed?r[k]:'—'));m.append(n);
+ }
+ d.append(m,node('p','复核覆盖率 '+pct(r.coverage)+'，已复核 '+r.reviewed+' 件，确认缺陷 '+r.confirmed+' 件。'));
+ const message=r.reviewed<r.n?'复核尚未完成，不能将已复核样本的缺陷比例推算到整班。':r.signal==='low'?'报警比例偏低。可检查图像来源、判定阈值和采集遗漏。':alarm(r)?(r.fp>r.tp?'报警中误报较多。优先复查光照、定位和阈值。':'复核确认的缺陷较多。可按批次检查原料和工艺记录。'):'将报警与复核分开核查。班次报警率正常时仍可能出现漏检。';
+ d.append(node('div',message,'hint '+(r.reviewed<r.n?'amber':alarm(r)?'red':'')));
+ draw();showList();
+}
+function change(){
+ rows=all[+$('recipe').value];filter='all';let flags=rows.filter(alarm),sum=k=>rows.reduce((a,r)=>a+r[k],0);
+ $('state').textContent=rows.length+' 个班次 · 按首检时间统计';$('metrics').replaceChildren();
+ for(let [name,v] of [['首检件数',sum('n').toLocaleString()],['首检报警率',pct(sum('alerts')/sum('n'))],['复核覆盖率',pct(sum('reviewed')/sum('n'))],['超限班次',flags.length]]){
+ let d=node('div','','panel metric');d.append(node('small',name),node('strong',v));$('metrics').append(d)}
+ $('alert').disabled=flags.length===0;
+ $('alert').onclick=()=>{let k=rows.findIndex((r,i)=>i>selected&&alarm(r));pick(k<0?rows.findIndex(alarm):k)};
+ $('scope').textContent=rows.some(r=>r.limits)?'以历史报警率为基准，控制限随首检量变化。基准期不标记超限。':'缺少可用历史基准或样本量不足，只显示报警率。';
+ let first=rows.findIndex(alarm);pick(first<0?rows.length-1:first);
+}
+for(let b of $('filters').children)b.onclick=()=>{filter=b.dataset.k;showList()};
+$('recipe').onchange=change;
+if(all.length)change();else{$('state').textContent='尚无首检数据';$('alert').disabled=true;$('recipe').hidden=true}
+const st=report.states;
+$('global').textContent='全部工位最新状态 · 正常 '+(st.ok||0)+' · 缺陷 '+(st.defect||0)+' · 待复核 '+(st.pending||0)+' · 次序缺失 '+(st.incomplete||0)+' · 尚未匹配扫描的复核记录 '+report.orphan_revisions;
+function trace(k){
+ const seq=source.examples[k];const p=$('trace');p.replaceChildren();
+ for(let button of $('switch').children)button.setAttribute('aria-pressed',button.dataset.k===k);
+ p.append(node('p',seq[0].station+' / '+seq[0].lot+' / '+seq[0].unit,'note'));
+ let holder=node('div','','scroller');p.append(holder);
+ table(holder,['事件时间 (UTC)','检测次数','事件类型','得分或判定','复核版本'],seq.map(r=>[[r.at_utc.slice(0,19).replace('T',' '),r.attempt,r.kind==='scan'?'机器检测':k==='replay'?'原始标注':'人工复核',r.kind==='scan'?r.score:r.defect?'缺陷':'正常',r.revision||'—'],false]));
+}
+for(let k of Object.keys(source.examples)){let b=node('button',k==='corrected'?'改判样本':k==='replay'?'回放样本':'复检样本');b.dataset.k=k;b.onclick=()=>trace(k);$('switch').append(b)}
+if($('switch').firstElementChild){$('examples').hidden=false;$('switch').firstElementChild.click()}
+</script></body></html>
+

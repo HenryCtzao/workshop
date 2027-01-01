@@ -43,6 +43,9 @@ def plan(start, goal, walls, size, astar=True):
 
 
 def bfs(start, goal, walls, size):
+    if any(x < 0 or x >= size or y < 0 or y >= size or (x,y) in walls
+           for x,y in (start,goal)):
+        return -1
     queue, visited = deque([(start, 0)]), {start}
     while queue:
         u, d = queue.popleft()

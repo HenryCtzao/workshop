@@ -1,0 +1,174 @@
+{
+  "oracle": [
+    {
+      "board": [
+        "...",
+        "..."
+      ],
+      "horizon": 7,
+      "cases": 900,
+      "feasible": 900
+    },
+    {
+      "board": [
+        "...",
+        "#.#"
+      ],
+      "horizon": 7,
+      "cases": 144,
+      "feasible": 144
+    },
+    {
+      "board": [
+        "..."
+      ],
+      "horizon": 5,
+      "cases": 36,
+      "feasible": 18
+    }
+  ],
+  "settings": {
+    "seed": 20270101,
+    "count": 200,
+    "agents": 4,
+    "horizon": 32,
+    "budget": 512
+  },
+  "warehouse": {
+    "status": {
+      "solo": {
+        "counts": {
+          "conflict": 104,
+          "ok": 96
+        },
+        "solved_mean_cost": 25.885416666666668
+      },
+      "fixed": {
+        "counts": {
+          "ok": 200
+        },
+        "solved_mean_cost": 29.335
+      },
+      "cbs": {
+        "counts": {
+          "ok": 200
+        },
+        "solved_mean_cost": 28.52
+      },
+      "hybrid": {
+        "counts": {
+          "ok": 200
+        },
+        "solved_mean_cost": 28.52
+      }
+    },
+    "paired_n": 200,
+    "recovered": 0,
+    "paired_mean_cost": {
+      "cbs": 28.52,
+      "fixed": 29.335
+    },
+    "strictly_better": 47,
+    "max_saved": 10,
+    "mean_saved": 0.815,
+    "median_high_level_pops": 2.0
+  },
+  "extra_settings": {
+    "seed": 20270102,
+    "count": 100,
+    "agents": 6,
+    "horizon": 24,
+    "budget": 256
+  },
+  "choke": {
+    "status": {
+      "solo": {
+        "counts": {
+          "conflict": 94,
+          "ok": 6
+        },
+        "solved_mean_cost": 21.166666666666668
+      },
+      "fixed": {
+        "counts": {
+          "blocked_order": 31,
+          "ok": 69
+        },
+        "solved_mean_cost": 38.85507246376812
+      },
+      "cbs": {
+        "counts": {
+          "budget": 42,
+          "ok": 58
+        },
+        "solved_mean_cost": 31.20689655172414
+      },
+      "hybrid": {
+        "counts": {
+          "ok": 97,
+          "budget": 3
+        },
+        "solved_mean_cost": 36.24742268041237
+      }
+    },
+    "paired_n": 47,
+    "recovered": 39,
+    "paired_mean_cost": {
+      "cbs": 30.78723404255319,
+      "fixed": 33.808510638297875
+    },
+    "strictly_better": 28,
+    "max_saved": 17,
+    "mean_saved": 3.021276595744681,
+    "median_high_level_pops": 121.5
+  },
+  "replication_settings": {
+    "seed": 271828,
+    "count": 200,
+    "agents": 6,
+    "horizon": 24,
+    "budget": 256
+  },
+  "replication": {
+    "status": {
+      "solo": {
+        "counts": {
+          "conflict": 194,
+          "ok": 6
+        },
+        "solved_mean_cost": 21.833333333333332
+      },
+      "fixed": {
+        "counts": {
+          "ok": 145,
+          "blocked_order": 55
+        },
+        "solved_mean_cost": 38.51034482758621
+      },
+      "cbs": {
+        "counts": {
+          "budget": 82,
+          "ok": 118
+        },
+        "solved_mean_cost": 29.45762711864407
+      },
+      "hybrid": {
+        "counts": {
+          "ok": 194,
+          "budget": 6
+        },
+        "solved_mean_cost": 35.5
+      }
+    },
+    "paired_n": 101,
+    "recovered": 76,
+    "paired_mean_cost": {
+      "cbs": 29.306930693069308,
+      "fixed": 32.12871287128713
+    },
+    "strictly_better": 61,
+    "max_saved": 22,
+    "mean_saved": 2.8217821782178216,
+    "median_high_level_pops": 92.5
+  }
+}

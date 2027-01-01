@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>多车调度实验室 · 路径与冲突</title>
+<style>
+:root{color-scheme:dark;--bg:#101722;--box:#182435;--dark:#111d2a;--stroke:#304156;--fg:#ecf1f5;--hint:#a2b3c6;--green:#70e1c2;--orange:#ffbe81}
+*{box-sizing:border-box}body{margin:0;font:14px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;color:var(--fg);background:var(--bg);font-variant-numeric:tabular-nums}
+main{max-width:1240px;padding:24px 4vw 30px;margin:auto}h1,h2,h3,p{margin:0}h1{font-size:26px;font-weight:600}h2{font-size:17px}h3{font-size:14px}small,.sub,footer{color:var(--hint);font-size:12px}.row,nav,header,.tools,.foot,.legend{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px}.eyebrow{font:12px/1.6 Consolas,monospace;letter-spacing:2px;color:var(--green)}header{margin-bottom:20px}header .sub{border:1px solid var(--stroke);padding:5px 12px;border-radius:20px}button,select{background:#1c2e41;color:inherit;cursor:pointer;padding:7px 11px;border:1px solid #42576f;border-radius:7px;font:inherit;min-width:0;max-width:100%}button[aria-pressed=true],.primary{background:var(--green);border-color:var(--green);color:#112822;font-weight:600}button:disabled{cursor:default;opacity:.4}button:hover:not(:disabled){border-color:var(--green)}:focus-visible{outline:2px solid #efe49a;outline-offset:3px}
+.panel{border:1px solid var(--stroke);border-radius:13px;background:var(--box);padding:17px 19px;min-width:0}.controls{margin:12px 0}.grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px}.head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.head select{font-weight:600}.tools{justify-content:flex-start}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:12px}nav button{white-space:nowrap;padding:7px 4px;font-size:13px}.plot{background:#101b28;border-radius:10px;position:relative;padding:6px 6px 10px}.plot svg{width:100%;height:clamp(250px,41vh,430px);display:block}.step{display:flex;gap:8px;align-items:center;padding-top:14px}.step input{min-width:40px;flex-grow:1;width:40px;accent-color:var(--green);cursor:pointer}.step button{padding:6px 10px}.step .num{font:13px Consolas,monospace}.legend{font-size:12px;color:var(--hint);padding:3px 10px}label{display:flex;align-items:center;gap:4px;cursor:pointer}input[type=checkbox]{accent-color:var(--green)}aside{display:flex;flex-direction:column;gap:14px}.pill{display:inline-block;font-size:12px;border-radius:6px;padding:3px 8px;font-weight:600;color:var(--green);background:#1b413d}.bad{color:#ffc3af;background:#4c302d}.warn{background:#463925;color:#ffd294}
+.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.metric{padding:10px 13px;border:1px solid var(--stroke);background:var(--dark);border-radius:8px}.metric strong{display:block;font:600 23px/1.4 Consolas,monospace}.metric small{display:block}.notice{border-left:2px solid var(--green);padding:9px 12px;font-size:13px;background:#102927;border-radius:0 7px 7px 0}.notice.problem{border-color:var(--orange);background:#342b23}.agent{display:flex;align-items:center;gap:9px;margin:6px 0;font-size:13px}.agent b{display:inline-grid;place-items:center;flex:none;aspect-ratio:1;width:23px;border-radius:7px;color:#102131}.agent span{flex:1}.agent small{font:13px Consolas,monospace}#alert{font-size:12px}#list{margin-top:8px}.bench{margin-top:14px}.tabs{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.tabs button{font-size:12px;padding:5px 9px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:20px 0 12px}.stats b{font-size:17px}.track{height:6px;background:#32435b;border-radius:4px;margin:6px 0}.fill{background:#79acc8;height:100%;border-radius:4px}.stats>div:last-child .fill{background:var(--green)}.paired{font-size:13px;color:#cad6de}footer{margin:16px 2px 0}footer p{margin-bottom:5px}details{margin-top:10px}summary{cursor:pointer}summary+div{padding-top:6px}.demo{color:var(--orange)}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}main{padding:14px 2vw}.stats{grid-template-columns:1fr 1fr}.plot svg{height:340px}.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}.agent{max-width:450px}}
+@media(max-width:540px){main{padding:14px 11px}h1{font-size:22px}header .sub{display:none}.panel{padding:12px}nav{gap:4px}nav button{font-size:11px}.step{gap:5px}.step button{padding:5px 7px}.plot svg{height:265px}.metrics{grid-template-columns:1fr 1fr}.stats{gap:10px}.legend{padding:0 5px}.head select{font-size:13px}.controls button{font-size:12px}}
+</style></head>
+<body><main>
+<header><div><div class="eyebrow">FLEET / PATH PLANNING</div><h1>多车路径与冲突回放</h1></div><span class="sub">离线仿真 · 离散时间 · C++17</span></header>
+<div class="row controls"><div class="head"><select aria-label="场景分组" id="group"></select><select aria-label="具体场景" id="scene"></select></div><div class="tools"><button id="rescue">查看一次回退成功</button><button id="fail">查看预算用尽</button></div></div>
+<div class="grid">
+<section class="panel">
+<nav id="methods" aria-label="路径规划方法"></nav>
+<div class="plot"><svg id="map" role="img" aria-label="车辆位置、轨迹和目标"></svg>
+<div class="legend"><span>实心车号 · 虚线终点 · 斜纹货架</span><label><input type="checkbox" checked id="trail">显示路径</label></div></div>
+<div class="step"><button id="play" class="primary">播放</button><button id="prev" aria-label="上一步">←</button><input type="range" min="0" step="1" value="0" id="tick" aria-label="时间步"><button id="next" aria-label="下一步">→</button><span id="step" class="num"></span></div>
+</section>
+<aside class="panel"><div class="row"><h2 id="heading"></h2><span id="status"></span></div>
+<div id="metrics" class="metrics"></div>
+<div id="note" class="notice"></div>
+<section><div class="row"><h3>车辆状态</h3><button id="alert">定位首次冲突</button></div><div id="list"></div></section>
+<div id="budget" class="sub"></div>
+</aside>
+</div>
+<section class="panel bench"><div class="row"><h2>无冲突方案覆盖率</h2><div class="tabs" id="tabs"></div></div><div id="stats" class="stats"></div><p class="paired" id="paired"></p><p class="sub" id="extra"></p></section>
+<footer>
+<p>每个时间步允许等待或向相邻四格移动。到达后留在终点，禁止同格占用和相向换位。总代价是每辆车最终到达时间之和，完工时间取最大值。</p>
+<p>场景、车辆和货架均为仿真。没有模拟车体宽度、制动距离、通信延迟、传感误差和现场联锁。演示程序不控制设备。</p>
+<details><summary>查看算法与核验范围</summary><div id="definition"></div></details>
+</footer>
+</main>
+<script>
+'use strict';
+const data=/*DATA*/null;
+const $=id=>document.getElementById(id),node=(tag,text='',cls='')=>{let n=document.createElement(tag);n.textContent=text;n.className=cls;return n};
+const methods={solo:'独立规划',fixed:'固定优先级',cbs:'冲突搜索',hybrid:'搜索 + 回退'};
+const suites={warehouse:'四车仓库',choke:'六车窄门',replication:'六车新种子'};
+const colors=['#6ce4c0','#ffbd76','#9caaff','#f490ad','#78c9f5','#e2ed82','#eee','#81dece'];
+const statuses={ok:'无冲突',conflict:'有冲突',budget:'预算用尽',blocked_order:'当前顺序受阻',no_plan_in_horizon:'时限内无解'};
+let scene,index=0,mode='cbs',tick=0,plan,timer=null;
+const buckets=[['演示',[]],['四车仓库',[]],['六车窄门',[]],['六车新种子',[]]];
+data.cases.forEach((c,i)=>buckets[c.name.startsWith('仓库')?1:c.name.startsWith('窄门')?2:c.name.startsWith('复核')?3:0][1].push(i));
+for(let [i,[name,ids]] of buckets.entries()){const o=node('option',name+' · '+ids.length);o.value=i;$('group').append(o)}
+for(let [k,name] of Object.entries(methods)){let b=node('button',name);b.dataset.k=k;b.onclick=()=>{mode=k;load()};$('methods').append(b)}
+for(let [k,name] of Object.entries(suites)){let b=node('button',name);b.dataset.k=k;b.onclick=()=>statistics(k);$('tabs').append(b)}
+function statistics(key){
+ for(let b of $('tabs').children)b.setAttribute('aria-pressed',String(b.dataset.k===key));
+ const q=data.stats[key],n=data.stats[key==='warehouse'?'settings':key==='choke'?'extra_settings':'replication_settings'].count;
+ $('stats').replaceChildren();
+ for(let [k,name] of Object.entries(methods)){
+  let ok=q.status[k].counts.ok||0,box=node('div'),head=node('div','','row'),bar=node('div','','track'),fill=node('div','','fill');
+  head.append(node('span',name),node('b',ok+' / '+n));fill.style.width=(100*ok/n)+'%';bar.append(fill);
+  box.append(head,bar,node('small',((ok/n)*100).toFixed(1)+'% 可行'));$('stats').append(box);
+ }
+ $('paired').textContent='在固定优先级和冲突搜索都能解出的 '+q.paired_n+' 个场景中，平均总代价分别为 '+q.paired_mean_cost.fixed.toFixed(3)+' 和 '+q.paired_mean_cost.cbs.toFixed(3)+'。其中 '+q.strictly_better+' 个场景由冲突搜索缩短。';
+ $('extra').textContent='冲突搜索耗尽预算 '+(q.status.cbs.counts.budget||0)+' 次，回退挽回 '+q.recovered+' 次。成功回退只保证通过逐步检查，不保证总代价最小。';
+}
+function populate(g,i){
+ $('group').value=g;let lst=$('scene');lst.replaceChildren();
+ for(let id of buckets[g][1]){let o=node('option',data.cases[id].name);o.value=id;lst.append(o)}
+ lst.value=i===undefined?buckets[g][1][0]:i;index=Number(lst.value);load();
+ if(g)statistics(Object.keys(suites)[g-1]);else statistics('warehouse');
+}
+function jump(recovered){
+ const which=data.cases.findIndex(c=>c.name.startsWith('窄门')&&c.plans.cbs.status==='budget'&&(c.plans.hybrid.status==='ok')===recovered);
+ if(which>=0){mode='hybrid';populate(2,which)}
+}
+function stop(){if(timer!==null)clearInterval(timer);timer=null;$('play').textContent='播放'}
+function load(){
+ stop();tick=0;scene=data.cases[index];plan=scene.plans[mode];
+ for(let b of $('methods').children)b.setAttribute('aria-pressed',String(b.dataset.k===mode));
+ $('heading').textContent=scene.name;
+ $('status').textContent=statuses[plan.status];$('status').className='pill '+(plan.status==='ok'?'':plan.status==='conflict'?'bad':'warn');
+ $('metrics').replaceChildren();
+ for(let [k,v] of [['总代价',plan.cost>=0?plan.cost:'—'],['完工时间',plan.finish??'—'],['冲突次数',plan.issues?.length??'—'],['高层出队',plan.popped||'—']]){
+  let m=node('div','','metric');m.append(node('small',k),node('strong',v));$('metrics').append(m)
+ }
+ $('alert').hidden=!plan.issues?.length;
+ $('budget').textContent='时间上限 '+scene.horizon+' 步 · 高层预算 '+scene.budget+' 个节点'+(plan.orders?' · 已尝试 '+plan.orders+' 种优先顺序':'');
+ $('tick').max=plan.finish||0;$('tick').disabled=$('play').disabled=!plan.finish;render();
+}
+function render(){
+ $('step').textContent=tick+' / '+(plan.finish??'—');$('prev').disabled=tick<=0;$('next').disabled=tick>=(plan.finish||0);$('tick').value=tick;
+ const svg=$('map');svg.replaceChildren();const width=scene.rows[0].length,height=scene.rows.length;
+ const pt=cell=>[cell%width*60+30,Math.floor(cell/width)*60+30];
+ const positions=scene.pairs.map(([s],i)=>plan.paths.length?plan.paths[i][Math.min(tick,plan.paths[i].length-1)]:s);
+ const add=(tag,a={},t='',parent=svg)=>{const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(let [k,v] of Object.entries(a))n.setAttribute(k,v);if(t)n.textContent=t;parent.append(n);return n};
+ svg.setAttribute('viewBox',[-7,-7,width*60+14,height*60+14].join(' '));
+ const pattern=add('pattern',{id:'bars',width:8,height:8,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'});
+ add('rect',{width:8,height:8,fill:'#283b4f'},'',pattern);add('line',{x1:0,y1:0,x2:0,y2:8,stroke:'#32495e','stroke-width':4},'',pattern);
+ const hits=(plan.issues||[]).filter(q=>q.t===tick);
+ const danger=new Set(hits.flatMap(h=>h.cells));
+ scene.rows.forEach((row,y)=>[...row].forEach((v,x)=>{
+ const bad=danger.has(y*width+x);
+ add('rect',{x:x*60+1.5,y:y*60+1.5,width:57,height:57,fill:bad?'#782f37':v==='#'?'url(#bars)':'#182a3c',rx:5,stroke:bad?'#ff8978':'#2c4259','stroke-width':bad?3:1});
+ }));
+ if($('trail').checked)plan.paths.forEach((route,i)=>{
+   const shift=(i-(plan.paths.length-1)/2)*2;
+   const coords=path=>path.map(id=>pt(id).map(v=>v+shift).join(',')).join(' ');
+   add('polyline',{points:coords(route),fill:'none',stroke:colors[i],'stroke-width':2.5,'stroke-dasharray':'5 5',opacity:.68});
+   add('polyline',{points:coords(route.slice(0,tick+1)),fill:'none',stroke:colors[i],'stroke-width':3.8,opacity:.88});
+ });
+ scene.pairs.forEach(([s,g],i)=>{
+   const [x,y]=pt(g);add('rect',{x:x-22,y:y-22,width:44,height:44,rx:6,fill:'none',stroke:colors[i],'stroke-dasharray':'6 3','stroke-width':2});
+   if(!positions.includes(g))add('text',{x,y:y+6,'font-size':17,fill:colors[i],'text-anchor':'middle','font-weight':'bold'},String(i+1));
+ });
+ $('list').replaceChildren();
+ positions.forEach((pos,i)=>{
+   const [x,y]=pt(pos),same=positions.map((v,j)=>v===pos?j:-1).filter(j=>j>=0);
+   const theta=2*Math.PI*same.indexOf(i)/same.length,r=same.length===1?17:same.length>3?8:12;
+   const xx=x+(same.length>1?Math.cos(theta)*14:0),yy=y+(same.length>1?Math.sin(theta)*14:0);
+   add('circle',{cx:xx,cy:yy,r,fill:colors[i],stroke:'#111e2e','stroke-width':2});
+   add('text',{x:xx,y:yy+r*.36,'font-size':r*1.13,fill:'#14202c','font-weight':'bold','text-anchor':'middle'},String(i+1));
+   const p=plan.paths[i],involved=hits.some(h=>h.agents.includes(i));
+   let desc=involved?'冲突':!p?'仅显示起点':tick>=p.length-1?'已抵达':tick===0?'待出发':p[tick]===p[tick-1]?'等待':'行进中';
+   let line=node('div','','agent'),id=node('b',i+1);id.style.background=colors[i];line.append(id,node('span',desc,involved?'demo':''),node('small','('+pos%width+', '+Math.floor(pos/width)+')'));$('list').append(line);
+ });
+ const state=$('note');state.className='notice'+(plan.status==='ok'?'':' problem');
+ const desc={ok:plan.orders?'冲突搜索耗尽预算，改用多种优先顺序找到可行方案。':'当前方案已核对每一步的位置、换位和到达后的占位情况。',conflict:'各车单独走最短路会产生冲突，点击下方按钮定位冲突时刻。',budget:'已到达搜索预算。尚未找到方案，也无法据此判定无解。',blocked_order:'先规划的车辆占用了关键位置。更换优先顺序或让已规划车辆改道。',no_plan_in_horizon:'给定步数内找不到无冲突方案。此处只展示各车起点。'};
+ state.textContent=hits.length?hits.map(q=>q.agents.map(v=>v+1).join(' 号与 ')+' 号'+(q.kind==='swap'?'相向换位':'同时占用一格')).join('。'):desc[plan.status];
+}
+$('group').onchange=()=>populate(Number($('group').value));$('scene').onchange=()=>{index=Number($('scene').value);load()};
+$('alert').onclick=()=>{stop();tick=plan.issues[0].t;render()};$('rescue').onclick=()=>jump(true);$('fail').onclick=()=>jump(false);
+$('prev').onclick=()=>{stop();tick--;render()};$('next').onclick=()=>{stop();tick++;render()};
+$('trail').onchange=render;$('tick').oninput=()=>{stop();tick=Number($('tick').value);render()};
+$('play').onclick=()=>{if(timer!==null){stop();return}if(tick===plan.finish){tick=0;render()}$('play').textContent='暂停';timer=setInterval(()=>{tick++;render();if(tick===plan.finish)stop()},670)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+$('definition').textContent='独立规划忽略其他车辆。固定优先级按车号依次预约格子和边。冲突搜索在高层逐个拆分冲突，低层按位置和时间执行 A*。搜索耗尽节点预算后，回退最多尝试两倍车数的优先顺序。小图已用联合状态动态规划核对 '+data.stats.oracle.reduce((s,r)=>s+r.cases,0)+' 种双车起终点组合。';
+populate(0);
+</script></body></html>
