@@ -1,0 +1,52 @@
+{
+  "discovery_over_5m": {
+    "camera": 45,
+    "whole": 8,
+    "central": 32,
+    "yaw": 38
+  },
+  "confirmation": {
+    "comparison": [
+      "whole",
+      "grouped"
+    ],
+    "over_5m": {
+      "neither": 642,
+      "both": 20,
+      "new": 18,
+      "recovered": 13
+    },
+    "by_truth_depth": {
+      "near": {
+        "n": 192,
+        "new": 0,
+        "recovered": 0,
+        "both": 0,
+        "neither": 192
+      },
+      "mid": {
+        "n": 278,
+        "new": 7,
+        "recovered": 3,
+        "both": 3,
+        "neither": 265
+      },
+      "far": {
+        "n": 223,
+        "new": 11,
+        "recovered": 10,
+        "both": 17,
+        "neither": 185
+      }
+    },
+    "new_errors": {
+      "too_near": 18,
+      "too_far": 0,
+      "fallback": 2,
+      "prior_over_5m": 9,
+      "minority_inliers": 15
+    }
+  },
+  "strata_m": "near <20; mid [20,40); far >=40",
+  "diagnostic": "Post hoc on matched detections only. Counts for new errors may overlap."
+}

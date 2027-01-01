@@ -1,0 +1,1577 @@
+{
+  "versions": {
+    "opencv": "4.12.0",
+    "numpy": "2.2.6",
+    "onnxruntime": "1.23.2"
+  },
+  "partition": "val",
+  "manifest_sha256": "e1a00d62e946c2b89c01a4a422eba3c83ae23563a0d9b93054f35e002b7e39d2",
+  "model_sha256": "c5c2d13e59ae883e6af3b45daea64af4833a4951c92d116ec270d9ddbe998063",
+  "attempted": 240,
+  "logs": 24,
+  "median_abs_time_gap_ms": 10.0427825,
+  "max_abs_time_gap_ms": 13.036786,
+  "overall": {
+    "frames": 240,
+    "detections": 1207,
+    "reference": 1336,
+    "matched": 693,
+    "unmatched_detections": 514,
+    "missed_labels": 643,
+    "used_points": 693,
+    "low_point_fallback": 0,
+    "whole_fallback": 0,
+    "yaw_fallback": 0,
+    "coverage": 1.0,
+    "no_inliers": 11,
+    "minority_inliers": 52,
+    "methods": {
+      "camera": {
+        "mae_m": 3.3041089708051414,
+        "median_ae_m": 2.0852464158067328,
+        "rmse_m": 4.870856953337394,
+        "bias_m": -0.007591658728654866,
+        "within_2m": 0.4805194805194805,
+        "max_error_m": 26.1240011024831
+      },
+      "whole": {
+        "mae_m": 1.7680727902800277,
+        "median_ae_m": 1.0734187102867416,
+        "rmse_m": 3.892372021648685,
+        "bias_m": 0.9794030421816956,
+        "within_2m": 0.784992784992785,
+        "max_error_m": 58.980479946443445
+      },
+      "central": {
+        "mae_m": 1.4436118268691611,
+        "median_ae_m": 0.26573921940689615,
+        "rmse_m": 4.214807095231112,
+        "bias_m": -0.8637398171436667,
+        "within_2m": 0.8802308802308803,
+        "max_error_m": 44.39246868355479
+      },
+      "yaw": {
+        "mae_m": 3.251412366960531,
+        "median_ae_m": 0.4387645005137131,
+        "rmse_m": 7.804811734861029,
+        "bias_m": -1.4139124649420736,
+        "within_2m": 0.7792207792207793,
+        "max_error_m": 45.66952193649769
+      }
+    }
+  },
+  "by_log": [
+    {
+      "log": 1,
+      "frames": 10,
+      "detections": 30,
+      "reference": 30,
+      "matched": 20,
+      "unmatched_detections": 10,
+      "missed_labels": 10,
+      "used_points": 20,
+      "low_point_fallback": 0,
+      "whole_fallback": 0,
+      "yaw_fallback": 0,
+      "coverage": 1.0,
+      "no_inliers": 0,
+      "minority_inliers": 0,
+      "methods": {
+        "camera": {
+          "mae_m": 4.149462360204609,
+          "median_ae_m": 2.951425257509201,
+          "rmse_m": 5.655697120179997,
+          "bias_m": 2.070728600666711,
+          "within_2m": 0.35,
+          "max_error_m": 16.460636077072145
+        },
+        "whole": {
+          "mae_m": 1.2577562844783128,
+          "median_ae_m": 1.2582474496829805,
+          "rmse_m": 1.4381663073996367,
+          "bias_m": 1.2577562844783128,
+          "within_2m": 0.8,
+          "max_error_m": 2.2850960261070057
+        },
+        "central": {
+          "mae_m": 0.2855732298943267,
+          "median_ae_m": 0.1803747319588247,
+          "rmse_m": 0.45567730329688144,
+          "bias_m": 0.13248262195051136,
+          "within_2m": 1.0,
+          "max_error_m": 1.5309060794381537
+        },
+        "yaw": {
+          "mae_m": 2.0647916868235563,
+          "median_ae_m": 0.5180359616501349,
+          "rmse_m": 4.291197066631925,
+          "bias_m": 1.3095561816931007,
+          "within_2m": 0.8,
+          "max_error_m": 15.093588330589256
+        }
+      },
+      "gated_mae_m": 0.28460179254628526,
+      "grouped_mae_m": 0.22145478201007673
+    },
+    {
+      "log": 2,
+      "frames": 10,
+      "detections": 67,
+      "reference": 119,
+      "matched": 52,
+      "unmatched_detections": 15,
+      "missed_labels": 67,
+      "used_points": 52,
+      "low_point_fallback": 0,
+      "whole_fallback": 0,
+      "yaw_fallback": 0,
+      "coverage": 1.0,
+      "no_inliers": 0,
+      "minority_inliers": 0,
+      "methods": {
+        "camera": {
+          "mae_m": 2.815005878825171,
+          "median_ae_m": 1.5220418621637783,
+          "rmse_m": 4.49603488106066,
+          "bias_m": 1.6778163205632557,
+          "within_2m": 0.5769230769230769,
+          "max_error_m": 22.003781231258188
+        },
+        "whole": {
+          "mae_m": 2.032204661245911,
+          "median_ae_m": 1.5330153553906083,
+          "rmse_m": 3.046514575765813,
+          "bias_m": 1.4121754973096199,
+          "within_2m": 0.6346153846153846,
+          "max_error_m": 16.120758262343564
+        },
+        "central": {
+          "mae_m": 1.6989760053465988,
+          "median_ae_m": 0.2568548467417413,
+          "rmse_m": 5.952956136182747,
+          "bias_m": -1.0479209656126847,
+          "within_2m": 0.9230769230769231,
+          "max_error_m": 34.88979517325686
+        },
+        "yaw": {
+          "mae_m": 4.317381849239577,
+          "median_ae_m": 0.45742853924149873,
+          "rmse_m": 10.452128453819707,
+          "bias_m": -2.2353666366664364,
+          "within_2m": 0.8461538461538461,
+          "max_error_m": 34.023125523120775
+        }
+      },
+      "gated_mae_m": 0.35623710599369873,
+      "grouped_mae_m": 0.353832840568756
+    },
+    {
+      "log": 3,
+      "frames": 10,
+      "detections": 39,
+      "reference": 48,
+      "matched": 22,
+      "unmatched_detections": 17,
+      "missed_labels": 26,
+      "used_points": 22,
+      "low_point_fallback": 0,
+      "whole_fallback": 0,
+      "yaw_fallback": 0,
+      "coverage": 1.0,
+      "no_inliers": 2,
+      "minority_inliers": 5,
+      "methods": {
+        "camera": {
+          "mae_m": 5.08699974460256,
+          "median_ae_m": 3.467258873475094,
+          "rmse_m": 7.303025164462929,
+          "bias_m": 2.737843059052192,
+          "within_2m": 0.2727272727272727,
+          "max_error_m": 26.1240011024831
+        },
+        "whole": {
+          "mae_m": 2.7497057221926977,
+          "median_ae_m": 0.7352945612181845,
+          "rmse_m": 5.999826459703789,
+          "bias_m": -1.4298273457081099,
+          "within_2m": 0.7727272727272727,
+          "max_error_m": 24.406226752310467
+        },
+        "central": {
+          "mae_m": 3.821829473338548,
+          "median_ae_m": 0.4426049745533547,
+          "rmse_m": 7.08378725589776,
+          "bias_m": -3.3092418974665283,
+          "within_2m": 0.6363636363636364,
+          "max_error_m": 24.859956092122378
+        },
+        "yaw": {
+          "mae_m": 2.7007079740823055,
+          "median_ae_m": 0.632396668088095,
+          "rmse_m": 5.882895789378355,
+          "bias_m": -0.5984269402233283,
+          "within_2m": 0.7272727272727273,
+          "max_error_m": 24.454187007203856
+        }
+      },
+      "gated_mae_m": 2.990818827840168,
+      "grouped_mae_m": 1.5585633209616936
+    },
+    {
+      "log": 4,
+      "frames": 10,
+      "detections": 22,
+      "reference": 34,
+      "matched": 11,
+      "unmatched_detections": 11,
+      "missed_labels": 23,
+      "used_points": 11,
+      "low_point_fallback": 0,
+      "whole_fallback": 0,
+      "yaw_fallback": 0,
+      "coverage": 1.0,
+      "no_inliers": 0,
+      "minority_inliers": 1,
+      "methods": {
+        "camera": {
+          "mae_m": 2.0583113130856323,
+          "median_ae_m": 2.3273233964580484,
+          "rmse_m": 2.402813676483311,
+          "bias_m": -0.44099082853685817,
+          "within_2m": 0.45454545454545453,
+          "max_error_m": 4.641186350678801
+        },
+        "whole": {
+          "mae_m": 1.1327287838341222,
+          "median_ae_m": 0.9323979902849402,
+          "rmse_m": 1.1891462391607162,
+          "bias_m": 1.1327287838341222,
+          "within_2m": 1.0,
+          "max_error_m": 1.669704444556885
+        },
+        "central": {
+          "mae_m": 1.3798484880723798,
+          "median_ae_m": 0.5577527579370454,
+          "rmse_m": 3.181219295632192,
+          "bias_m": -0.5316931720057693,
+          "within_2m": 0.9090909090909091,
+          "max_error_m": 10.427377886412911
+        },
+        "yaw": {
+          "mae_m": 1.5188837780689022,
+          "median_ae_m": 0.735276000694256,
+          "rmse_m": 3.237112074264464,
+          "bias_m": -0.4091123804525043,
+          "within_2m": 0.9090909090909091,
+          "max_error_m": 10.523853869913149
+        }
+      },
+      "gated_mae_m": 0.555698043714087,
+      "grouped_mae_m": 0.5442175329537665
+    },
+    {
+      "log": 5,
+      "frames": 10,
+      "detections": 54,
+      "reference": 39,
+      "matched": 26,
+      "unmatched_detections": 28,
+      "missed_labels": 13,
+      "used_points": 26,
+      "low_point_fallback": 0,
+      "whole_fallback": 0,
+      "yaw_fallback": 0,
+      "coverage": 1.0,
+      "no_inliers": 0,
+      "minority_inliers": 0,
+      "methods": {
+        "camera": {
+          "mae_m": 2.823902065276072,
+          "median_ae_m": 1.0530965098015628,
+          "rmse_m": 4.63242786161565,
+          "bias_m": 1.5287563348225126,
+          "within_2m": 0.6153846153846154,
+          "max_error_m": 12.934870225809362
+        },
+        "whole": {
+          "mae_m": 2.3482876628588434,
+          "median_ae_m": 1.4763110696106647,
+          "rmse_m": 5.649768395221833,
+          "bias_m": 2.3482876628588434,
+          "within_2m": 0.8461538461538461,
+          "max_error_m": 27.79854109599745
+        },
+        "central": {
+          "mae_m": 0.7927488360163278,
+          "median_ae_m": 0.33974422122966796,
+          "rmse_m": 2.0646566817613756,
+          "bias_m": -0.18043857880459369,
+          "within_2m": 0.9230769230769231,
+          "max_error_m": 10.026599769514979
+        },
+        "yaw": {
+          "mae_m": 4.238515569247195,
+          "median_ae_m": 0.529981855505401,
+          "rmse_m": 9.745525044573055,
+          "bias_m": -3.6634251876571113,
+          "within_2m": 0.7307692307692307,
+          "max_error_m": 28.38762716693816
+        }
+      },
+      "gated_mae_m": 0.8463290398150772,
+      "grouped_mae_m": 0.8166851662926764
+    },
+    {
+      "log": 6,
+      "frames": 10,
+      "detections": 52,
+      "reference": 63,
+      "matched": 21,
+      "unmatched_detections": 31,
+      "missed_labels": 42,
+      "used_points": 21,
+      "low_point_fallback": 0,
+      "whole_fallback": 0,
+      "yaw_fallback": 0,
+      "coverage": 1.0,
+      "no_inliers": 0,
+      "minority_inliers": 1,
+      "methods": {
+        "camera": {
+          "mae_m": 3.7421200742410226,
+          "median_ae_m": 1.9746133481186199,
+          "rmse_m": 5.119192891652522,
+          "bias_m": -1.4988480576870016,
+          "within_2m": 0.5238095238095238,
+          "max_error_m": 12.660105434098327
+        },
+        "whole": {
+          "mae_m": 1.882464249391607,
+          "median_ae_m": 0.9509631665841596,
+          "rmse_m": 4.25943443982348,
+          "bias_m": 0.10020000663354225,
+          "within_2m": 0.8571428571428571,
+          "max_error_m": 18.713774548959677
+        },
+        "central": {
+          "mae_m": 1.5887054379217234,
+          "median_ae_m": 0.4048252101325076,
+          "rmse_m": 4.591550649833874,
+          "bias_m": -0.805308264846788,
+          "within_2m": 0.9047619047619048,
+          "max_error_m": 20.39412880182879
+        },
+        "yaw": {
+          "mae_m": 2.1179795538328463,
+          "median_ae_m": 0.564206511083249,
+          "rmse_m": 5.528947979890727,
+          "bias_m": -1.0812023216826965,
+          "within_2m": 0.9047619047619048,
+          "max_error_m": 22.743737302195385
+        }
+      },
+      "gated_mae_m": 0.9599749926318987,
+      "grouped_mae_m": 0.9596730991031214
+    },
+    {
+      "log": 7,
+      "frames": 10,
+      "detections": 36,
+      "reference": 23,
+      "matched": 16,
+      "unmatched_detections": 20,
+      "missed_labels": 7,
+      "used_points": 16,
+      "low_point_fallback": 0,
+      "whole_fallback": 0,
+      "yaw_fallback": 0,
+      "coverage": 1.0,
+      "no_inliers": 0,
+      "minority_inliers": 0,
+      "methods": {
+        "camera": {
+          "mae_m": 3.5302833327405434,
+          "median_ae_m": 2.14003065617994,
+          "rmse_m": 4.841786213693651,
+          "bias_m": -0.08249342681007366,
+          "within_2m": 0.4375,
+          "max_error_m": 10.878867230597834
+        },
+        "whole": {
+          "mae_m": 1.1645382888434739,
+          "median_ae_m": 0.756580566643013,
+          "rmse_m": 1.3885958236679918,
+          "bias_m": 1.1645382888434739,
+          "within_2m": 0.75,
+          "max_error_m": 2.477679187194525
+        },
+        "central": {
+          "mae_m": 1.2589340954295145,
+          "median_ae_m": 0.5161260981645306,
+          "rmse_m": 2.434362428478064,
+          "bias_m": -0.3787186149068269,
+          "within_2m": 0.875,
+          "max_error_m": 7.8933160518731675
+        },
+        "yaw": {
+          "mae_m": 1.23862806311945,
+          "median_ae_m": 0.7394322330651981,
+          "rmse_m": 2.4081642022098517,
+          "bias_m": 0.10316620311927405,
+          "within_2m": 0.9375,
+          "max_error_m": 9.083694880001406
+        }
+      },
+      "gated_mae_m": 1.256660237483722,
+      "grouped_mae_m": 0.49798314405409827
+    },
+    {
+      "log": 8,
+      "frames": 10,
+      "detections": 34,
+      "reference": 29,
+      "matched": 22,
+      "unmatched_detections": 12,
+      "missed_labels": 7,
+      "used_points": 22,
+      "low_point_fallback": 0,
+      "whole_fallback": 0,
+      "yaw_fallback": 0,
+      "coverage": 1.0,
+      "no_inliers": 0,
+      "minority_inliers": 1,
+      "methods": {
+        "camera": {
+          "mae_m": 2.672677569555479,
+          "median_ae_m": 2.1397664917257586,
+          "rmse_m": 3.2286531880276277,
+          "bias_m": -0.653423351116023,
+          "within_2m": 0.45454545454545453,
+          "max_error_m": 6.673874772818955
+        },
+        "whole": {
+          "mae_m": 1.347991338867438,
+          "median_ae_m": 1.1408717610143029,
+          "rmse_m": 1.5939467138076826,
+          "bias_m": 1.347991338867438,
+          "within_2m": 0.7272727272727273,
+          "max_error_m": 3.114835909841947
+        },
+        "central": {
+          "mae_m": 0.7424166304301925,
+          "median_ae_m": 0.48213996731500863,
+          "rmse_m": 1.3327266520401915,
+          "bias_m": 0.030201577408594235,
+          "within_2m": 0.9090909090909091,
+          "max_error_m": 5.235635055930082
+        },
+        "yaw": {
+          "mae_m": 1.4262655872604457,
+          "median_ae_m": 0.6104020989771364,
+          "rmse_m": 3.302210331291514,
+          "bias_m": -0.5987359774220505,
+          "within_2m": 0.8636363636363636,
+          "max_error_m": 14.20764762096372
+        }
+      },
+      "gated_mae_m": 0.7424669375296908,
+      "grouped_mae_m": 0.6533065993260776
+    },
+    {
+      "log": 9,
+      "frames": 10,
+      "detections": 50,
+      "reference": 60,
+      "matched": 33,
+      "unmatched_detections": 17,
+      "missed_labels": 27,
+      "used_points": 33,
+      "low_point_fallback": 0,
+      "whole_fallback": 0,
+      "yaw_fallback": 0,
+      "coverage": 1.0,
+      "no_inliers": 0,
+      "minority_inliers": 2,
+      "methods": {
+        "camera": {
+          "mae_m": 2.8762380619118155,
+          "median_ae_m": 2.0510430447640573,
+          "rmse_m": 3.766701598659074,
+          "bias_m": -0.2992566509577313,
+          "within_2m": 0.48484848484848486,
+          "max_error_m": 9.189167307897023
+        },
+        "whole": {
+          "mae_m": 0.8955592906830651,
+          "median_ae_m": 0.7868620938831015,
+          "rmse_m": 1.0290658381811317,
+          "bias_m": 0.8955592906830651,
+          "within_2m": 0.9696969696969697,
+          "max_error_m": 2.950121907651619
+        },
+        "central": {
+          "mae_m": 2.836428323152158,
+          "median_ae_m": 0.2965881477232042,
+          "rmse_m": 8.526068470088394,
+          "bias_m": -2.3037088358788234,
+          "within_2m": 0.8484848484848485,
+          "max_error_m": 44.39246868355479
+        },
+        "yaw": {
+          "mae_m": 5.520261909459452,
+          "median_ae_m": 0.423776561454396,
+          "rmse_m": 9.100386417014539,
+          "bias_m": -5.099364341988567,
+          "within_2m": 0.6060606060606061,
+          "max_error_m": 23.537692812059415
+        }
+      },
+      "gated_mae_m": 0.5560328409911353,
+      "grouped_mae_m": 0.3216128700153366
+    },
+    {
+      "log": 10,
+      "frames": 10,
+      "detections": 51,
+      "reference": 32,
+      "matched": 27,
+      "unmatched_detections": 24,
+      "missed_labels": 5,
+      "used_points": 27,
+      "low_point_fallback": 0,
+      "whole_fallback": 0,
+      "yaw_fallback": 0,
+      "coverage": 1.0,
+      "no_inliers": 1,
+      "minority_inliers": 2,
+      "methods": {
+        "camera": {
+          "mae_m": 3.710431655554147,
+          "median_ae_m": 1.7728293530108026,
+          "rmse_m": 5.951225761544808,
+          "bias_m": -0.11132183635487582,
+          "within_2m": 0.5185185185185185,
+          "max_error_m": 18.27931009575225
+        },
+        "whole": {
+          "mae_m": 1.2464360517790298,
+          "median_ae_m": 0.7700390280917908,
+          "rmse_m": 1.5713838801322806,
+          "bias_m": 1.0267248753263034,
+          "within_2m": 0.7037037037037037,
+          "max_error_m": 3.13376489149487
+        },
+        "central": {
+          "mae_m": 0.9059358143365048,
+          "median_ae_m": 0.22115824420286145,
+          "rmse_m": 2.3400034220230896,
+          "bias_m": -0.2556990241959414,
+          "within_2m": 0.9259259259259259,
+          "max_error_m": 11.09842960442274
+        },
+        "yaw": {
+          "mae_m": 3.516119811899212,
+          "median_ae_m": 0.686582637843884,
+          "rmse_m": 7.798754138458138,
+          "bias_m": 0.20478047520329154,
+          "within_2m": 0.7407407407407407,
+          "max_error_m": 32.367629787917984
+        }
+      },
+      "gated_mae_m": 0.906544766790835,
+      "grouped_mae_m": 0.9183362601012922
+    },
+    {
+      "log": 11,
+      "frames": 10,
+      "detections": 79,
+      "reference": 88,
+      "matched": 53,
+      "unmatched_detections": 26,
+      "missed_labels": 35,
+      "used_points": 53,
+      "low_point_fallback": 0,
+      "whole_fallback": 0,
+      "yaw_fallback": 0,
+      "coverage": 1.0,
+      "no_inliers": 1,
+      "minority_inliers": 4,
+      "methods": {
+        "camera": {
+          "mae_m": 3.5732684211866474,
+          "median_ae_m": 2.719565739717595,
+          "rmse_m": 4.722517882065706,
+          "bias_m": -2.4061720266668756,
+          "within_2m": 0.37735849056603776,
+          "max_error_m": 13.441352384869376
+        },
+        "whole": {
+          "mae_m": 1.4868046948474334,
+          "median_ae_m": 1.1505197405493774,
+          "rmse_m": 1.9528699300040002,
+          "bias_m": 0.8490225237371494,
+          "within_2m": 0.7735849056603774,
+          "max_error_m": 5.981053358839198
+        },
+        "central": {
+          "mae_m": 0.9803684009592187,
+          "median_ae_m": 0.2386701826560227,
+          "rmse_m": 2.6633761781551613,
+          "bias_m": -0.4622109171774569,
+          "within_2m": 0.9056603773584906,
+          "max_error_m": 14.609078563979246
+        },
+        "yaw": {
+          "mae_m": 2.7845812228232822,
+          "median_ae_m": 0.358636519661232,
+          "rmse_m": 5.256038377565758,
+          "bias_m": -2.317876228436883,
+          "within_2m": 0.7169811320754716,
+          "max_error_m": 18.879541697824088
+        }
+      },
+      "gated_mae_m": 0.9922486382586774,
+      "grouped_mae_m": 1.002609809744307
+    },
+    {
+      "log": 12,
+      "frames": 10,
+      "detections": 108,
+      "reference": 101,
+      "matched": 68,
+      "unmatched_detections": 40,
+      "missed_labels": 33,
+      "used_points": 68,
+      "low_point_fallback": 0,
+      "whole_fallback": 0,
+      "yaw_fallback": 0,
+      "coverage": 1.0,
+      "no_inliers": 2,
+      "minority_inliers": 9,
+      "methods": {
+        "camera": {
+          "mae_m": 3.441803966675113,
+          "median_ae_m": 2.1701704524917815,
+          "rmse_m": 4.846798524308725,
+          "bias_m": -0.36278804244297663,
+          "within_2m": 0.4411764705882353,
+          "max_error_m": 13.710592437321967
+        },
+        "whole": {
+          "mae_m": 1.3371067683408713,
+          "median_ae_m": 0.7885864270714862,
+          "rmse_m": 2.0820692462882278,
+          "bias_m": 0.41604288422485325,
+          "within_2m": 0.7794117647058824,
+          "max_error_m": 7.34754246180627
+        },
+        "central": {
+          "mae_m": 1.5314374492573768,
+          "median_ae_m": 0.2966709001704242,
+          "rmse_m": 3.4322679604243183,
+          "bias_m": -1.0928643700050638,
+          "within_2m": 0.8235294117647058,
+          "max_error_m": 14.618995732630651
+        },
+        "yaw": {
+          "mae_m": 2.1371154288670113,
+          "median_ae_m": 0.3981803959213188,
+          "rmse_m": 4.727675665210862,
+          "bias_m": -0.7500733751398183,
+          "within_2m": 0.7941176470588235,
+          "max_error_m": 20.23920049932307
+        }
+      },
+      "gated_mae_m": 1.3273582001841768,
+      "grouped_mae_m": 1.0641597554233129
+    },
+    {
+      "log": 13,
+      "frames": 10,
+      "detections": 40,
+      "reference": 46,
+      "matched": 16,
+      "unmatched_detections": 24,
+      "missed_labels": 30,
+      "used_points": 16,
+      "low_point_fallback": 0,
+      "whole_fallback": 0,
+      "yaw_fallback": 0,
+      "coverage": 1.0,
+      "no_inliers": 0,
+      "minority_inliers": 0,
+      "methods": {
+        "camera": {
+          "mae_m": 3.786889617550439,
+          "median_ae_m": 0.9570214708330647,
+          "rmse_m": 5.768380039274875,
+          "bias_m": -3.1787756395549804,
+          "within_2m": 0.625,
+          "max_error_m": 12.01655983643495
+        },
+        "whole": {
+          "mae_m": 0.8670515413232184,
+          "median_ae_m": 0.7612574636797635,
+          "rmse_m": 0.9614295494074337,
+          "bias_m": 0.8670515413232184,
+          "within_2m": 1.0,
+          "max_error_m": 1.9016222516974608
+        },
+        "central": {
+          "mae_m": 0.2531207067514676,
+          "median_ae_m": 0.23726204593337386,
+          "rmse_m": 0.2986816493607553,
+          "bias_m": 0.2531207067514676,
+          "within_2m": 1.0,
+          "max_error_m": 0.6423252238188297
+        },
+        "yaw": {
+          "mae_m": 1.2562141387457508,
+          "median_ae_m": 0.28989009978147173,
+          "rmse_m": 3.5072361941687427,
+          "bias_m": -0.4773850727082234,
+          "within_2m": 0.9375,
+          "max_error_m": 13.868793691631794
+        }
+      },
+      "gated_mae_m": 0.2549316786508067,
+      "grouped_mae_m": 0.25355167911771004
+    },
+    {
+      "log": 14,
+      "frames": 10,
+      "detections": 84,
+      "reference": 112,
+      "matched": 58,
+      "unmatched_detections": 26,
+      "missed_labels": 54,
+      "used_points": 58,
+      "low_point_fallback": 0,
+      "whole_fallback": 0,
+      "yaw_fallback": 0,
+      "coverage": 1.0,
+      "no_inliers": 1,
+      "minority_inliers": 8,
+      "methods": {
+        "camera": {
+          "mae_m": 1.8226135245829764,
+          "median_ae_m": 1.4455963838298107,
+          "rmse_m": 2.339523081495145,
+          "bias_m": -0.5821987102324264,
+          "within_2m": 0.6379310344827587,
+          "max_error_m": 8.662224674302195
+        },
+        "whole": {
+          "mae_m": 1.381844062224079,
+          "median_ae_m": 1.0001481048960477,
+          "rmse_m": 1.9006187212299137,
+          "bias_m": 0.6519240282118884,
+          "within_2m": 0.7413793103448276,
+          "max_error_m": 5.837244065071253
+        },
+        "central": {
+          "mae_m": 1.4348341510875458,
+          "median_ae_m": 0.3562519198670646,
+          "rmse_m": 2.7504338618851754,
+          "bias_m": -1.004955076468893,
+          "within_2m": 0.7586206896551724,
+          "max_error_m": 11.2747764655511
+        },
+        "yaw": {
+          "mae_m": 3.3980604437154995,
+          "median_ae_m": 0.3068882291004673,
+          "rmse_m": 10.171174800800992,
+          "bias_m": -2.6640189255337123,
+          "within_2m": 0.8793103448275862,
+          "max_error_m": 45.03972022364464
+        }
+      },
+      "gated_mae_m": 1.300667519776823,
+      "grouped_mae_m": 0.9888510256934177
+    },
+    {
+      "log": 15,
+      "frames": 10,
+      "detections": 24,
+      "reference": 34,
+      "matched": 12,
+      "unmatched_detections": 12,
+      "missed_labels": 22,
+      "used_points": 12,
+      "low_point_fallback": 0,
+      "whole_fallback": 0,
+      "yaw_fallback": 0,
+      "coverage": 1.0,
+      "no_inliers": 0,
+      "minority_inliers": 0,
+      "methods": {
+        "camera": {
+          "mae_m": 3.496014200516864,
+          "median_ae_m": 1.9712478274765655,
+          "rmse_m": 4.969124487834161,
+          "bias_m": -0.5755567863356141,
+          "within_2m": 0.5,
+          "max_error_m": 12.062671079489682
+        },
+        "whole": {
+          "mae_m": 5.489593300426722,
+          "median_ae_m": 1.3953249202881493,
+          "rmse_m": 10.619253875455298,
+          "bias_m": 5.489593300426722,
+          "within_2m": 0.6666666666666666,
+          "max_error_m": 31.402348822955418
+        },
+        "central": {
+          "mae_m": 1.1599077769708057,
+          "median_ae_m": 0.2219711447944217,
+          "rmse_m": 3.0029421145497857,
+          "bias_m": -0.5502386536473421,
+          "within_2m": 0.9166666666666666,
+          "max_error_m": 10.260878583708887
+        },
+        "yaw": {
+          "mae_m": 4.113034182849002,
+          "median_ae_m": 0.27125282177266463,
+          "rmse_m": 11.812254150101847,
+          "bias_m": 4.113034182849002,
+          "within_2m": 0.75,
+          "max_error_m": 40.66213961369189
+        }
+      },
+      "gated_mae_m": 1.1572136333665746,
+      "grouped_mae_m": 0.4501536655758909
+    },
+    {
+      "log": 16,
+      "frames": 10,
+      "detections": 79,
+      "reference": 65,
+      "matched": 44,
+      "unmatched_detections": 35,
+      "missed_labels": 21,
+      "used_points": 44,
+      "low_point_fallback": 0,
+      "whole_fallback": 0,
+      "yaw_fallback": 0,
+      "coverage": 1.0,
+      "no_inliers": 0,
+      "minority_inliers": 2,
+      "methods": {
+        "camera": {
+          "mae_m": 4.611338896162868,
+          "median_ae_m": 3.165248498493728,
+          "rmse_m": 6.090965786967852,
+          "bias_m": 3.8904966619392707,
+          "within_2m": 0.25,
+          "max_error_m": 16.823987371791418
+        },
+        "whole": {
+          "mae_m": 2.531006161632845,
+          "median_ae_m": 0.943017292180997,
+          "rmse_m": 9.012270633029933,
+          "bias_m": 2.531006161632845,
+          "within_2m": 0.8181818181818182,
+          "max_error_m": 58.980479946443445
+        },
+        "central": {
+          "mae_m": 0.6291152796930326,
+          "median_ae_m": 0.308466741297984,
+          "rmse_m": 1.3647681100219597,
+          "bias_m": 0.27095655434962074,
+          "within_2m": 0.9545454545454546,
+          "max_error_m": 7.879491957555061
+        },
+        "yaw": {
+          "mae_m": 4.9913604692507825,
+          "median_ae_m": 0.7725361097438359,
+          "rmse_m": 11.712262364906145,
+          "bias_m": 3.0122800438797572,
+          "within_2m": 0.75,
+          "max_error_m": 45.66952193649769
+        }
+      },
+      "gated_mae_m": 0.5752855700604154,
+      "grouped_mae_m": 0.5828893295713408
+    },
+    {
+      "log": 17,
+      "frames": 10,
+      "detections": 28,
+      "reference": 50,
+      "matched": 10,
+      "unmatched_detections": 18,
+      "missed_labels": 40,
+      "used_points": 10,
+      "low_point_fallback": 0,
+      "whole_fallback": 0,
+      "yaw_fallback": 0,
+      "coverage": 1.0,
+      "no_inliers": 1,
+      "minority_inliers": 3,
+      "methods": {
+        "camera": {
+          "mae_m": 4.167870861501008,
+          "median_ae_m": 3.2298796129376672,
+          "rmse_m": 5.184012328472282,
+          "bias_m": 0.0009969570364997792,
+          "within_2m": 0.2,
+          "max_error_m": 11.119362833688626
+        },
+        "whole": {
+          "mae_m": 5.628737177649435,
+          "median_ae_m": 3.932888759173103,
+          "rmse_m": 6.6893567194850405,
+          "bias_m": 1.063842929900219,
+          "within_2m": 0.1,
+          "max_error_m": 11.801595896291822
+        },
+        "central": {
+          "mae_m": 3.370568614122545,
+          "median_ae_m": 1.4521385569452256,
+          "rmse_m": 5.298249020229091,
+          "bias_m": -1.7534805608389736,
+          "within_2m": 0.7,
+          "max_error_m": 12.161795299066043
+        },
+        "yaw": {
+          "mae_m": 3.964147355283534,
+          "median_ae_m": 1.794475077297239,
+          "rmse_m": 5.993029441379773,
+          "bias_m": -2.582132670505014,
+          "within_2m": 0.5,
+          "max_error_m": 13.77198284097772
+        }
+      },
+      "gated_mae_m": 2.162628679036499,
+      "grouped_mae_m": 2.1849570080704184
+    },
+    {
+      "log": 18,
+      "frames": 10,
+      "detections": 58,
+      "reference": 50,
+      "matched": 29,
+      "unmatched_detections": 29,
+      "missed_labels": 21,
+      "used_points": 29,
+      "low_point_fallback": 0,
+      "whole_fallback": 0,
+      "yaw_fallback": 0,
+      "coverage": 1.0,
+      "no_inliers": 0,
+      "minority_inliers": 1,
+      "methods": {
+        "camera": {
+          "mae_m": 3.890880642451606,
+          "median_ae_m": 2.4857284134841287,
+          "rmse_m": 5.269646271320291,
+          "bias_m": 0.34105794125063527,
+          "within_2m": 0.3448275862068966,
+          "max_error_m": 15.255030991515262
+        },
+        "whole": {
+          "mae_m": 1.2565435898350916,
+          "median_ae_m": 1.18476552255499,
+          "rmse_m": 1.4881664427100374,
+          "bias_m": 1.0496498918653483,
+          "within_2m": 0.7586206896551724,
+          "max_error_m": 2.99995862056128
+        },
+        "central": {
+          "mae_m": 0.5767309579218787,
+          "median_ae_m": 0.23311165611905338,
+          "rmse_m": 1.5237803260450902,
+          "bias_m": 0.031134341608995024,
+          "within_2m": 0.9655172413793104,
+          "max_error_m": 7.911150936536814
+        },
+        "yaw": {
+          "mae_m": 0.7237235406672643,
+          "median_ae_m": 0.3369805575741154,
+          "rmse_m": 1.5596810921218847,
+          "bias_m": 0.10523393896680433,
+          "within_2m": 0.9655172413793104,
+          "max_error_m": 7.798088821805493
+        }
+      },
+      "gated_mae_m": 0.9346822743793202,
+      "grouped_mae_m": 0.9399659925074685
+    },
+    {
+      "log": 19,
+      "frames": 10,
+      "detections": 59,
+      "reference": 91,
+      "matched": 29,
+      "unmatched_detections": 30,
+      "missed_labels": 62,
+      "used_points": 29,
+      "low_point_fallback": 0,
+      "whole_fallback": 0,
+      "yaw_fallback": 0,
+      "coverage": 1.0,
+      "no_inliers": 1,
+      "minority_inliers": 5,
+      "methods": {
+        "camera": {
+          "mae_m": 5.5343326493075224,
+          "median_ae_m": 3.552280668274694,
+          "rmse_m": 8.263672081852887,
+          "bias_m": -5.418684916554152,
+          "within_2m": 0.41379310344827586,
+          "max_error_m": 23.90899199190101
+        },
+        "whole": {
+          "mae_m": 2.482198049437537,
+          "median_ae_m": 1.3381660835624096,
+          "rmse_m": 4.168110718413974,
+          "bias_m": -0.32607782057524476,
+          "within_2m": 0.7586206896551724,
+          "max_error_m": 14.03520933697941
+        },
+        "central": {
+          "mae_m": 2.9792978176235065,
+          "median_ae_m": 0.3429293232929176,
+          "rmse_m": 6.831877905317231,
+          "bias_m": -2.3736061334476237,
+          "within_2m": 0.7931034482758621,
+          "max_error_m": 28.34510243021309
+        },
+        "yaw": {
+          "mae_m": 4.950272143690285,
+          "median_ae_m": 1.3437763979994806,
+          "rmse_m": 8.66625865859323,
+          "bias_m": -4.591297132037517,
+          "within_2m": 0.5172413793103449,
+          "max_error_m": 28.38640677599781
+        }
+      },
+      "gated_mae_m": 2.4947150471560664,
+      "grouped_mae_m": 2.451256135464347
+    },
+    {
+      "log": 20,
+      "frames": 10,
+      "detections": 58,
+      "reference": 79,
+      "matched": 46,
+      "unmatched_detections": 12,
+      "missed_labels": 33,
+      "used_points": 46,
+      "low_point_fallback": 0,
+      "whole_fallback": 0,
+      "yaw_fallback": 0,
+      "coverage": 1.0,
+      "no_inliers": 1,
+      "minority_inliers": 2,
+      "methods": {
+        "camera": {
+          "mae_m": 1.6396745415802565,
+          "median_ae_m": 1.2994070953727617,
+          "rmse_m": 2.0585482851976584,
+          "bias_m": 0.5316683402820275,
+          "within_2m": 0.717391304347826,
+          "max_error_m": 6.289860253564996
+        },
+        "whole": {
+          "mae_m": 1.5738964599466596,
+          "median_ae_m": 1.108376855323355,
+          "rmse_m": 2.795922001130839,
+          "bias_m": 0.5448479337426181,
+          "within_2m": 0.8478260869565217,
+          "max_error_m": 13.66601447280133
+        },
+        "central": {
+          "mae_m": 1.5037832876081791,
+          "median_ae_m": 0.13388598413531572,
+          "rmse_m": 5.275078824652636,
+          "bias_m": -0.9612741577636428,
+          "within_2m": 0.9347826086956522,
+          "max_error_m": 30.158477522184988
+        },
+        "yaw": {
+          "mae_m": 3.2075845156841307,
+          "median_ae_m": 0.333861270310555,
+          "rmse_m": 7.0645547038778655,
+          "bias_m": -2.471177818343027,
+          "within_2m": 0.8260869565217391,
+          "max_error_m": 24.70719144259833
+        }
+      },
+      "gated_mae_m": 0.8098825749130382,
+      "grouped_mae_m": 0.8061263326168506
+    },
+    {
+      "log": 21,
+      "frames": 10,
+      "detections": 44,
+      "reference": 49,
+      "matched": 23,
+      "unmatched_detections": 21,
+      "missed_labels": 26,
+      "used_points": 23,
+      "low_point_fallback": 0,
+      "whole_fallback": 0,
+      "yaw_fallback": 0,
+      "coverage": 1.0,
+      "no_inliers": 1,
+      "minority_inliers": 2,
+      "methods": {
+        "camera": {
+          "mae_m": 2.3324951445491533,
+          "median_ae_m": 2.1792671200829083,
+          "rmse_m": 2.797093396916642,
+          "bias_m": -0.5925197265389278,
+          "within_2m": 0.4782608695652174,
+          "max_error_m": 6.065787255839034
+        },
+        "whole": {
+          "mae_m": 1.0878498462749087,
+          "median_ae_m": 0.8590048699553421,
+          "rmse_m": 1.4980648703241193,
+          "bias_m": 0.6216255345226522,
+          "within_2m": 0.9565217391304348,
+          "max_error_m": 5.361579585150949
+        },
+        "central": {
+          "mae_m": 0.8259435850356723,
+          "median_ae_m": 0.12207473980936356,
+          "rmse_m": 2.02266983984824,
+          "bias_m": -0.6592036726831321,
+          "within_2m": 0.9130434782608695,
+          "max_error_m": 7.644356910801974
+        },
+        "yaw": {
+          "mae_m": 2.2252132293186544,
+          "median_ae_m": 0.2506359811488714,
+          "rmse_m": 4.159015437471016,
+          "bias_m": -1.5309901413111213,
+          "within_2m": 0.6521739130434783,
+          "max_error_m": 15.51916426319427
+        }
+      },
+      "gated_mae_m": 0.8637777783851442,
+      "grouped_mae_m": 0.35743180998005125
+    },
+    {
+      "log": 22,
+      "frames": 10,
+      "detections": 20,
+      "reference": 9,
+      "matched": 5,
+      "unmatched_detections": 15,
+      "missed_labels": 4,
+      "used_points": 5,
+      "low_point_fallback": 0,
+      "whole_fallback": 0,
+      "yaw_fallback": 0,
+      "coverage": 1.0,
+      "no_inliers": 0,
+      "minority_inliers": 0,
+      "methods": {
+        "camera": {
+          "mae_m": 5.798650382834401,
+          "median_ae_m": 5.3295926865336085,
+          "rmse_m": 6.0812461833859155,
+          "bias_m": -4.058989864974764,
+          "within_2m": 0.0,
+          "max_error_m": 8.52112905714732
+        },
+        "whole": {
+          "mae_m": 1.3006480433684344,
+          "median_ae_m": 0.9962417685052785,
+          "rmse_m": 1.6683368578096502,
+          "bias_m": 1.3006480433684344,
+          "within_2m": 0.8,
+          "max_error_m": 3.3496376051423624
+        },
+        "central": {
+          "mae_m": 1.6366238994082138,
+          "median_ae_m": 0.6277595382297818,
+          "rmse_m": 2.7762504263913663,
+          "bias_m": -0.7712449979711848,
+          "within_2m": 0.8,
+          "max_error_m": 6.019672243448497
+        },
+        "yaw": {
+          "mae_m": 1.8796031601107792,
+          "median_ae_m": 0.7007715511799475,
+          "rmse_m": 3.277023449602052,
+          "bias_m": -0.9758310932831499,
+          "within_2m": 0.8,
+          "max_error_m": 7.138585633484823
+        }
+      },
+      "gated_mae_m": 1.6363383266782492,
+      "grouped_mae_m": 0.592598919723342
+    },
+    {
+      "log": 23,
+      "frames": 10,
+      "detections": 16,
+      "reference": 8,
+      "matched": 8,
+      "unmatched_detections": 8,
+      "missed_labels": 0,
+      "used_points": 8,
+      "low_point_fallback": 0,
+      "whole_fallback": 0,
+      "yaw_fallback": 0,
+      "coverage": 1.0,
+      "no_inliers": 0,
+      "minority_inliers": 0,
+      "methods": {
+        "camera": {
+          "mae_m": 3.937406227629406,
+          "median_ae_m": 3.466121665007897,
+          "rmse_m": 5.135759475971952,
+          "bias_m": -1.914243052270992,
+          "within_2m": 0.5,
+          "max_error_m": 10.268599859812305
+        },
+        "whole": {
+          "mae_m": 1.4061274268514077,
+          "median_ae_m": 1.1781482189234147,
+          "rmse_m": 1.5559907336265657,
+          "bias_m": 1.4061274268514077,
+          "within_2m": 0.875,
+          "max_error_m": 3.1203374771496115
+        },
+        "central": {
+          "mae_m": 0.40782748487840803,
+          "median_ae_m": 0.1632533970386767,
+          "rmse_m": 0.5708861261506075,
+          "bias_m": 0.40782748487840803,
+          "within_2m": 1.0,
+          "max_error_m": 1.3335372064301936
+        },
+        "yaw": {
+          "mae_m": 0.4917665502671944,
+          "median_ae_m": 0.4756988048400359,
+          "rmse_m": 0.5602115169145283,
+          "bias_m": 0.4917665502671944,
+          "within_2m": 1.0,
+          "max_error_m": 0.9759089749286218
+        }
+      },
+      "gated_mae_m": 0.4003831965525766,
+      "grouped_mae_m": 0.4003018843670729
+    },
+    {
+      "log": 24,
+      "frames": 10,
+      "detections": 75,
+      "reference": 77,
+      "matched": 42,
+      "unmatched_detections": 33,
+      "missed_labels": 35,
+      "used_points": 42,
+      "low_point_fallback": 0,
+      "whole_fallback": 0,
+      "yaw_fallback": 0,
+      "coverage": 1.0,
+      "no_inliers": 0,
+      "minority_inliers": 4,
+      "methods": {
+        "camera": {
+          "mae_m": 2.959095474691917,
+          "median_ae_m": 1.3031107753799258,
+          "rmse_m": 4.86366174443943,
+          "bias_m": 1.7993240072939405,
+          "within_2m": 0.5952380952380952,
+          "max_error_m": 18.519714686354966
+        },
+        "whole": {
+          "mae_m": 2.108148807391257,
+          "median_ae_m": 1.066770363250817,
+          "rmse_m": 3.9652862913535554,
+          "bias_m": 0.9396076629774015,
+          "within_2m": 0.8095238095238095,
+          "max_error_m": 17.498905767917435
+        },
+        "central": {
+          "mae_m": 1.8375918377728464,
+          "median_ae_m": 0.1806712059769815,
+          "rmse_m": 5.094859201933228,
+          "bias_m": -1.5472076458615702,
+          "within_2m": 0.8809523809523809,
+          "max_error_m": 23.21382513572491
+        },
+        "yaw": {
+          "mae_m": 5.5478307799336495,
+          "median_ae_m": 0.2560286530155471,
+          "rmse_m": 11.148841601484452,
+          "bias_m": -2.858235474306559,
+          "within_2m": 0.6904761904761905,
+          "max_error_m": 40.33470707780048
+        }
+      },
+      "gated_mae_m": 0.9068385856474117,
+      "grouped_mae_m": 0.9104250009319586
+    }
+  ],
+  "diagnostics": {
+    "at_least_3_points": {
+      "n": 693,
+      "methods": {
+        "camera": {
+          "mae_m": 3.3041089708051414,
+          "median_ae_m": 2.0852464158067328,
+          "rmse_m": 4.870856953337394,
+          "bias_m": -0.007591658728654866,
+          "within_2m": 0.4805194805194805,
+          "max_error_m": 26.1240011024831
+        },
+        "whole": {
+          "mae_m": 1.7680727902800277,
+          "median_ae_m": 1.0734187102867416,
+          "rmse_m": 3.892372021648685,
+          "bias_m": 0.9794030421816956,
+          "within_2m": 0.784992784992785,
+          "max_error_m": 58.980479946443445
+        },
+        "central": {
+          "mae_m": 1.4436118268691611,
+          "median_ae_m": 0.26573921940689615,
+          "rmse_m": 4.214807095231112,
+          "bias_m": -0.8637398171436667,
+          "within_2m": 0.8802308802308803,
+          "max_error_m": 44.39246868355479
+        },
+        "yaw": {
+          "mae_m": 3.251412366960531,
+          "median_ae_m": 0.4387645005137131,
+          "rmse_m": 7.804811734861029,
+          "bias_m": -1.4139124649420736,
+          "within_2m": 0.7792207792207793,
+          "max_error_m": 45.66952193649769
+        }
+      }
+    },
+    "below_20m": {
+      "n": 192,
+      "methods": {
+        "camera": {
+          "mae_m": 1.2758622113017961,
+          "median_ae_m": 1.0483887424722722,
+          "rmse_m": 1.5806473818327536,
+          "bias_m": 0.45141682217579443,
+          "within_2m": 0.828125,
+          "max_error_m": 7.079903351390172
+        },
+        "whole": {
+          "mae_m": 1.4761687279971867,
+          "median_ae_m": 1.3678578959375418,
+          "rmse_m": 1.6522077088625593,
+          "bias_m": 1.4761687279971867,
+          "within_2m": 0.734375,
+          "max_error_m": 3.7095913026591703
+        },
+        "central": {
+          "mae_m": 0.45792114850751275,
+          "median_ae_m": 0.18721066270905684,
+          "rmse_m": 1.2895391101983449,
+          "bias_m": 0.10732678362282855,
+          "within_2m": 0.9791666666666666,
+          "max_error_m": 10.427377886412911
+        },
+        "yaw": {
+          "mae_m": 0.46557265408545545,
+          "median_ae_m": 0.20804104781623067,
+          "rmse_m": 1.341031278170971,
+          "bias_m": 0.11912629650519659,
+          "within_2m": 0.9791666666666666,
+          "max_error_m": 10.523853869913149
+        }
+      }
+    },
+    "20_to_under_40m": {
+      "n": 278,
+      "methods": {
+        "camera": {
+          "mae_m": 2.917360409217625,
+          "median_ae_m": 2.265302514618387,
+          "rmse_m": 3.816291191406079,
+          "bias_m": -0.13749250508044464,
+          "within_2m": 0.420863309352518,
+          "max_error_m": 17.603440110928542
+        },
+        "whole": {
+          "mae_m": 1.4319642262096508,
+          "median_ae_m": 0.9856825374444931,
+          "rmse_m": 2.646709736919864,
+          "bias_m": 1.033343585265669,
+          "within_2m": 0.8345323741007195,
+          "max_error_m": 27.79854109599745
+        },
+        "central": {
+          "mae_m": 1.2039140871319123,
+          "median_ae_m": 0.2864721096612932,
+          "rmse_m": 3.072804636429485,
+          "bias_m": -0.6088658947803185,
+          "within_2m": 0.8812949640287769,
+          "max_error_m": 23.21382513572491
+        },
+        "yaw": {
+          "mae_m": 2.0398753918192662,
+          "median_ae_m": 0.43515331280950065,
+          "rmse_m": 4.909829206184736,
+          "bias_m": -1.2767342678562836,
+          "within_2m": 0.8237410071942446,
+          "max_error_m": 27.802150072196532
+        }
+      }
+    },
+    "40m_and_above": {
+      "n": 223,
+      "methods": {
+        "camera": {
+          "mae_m": 5.532537123029229,
+          "median_ae_m": 4.035634286355652,
+          "rmse_m": 7.309027840647807,
+          "bias_m": -0.2408526141002098,
+          "within_2m": 0.2556053811659193,
+          "max_error_m": 26.1240011024831
+        },
+        "whole": {
+          "mae_m": 2.4384035560641997,
+          "median_ae_m": 0.9323979902849402,
+          "rmse_m": 5.999928315213433,
+          "bias_m": 0.4844502051686065,
+          "within_2m": 0.7668161434977578,
+          "max_error_m": 58.980479946443445
+        },
+        "central": {
+          "mae_m": 2.5910942568798867,
+          "median_ae_m": 0.36305777602230194,
+          "rmse_m": 6.480974706591141,
+          "bias_m": -2.0175503003911013,
+          "within_2m": 0.7937219730941704,
+          "max_error_m": 44.39246868355479
+        },
+        "yaw": {
+          "mae_m": 7.1603294250828915,
+          "median_ae_m": 1.0396099608928253,
+          "rmse_m": 12.557898759855664,
+          "bias_m": -2.9048495994161794,
+          "within_2m": 0.5515695067264574,
+          "max_error_m": 45.66952193649769
+        }
+      }
+    }
+  },
+  "comparison": {
+    "camera": {
+      "mae_m": 3.3041089708051414,
+      "median_ae_m": 2.0852464158067328,
+      "rmse_m": 4.870856953337394,
+      "bias_m": -0.007591658728654866,
+      "within_2m": 0.4805194805194805,
+      "max_error_m": 26.1240011024831,
+      "p95_m": 10.962762242212476,
+      "over_5m": 143,
+      "over_10m": 42
+    },
+    "whole": {
+      "mae_m": 1.7680727902800277,
+      "median_ae_m": 1.0734187102867416,
+      "rmse_m": 3.892372021648685,
+      "bias_m": 0.9794030421816956,
+      "within_2m": 0.784992784992785,
+      "max_error_m": 58.980479946443445,
+      "p95_m": 4.1687874080644685,
+      "over_5m": 33,
+      "over_10m": 16
+    },
+    "central": {
+      "mae_m": 1.4436118268691611,
+      "median_ae_m": 0.26573921940689615,
+      "rmse_m": 4.214807095231112,
+      "bias_m": -0.8637398171436667,
+      "within_2m": 0.8802308802308803,
+      "max_error_m": 44.39246868355479,
+      "p95_m": 8.161355867402955,
+      "over_5m": 63,
+      "over_10m": 31
+    },
+    "gated": {
+      "mae_m": 1.0199080493699328,
+      "median_ae_m": 0.2558255155539051,
+      "rmse_m": 2.619540536102359,
+      "bias_m": -0.3800207907210237,
+      "within_2m": 0.9047619047619048,
+      "max_error_m": 18.519714686354966,
+      "p95_m": 6.038806053001306,
+      "over_5m": 48,
+      "over_10m": 19
+    },
+    "grouped": {
+      "mae_m": 0.8515155504550713,
+      "median_ae_m": 0.2401502121450818,
+      "rmse_m": 2.371818849102871,
+      "bias_m": -0.17531625489074268,
+      "within_2m": 0.9365079365079365,
+      "max_error_m": 18.519714686354966,
+      "p95_m": 5.325365384558281,
+      "over_5m": 38,
+      "over_10m": 15
+    }
+  },
+  "gated_fallback": 4,
+  "grouped_fallback": 5,
+  "contrasts": {
+    "camera": {
+      "reference": "camera",
+      "comparison": "reference minus grouped MAE",
+      "delta_m": 2.45259342035007,
+      "logs_won": 24,
+      "n_with_matches": 24,
+      "valid_draws": 2000,
+      "percentile_95_m": [
+        2.0493894086624276,
+        2.917161239398527
+      ]
+    },
+    "whole": {
+      "reference": "whole",
+      "comparison": "reference minus grouped MAE",
+      "delta_m": 0.9165572398249563,
+      "logs_won": 24,
+      "n_with_matches": 24,
+      "valid_draws": 2000,
+      "percentile_95_m": [
+        0.6336517045438161,
+        1.2714394501008537
+      ]
+    },
+    "central": {
+      "reference": "central",
+      "comparison": "reference minus grouped MAE",
+      "delta_m": 0.5920962764140897,
+      "logs_won": 19,
+      "n_with_matches": 24,
+      "valid_draws": 2000,
+      "percentile_95_m": [
+        0.3289404062439981,
+        0.905924397135783
+      ]
+    },
+    "gated": {
+      "reference": "gated",
+      "comparison": "reference minus grouped MAE",
+      "delta_m": 0.1683924989148615,
+      "logs_won": 18,
+      "n_with_matches": 24,
+      "valid_draws": 2000,
+      "percentile_95_m": [
+        0.07159517930301719,
+        0.29513054228732216
+      ]
+    }
+  },
+  "checks": {
+    "positive_lower_bound": true,
+    "large_errors_not_increased": false
+  },
+  "replacement_supported": false
+}
