@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>表面暗斑检测实验</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f6f8;color:#142839;font:15px/1.6 system-ui;margin:0 auto;padding:4vh 4vw;max-width:1140px}small{font:bold 12px monospace;color:#17675e;letter-spacing:2px}h1{margin:4px 0 8px;font-size:32px}h2{font-size:20px;margin:26px 0 8px}p{color:#465c6b;margin:5px 0 14px}table{width:100%;border-collapse:collapse;background:white;white-space:nowrap;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:9px 13px;border-bottom:1px solid #dbe2e8}th{background:#193146;color:white}td:nth-child(-n+2),th:nth-child(-n+2){text-align:left}td:nth-child(7){font-weight:bold;color:#006858}select{font:inherit;margin:0 7px 10px 0;padding:5px 10px;background:white;border:1px solid #a9b9c1;border-radius:4px}#tiles{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}figure{margin:0;max-width:370px}canvas{width:100%;display:block}figcaption{padding-top:4px;font-size:14px}
+</style>
+<small>QA / 01　合成数据</small><h1>表面暗斑检测实验</h1>
+<p>同一批 200 张 64×48 灰度图，分别改变光照、缺陷对比度和噪声。每组含 100 个缺陷，每图最多预测一个框。定位偏差同时计一次误报和一次漏检。</p>
+<div style="overflow:auto"><table><thead><tr><th>场景</th><th>方法</th><th>阈值</th><th>命中</th><th>误报</th><th>漏检</th><th>F1</th><th>P95 微秒</th></tr></thead><tbody></tbody></table></div>
+<h2>逐例检查</h2><p>青色实线为标注，橙色虚线为预测。交并比达到 0.5 计为命中。每组每类最多展示 3 例。耗时含 Python 调用，不含文件读写。</p>
+<div id="filters"></div><div id="tiles"></div>
+<script>
+const [rows,examples]=/*DATA*/;
+const q=x=>document.querySelector(x);
+for(const row of rows){const tr=q('tbody').insertRow();for(const value of row)tr.insertCell().textContent=value}
+const filters=['全部场景','全部方法','全部结果'].map((name,i)=>{
+ const s=document.createElement('select');s.setAttribute('aria-label',name);s.add(new Option(name,''));
+ for(const v of new Set(examples.map(e=>e[i])))s.add(new Option(v,v));
+ s.onchange=render;q('#filters').append(s);return s});
+function render(){
+ q('#tiles').replaceChildren();
+ for(const ex of examples.filter(e=>filters.every((s,i)=>!s.value||e[i]===s.value))){
+ const f=document.createElement('figure'),c=document.createElement('canvas'),title=document.createElement('figcaption');
+ f.append(c,title);q('#tiles').append(f);title.textContent=ex.slice(0,3).join(' · ');
+ c.width=512;c.height=384;const ctx=c.getContext('2d'),img=new Image();
+ img.onload=()=>{ctx.imageSmoothingEnabled=false;ctx.drawImage(img,0,0,512,384);
+ for(const i of [4,5]){if(!ex[i])continue;const [x,y,r,b]=ex[i];ctx.lineWidth=4;ctx.strokeStyle=i===4?'#00ffe4':'#ff7900';ctx.setLineDash(i===4?[]:[7,5]);ctx.strokeRect(x*8,y*8,(r-x)*8,(b-y)*8)}};
+ img.src='data:image/png;base64,'+ex[3];}
+ if(!q('#tiles').children.length)q('#tiles').textContent='该组合没有样例。';
+}
+render();
+</script></html>

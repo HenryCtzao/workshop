@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>门店销量与库存</title><style>
+*{box-sizing:border-box}body{margin:4vh auto;padding:0 4vw;max-width:1150px;background:#f6f6f0;color:#172e37;font:15px/1.65 system-ui}h1{margin:5px 0;font-size:32px}small{font:bold 13px monospace;letter-spacing:2px}p{color:#48636c;margin:3px 0 16px}select{font:inherit;padding:6px 10px;border:1px solid #b4c5c5;background:white;margin:4px 12px 10px 0}section{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0 20px}article{flex:1;min-width:145px;padding:18px;background:#163843;color:#dfebe6}strong{display:block;font-size:27px;color:white}table{white-space:nowrap;width:100%;border-collapse:collapse;background:white}th,td{text-align:right;border-bottom:1px solid #dae0de;padding:10px 12px;font-variant-numeric:tabular-nums}th{background:#e3eae5}b{color:#b24310}div{overflow:auto}h2{font-size:19px;margin:14px 0 4px}
+</style><small>OPERATIONS / 02　模拟数据</small><h1>门店销量与库存</h1>
+<p>两家门店 · 三款车型 · 2026 年 1 月 8 日至 2 月 11 日滚动回测</p>
+<label>门店 <select id="dealer"><option value="">全部</option><option>广州店</option><option>深圳店</option></select></label>
+<label>车型 <select id="model"><option value="">全部</option><option>A</option><option>B</option><option>C</option></select></label>
+<label>场景 <select id="promo"><option value="">全部日期</option><option value="1">促销日</option><option value="0">平日</option></select></label>
+<section></section><p id="note"></p><h2>开店前补货建议与当日实绩</h2>
+<p>按过去 7 天平均销量备足 3 天库存。橙色数字为建议补货量。实际销量受库存限制，缺货损失仅在模拟中可观察。</p>
+<div><table><thead><tr><th>日期</th><th>门店</th><th>车型</th><th>促销</th><th>期初库存</th><th>预测</th><th>实际</th><th>损失</th><th>可售天数</th><th>建议补货</th></tr></thead><tbody></tbody></table></div>
+<script>
+const rows=/*ROWS*/;
+const selects=[...document.querySelectorAll('select')],q=s=>document.querySelector(s);
+function show(){
+const data=rows.filter(r=>selects.every(s=>!s.value||String(r[s.id])===s.value)).reverse();
+const sum=f=>data.reduce((a,r)=>a+f(r),0),units=sum(r=>r.sold);
+const wape=k=>units?(100*sum(r=>Math.abs(r.sold-r[k]))/units).toFixed(1)+'%':'—';
+q('section').replaceChildren();
+for(const [k,v] of [['实际销量',units],['模拟缺货损失',sum(r=>r.lost)],['昨日值 WAPE',wape('prior')],['七日均值 WAPE',wape('forecast')]]){
+ const a=document.createElement('article'),b=document.createElement('strong');a.textContent=k;b.textContent=v;a.append(b);q('section').append(a)}
+q('#note').textContent=data.length+' 条记录。WAPE = 绝对误差之和 ÷ 实际销量之和，越低越好。零销量时不计算比率。';
+q('tbody').replaceChildren();for(const r of data){const tr=q('tbody').insertRow();for(const x of [r.day,r.dealer,r.model,r.promo?'是':'否',r.opening,r.forecast.toFixed(1),r.sold,r.lost,r.cover_days?.toFixed(1)??'—'])tr.insertCell().textContent=x;
+const end=tr.insertCell(),n=document.createElement(r.order_qty?'b':'span');n.textContent=r.order_qty;end.append(n)}
+}
+selects.forEach(s=>s.onchange=show);show();
+</script></html>

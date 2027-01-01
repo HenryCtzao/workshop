@@ -1,0 +1,12 @@
+local/
+*.jpg
+*.png
+*.npz
+*.feather
+*.onnx
+__pycache__/
+.pytest_cache/
+*.download
+*.log
+*.jsonl
+*.db

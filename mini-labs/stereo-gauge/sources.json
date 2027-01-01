@@ -1,0 +1,114 @@
+{
+  "commit": "49486f61fb25722cbcf586b7f4320921d46fb38e",
+  "version": "4.12.0",
+  "files": {
+    "left01.jpg": {
+      "git": "6ade32006e4af484d433fbde43948fa550ed7768",
+      "bytes": 27908
+    },
+    "left02.jpg": {
+      "git": "457820e90aa2ff189ffb62fd7fdcc81d66c7885e",
+      "bytes": 28611
+    },
+    "left03.jpg": {
+      "git": "7f3990f4efb8821eda383b47854d5678ea9c037e",
+      "bytes": 29553
+    },
+    "left04.jpg": {
+      "git": "3144a18f5fca6aa6ac98c66ff1a0dd5e99908495",
+      "bytes": 25150
+    },
+    "left05.jpg": {
+      "git": "7b5713180ac84e107aa5760bd406232b7663224a",
+      "bytes": 28743
+    },
+    "left06.jpg": {
+      "git": "1c6a217cfd37aa6c921e86bc57b9f51446bbafc1",
+      "bytes": 28530
+    },
+    "left07.jpg": {
+      "git": "46acbb9eb6479377dafd15bc80a788f359679d33",
+      "bytes": 29864
+    },
+    "left08.jpg": {
+      "git": "0fe76460367be24df0c2d4c76db72642343263f1",
+      "bytes": 28689
+    },
+    "left09.jpg": {
+      "git": "5d17e957233e0d05a30385578728e90d2718ce0b",
+      "bytes": 27244
+    },
+    "left11.jpg": {
+      "git": "7ca2a147679037f34a0d8fa8110eb011b465b275",
+      "bytes": 27749
+    },
+    "left12.jpg": {
+      "git": "897955d77016654db3635a9ca5c2d6a9492042f2",
+      "bytes": 25603
+    },
+    "left13.jpg": {
+      "git": "e2f060f2f5255f10261c6abfa405dcc325450585",
+      "bytes": 28129
+    },
+    "left14.jpg": {
+      "git": "1dec7c6828e97553e4a697fb1a7f5bdce943057d",
+      "bytes": 27875
+    },
+    "right01.jpg": {
+      "git": "4d6071b8baaee9b8345653796976c63541714ced",
+      "bytes": 27072
+    },
+    "right02.jpg": {
+      "git": "6c0fab09435a624b85ccfe8714e17992ef1c1214",
+      "bytes": 27263
+    },
+    "right03.jpg": {
+      "git": "75027611d105fbe83f259f793534f731706de6a3",
+      "bytes": 28652
+    },
+    "right04.jpg": {
+      "git": "958973bc6b8ae7d8b5ac328e0d94aacbcabab27d",
+      "bytes": 24314
+    },
+    "right05.jpg": {
+      "git": "926c82582a88cd54c00251fb93d18e2a4f1295e9",
+      "bytes": 26307
+    },
+    "right06.jpg": {
+      "git": "69a7994f8f129e82c9fb5884c061c4e4ead961a4",
+      "bytes": 27849
+    },
+    "right07.jpg": {
+      "git": "9aff92bd49a46e5211f16e15b926a329b23c8da1",
+      "bytes": 28426
+    },
+    "right08.jpg": {
+      "git": "abb794a12bb0518ed4bc16d4d7a8d88a133bbbdd",
+      "bytes": 28292
+    },
+    "right09.jpg": {
+      "git": "a6dd6f992564b819fee698f6bdd13471de00966f",
+      "bytes": 25915
+    },
+    "right11.jpg": {
+      "git": "29b99bec3f264c10be7e731f4f3db5ccea70de73",
+      "bytes": 25725
+    },
+    "right12.jpg": {
+      "git": "35b2d07f49dde43a9caff9f4cf862040188c4248",
+      "bytes": 24796
+    },
+    "right13.jpg": {
+      "git": "d504a46b9ea9ba3874c7d8b74b4a5edad247c6ea",
+      "bytes": 27379
+    },
+    "right14.jpg": {
+      "git": "2decf1e761ebb203e1f95951979f425f2b8ee570",
+      "bytes": 25748
+    },
+    "stereo_calib.xml": {
+      "git": "0772302c99ab52620b4f5693857056988adeeb5e",
+      "bytes": 433
+    }
+  }
+}

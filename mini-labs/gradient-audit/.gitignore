@@ -1,0 +1,6 @@
+local/
+*.npz
+__pycache__/
+*.npy
+.pytest_cache/
+*.tmp

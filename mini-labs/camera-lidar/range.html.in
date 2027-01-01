@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';img-src data:;style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>车辆估距复核台</title>
+<style>
+:root{--black:#172633;--navy:#233846;--paper:#fff;--sub:#566b7a;--line:#dae3e9;--prime:#136057;--bright:#7af6cc;--orange:#af491d;--fog:#f2f5f7}
+*{box-sizing:border-box}body{margin:0;background:var(--fog);color:var(--black);font:14px/1.55 "Microsoft YaHei UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1520px;width:96%;margin:auto;padding:24px 0}
+header,.bar,.opts,.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+header,.bar{justify-content:space-between}header{margin-bottom:17px}
+h1,h2,h3,p{margin:0}h1{font-size:28px;letter-spacing:.05em}h2{font-size:17px}h3{font-size:15px}p,small{color:var(--sub);font-size:13px}a{color:var(--prime)}
+.kicker{font:700 11px/1.6 "Segoe UI",sans-serif;color:var(--prime);letter-spacing:.17em}
+button,select{background:white;border:1px solid #c8d3db;padding:7px 12px;cursor:pointer;color:inherit;font:inherit;border-radius:7px}
+button:hover,select:hover{border-color:var(--prime)}:focus-visible{outline:3px solid #ffc269}
+input[type=checkbox]{accent-color:var(--prime);vertical-align:middle}
+button.on,button[aria-pressed=true]{background:var(--prime);color:white;border-color:var(--prime)}
+.nav{display:flex;gap:4px;background:white;border:1px solid var(--line);border-radius:10px;padding:3px}.nav button{border:none}
+.top{display:grid;grid-template-columns:repeat(5,1fr);border-radius:12px;background:var(--black);color:white;margin:0 0 16px;padding:16px 8px}
+.top>div{padding:0 20px}.top>div+div{border-left:1px solid #394b57}.top small{font-size:12px;color:#b8c9d4}.top b{font:600 26px/1.4 "Segoe UI",sans-serif;display:block}.top .primary b{color:var(--bright)}
+.card{background:white;border:1px solid var(--line);border-radius:12px;padding:17px;min-width:0}
+.spl{display:grid;grid-template-columns:minmax(0,1.86fr) minmax(355px,1fr);align-items:start;gap:14px}
+.spl .col{display:grid;gap:12px;min-width:0}.label{color:var(--sub);font-size:12px}
+.step{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.controls{margin-bottom:12px}
+.image{background:var(--black);border-radius:8px;overflow:hidden;position:relative}
+#street{width:100%;height:auto;display:block;cursor:crosshair;outline:0}
+#frameLabel{position:absolute;top:12px;left:12px;font:14px/1.6 Consolas,monospace;padding:2px 8px;border-radius:5px;background:#111f2bdb;color:#fff;pointer-events:none}
+.opts{margin-top:12px;gap:9px 14px;font-size:13px;color:#344e5f}.legend{display:inline-block;vertical-align:middle;width:12px;height:12px;background:#13a581;border-radius:3px;margin-right:4px}
+.range{font-size:12px;color:var(--sub);display:flex;align-items:center;gap:6px}
+.range i{height:6px;display:block;background:linear-gradient(90deg,#ff8039,#f5f570,#68e8cd,#5085ff);border-radius:2px;width:80px}
+#meta{margin-top:12px;font-size:12px;color:var(--sub);overflow-wrap:anywhere}
+#position{font:13px Consolas,monospace;min-width:65px;text-align:center}#filter{max-width:100%}
+.chip{display:inline-block;padding:3px 8px;border-radius:4px;font-size:12px;color:var(--prime);background:#e5f4f0}.chip.warn{color:#9d4525;background:#fff0e7}
+table{font-size:13px;border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;margin:9px 0}
+td,th{text-align:right;padding:8px 6px;border-bottom:1px solid #e3e9ed}td:first-child,th:first-child{text-align:left}th{color:var(--sub);font-weight:500}
+td.good{color:var(--prime);font-weight:700}td.bad{color:var(--orange);font-weight:700}.hl{background:#eef7f4}
+#hist{display:block;width:100%;height:auto;margin-bottom:8px}
+.note{background:#f1f6f6;font-size:13px;line-height:1.7;border-radius:6px;padding:10px 12px;color:#334e57}
+#dlist{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;max-height:150px;overflow:auto}#dlist button{font-size:12px;padding:5px 9px}
+#pairHint{font-size:12px;margin-top:8px}.foot{font:12px/1.8 "Segoe UI","Microsoft YaHei UI",sans-serif;color:var(--sub);margin:18px 0 0}
+#results .card{margin-top:13px}.scroll{overflow:auto}.scroll table{min-width:630px}
+.viewlabel strong{font-size:18px}.viewlabel{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.dot{width:8px;height:8px;display:inline-block;border-radius:50%;background:var(--prime)}
+.btns{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.btns select{max-width:155px}
+table button{padding:3px 10px;font-size:12px}.muted{color:var(--sub)}.warn{color:var(--orange)}
+[hidden]{display:none!important}
+@media(max-width:1050px){.spl{grid-template-columns:1fr}.top>div{padding:0 12px}.top b{font-size:23px}#street{max-height:none}.spl .col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:730px){main{width:94%;padding:16px 0}h1{font-size:24px}.nav button{padding:7px 11px}.top{grid-template-columns:1fr 1fr;padding:10px 0;gap:10px 0}.top>div+div:nth-child(odd){border:0}.top>div:last-child{grid-column:span 2}.top b{font-size:22px}.card{padding:12px}.spl .col{grid-template-columns:1fr}.opts{gap:9px 11px}.step{justify-content:space-between;width:100%}#filter{width:100%}button,select{font-size:13px;padding:7px 9px}#frameLabel{font-size:11px;top:6px;left:6px}#meta{font-size:11px}.foot{font-size:11px;overflow-wrap:anywhere}.btns select{max-width:120px}td,th{padding:8px 4px}}
+</style></head>
+<body><main>
+<header><div><div class="kicker">PERCEPTION LAB　/　CAMERA + LIDAR</div><h1>车辆估距复核台</h1><p>Argoverse 2 实拍道路　前向相机与激光点云　离线研究样本</p></div>
+<div class="nav"><button id="single" aria-pressed="true">逐车复核</button><button id="batch" aria-pressed="false">整组表现</button></div></header>
+<div class="top" id="metrics"></div>
+<p id="selectionNote" class="note" style="margin:0 0 12px" hidden></p>
+<div id="review" class="spl">
+<div class="card"><div class="bar controls">
+<select id="filter" aria-label="筛选目标"><option value="worst">中心法误差从大到小</option><option value="gains">整框法改善最多</option><option value="mixed">目标内点不足一半</option><option value="time">按帧查看全部样本</option><option value="unmatched">未匹配的检测框</option><option value="missed">未匹配的标注框</option></select>
+<div class="step"><button id="prev">上一项</button><span id="position"></span><button id="next">下一项</button></div></div>
+<div class="image"><canvas id="street" width="1140" height="720" aria-label="前向相机及投影点"></canvas><div id="frameLabel"></div></div>
+<div class="bar"><div class="opts"><label><input type="checkbox" id="points" checked> 点云</label><label><input type="checkbox" id="boxes" checked> 检测框</label><label><input type="checkbox" id="truth" checked> 参考框</label><label><input id="zoom" type="checkbox" checked> 局部放大</label></div><div class="range" style="margin-top:12px">近<i></i>远</div></div>
+<div id="meta"></div><div id="dlist"></div><p id="pairHint">点选车辆框可切换目标。青色实线为所选检测框，白色虚线为参考框。左右方向键可切换样本。</p></div>
+<div class="col">
+<div class="card"><div class="bar"><h2>同一辆车的距离估计</h2><span id="status" class="chip"></span></div>
+<div class="viewlabel" id="ref"></div>
+<table><thead><tr><th>估距方法</th><th>估计距离</th><th>绝对误差</th></tr></thead><tbody id="methods"></tbody></table>
+<p id="matchNote" class="note"></p></div>
+<div class="card"><div class="bar"><h2>检测框中央的点</h2><small id="sampleCount"></small></div>
+<canvas width="640" height="188" id="hist" aria-label="测距直方图"></canvas>
+<p id="which"></p>
+</div>
+</div>
+</div>
+<div id="results" hidden>
+<section class="card"><h2>同一批匹配框的四种估距结果</h2><p id="facts"></p>
+<div class="scroll"><table><thead><tr><th>方法</th><th>平均绝对误差</th><th>中位绝对误差</th><th>均方根误差</th><th>误差 ≤ 2 m</th><th>误差 &gt; 5 m</th></tr></thead><tbody id="compare"></tbody></table></div>
+<p class="note" id="summary"></p></section>
+<section class="card" id="verify" hidden><h2>新路段验证　单目范围筛选与点云分组</h2><p id="checkFacts"></p>
+<div class="scroll"><table><thead><tr><th>方法</th><th>平均绝对误差</th><th>中位绝对误差</th><th>第 95 百分位</th><th>均方根误差</th><th>&gt; 5 m</th><th>&gt; 10 m</th></tr></thead><tbody id="checkRows"></tbody></table></div>
+<p id="decision" class="note"></p><p>事先约定的替换条件要求误差改善区间的下界大于零，且误差超过 5 m 的次数不增加。这里单独列出新路段结果，顶部数据和逐车复核仍对应第一组。</p></section>
+<section class="card"><h2>逐段道路复核</h2><p>只对达到 IoU 门限的框计算距离误差。带按钮的日志可查看已收录样本。</p>
+<div class="scroll"><table><thead><tr><th>道路日志</th><th>帧数</th><th>检测框</th><th>参考框</th><th>配对</th><th>单目 MAE</th><th>整框 MAE</th><th>中心 MAE</th></tr></thead><tbody id="logs"></tbody></table></div></section>
+<section class="card"><h2>这些数值如何解读</h2><p>单目基线假设车辆高 1.55 m。整框取投影深度中位数。中心法保留中央 60% 宽、60% 高的范围，在其中取深度下四分位。少于 3 点时退回单目估计。偏航扰动只改变投影角度 1°。</p>
+<p>参考距离是三维标注框八个角点中最小的相机光轴深度。筛选前向普通车辆，中心深度 3 至 65 m，两侧宽高均至少 18 px，裁剪后保留投影面积至少 80%。检测按置信度排序，与未使用的标注框做 IoU ≥ 0.50 的一对一匹配。</p>
+<p>聚合和误差分析使用原始数据。为了离线查看，显示图缩小，框外点云每五点保留一个，坐标仅在显示时压缩。此研究不评估实际车辆制动或避障性能。</p></section></div>
+<p class="foot">© 2021 Argo AI, LLC　原始数据为 <a href="https://argoverse.github.io/user-guide/datasets/sensor.html" target="_blank" rel="noreferrer">Argoverse 2 Sensor</a>，缩略图和投影标注仅用于非商业研究，按 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noreferrer">CC BY-NC-SA 4.0</a> 提供。检测器为 OpenCV Zoo YOLOX-S。此页面无需联网。</p>
+</main><script>
+'use strict';
+const D=/*REPLAY*/null;
+const follow=/*CONFIRM*/null;
+const $=id=>document.getElementById(id), M=D.metrics, O=M.overall, F=D.frames;
+const names={camera:'单目车高',whole:'整框中位数',central:'中央 60% · P25',yaw:'中心法偏航 +1°',gated:'单目范围筛选',grouped:'范围筛选后分组'};
+const num=(v,d=2)=>Number.isFinite(v)?v.toFixed(d):'—', m=v=>Number.isFinite(v)?num(v)+' m':'—';
+const err=(p,k)=>Math.abs(p[k]-p.truth), pad=x=>String(x).padStart(2,'0');
+const matched=p=>p&&p.match!==undefined;
+const detected=f=>f.detections.map((p,i)=>({f,p,i,l:matched(p)?f.labels[p.match]:null}));
+const missing=f=>f.labels.map((l,j)=>({f,l,j})).filter(({j})=>!f.detections.some(p=>p.match===j));
+const all=F.flatMap(detected), pairs=all.filter(s=>matched(s.p)), missed=F.flatMap(missing);
+const order=(a,b)=>err(b.p,'central')-err(a.p,'central');
+const gain=({p})=>err(p,'central')-err(p,'whole');
+const collections={
+ worst:[...pairs].sort(order),gains:[...pairs].sort((a,b)=>gain(b)-gain(a)),
+ mixed:pairs.filter(({p})=>p.n_center>=3&&p.inliers*2<p.n_center).sort(order),
+ time:F.map(f=>detected(f).find(x=>matched(x.p))||detected(f)[0]||missing(f)[0]||{f}),
+ unmatched:all.filter(s=>!matched(s.p)),missed
+};
+if(D.compact){
+ $('selectionNote').hidden=false;
+ $('selectionNote').textContent='精简版仅保留 '+F.length+' 帧用于讲解，含中心法、整框法和角度扰动的困难案例及一帧典型样本。顶部和整组统计使用全部 '+O.frames+' 帧。';
+ $('single').textContent='样本复核';
+ $('filter').querySelector('[value=time]').textContent='按帧查看所选样本';
+}
+if(!D.compact&&(O.matched!==pairs.length||O.missed_labels!==missed.length||O.frames!==F.length))throw Error('清单与结果不一致');
+let list=collections.worst, position=0, selection, frozen, dots, transform;
+let photo=new Image(), imageReady=false;
+function mode(show){
+ $('review').hidden=show;$('results').hidden=!show;
+ $('single').setAttribute('aria-pressed',String(!show));$('batch').setAttribute('aria-pressed',String(show));
+}
+function block(metric,title,value,featured=false){
+ const col=document.createElement('div');if(featured)col.className='primary';
+ const label=document.createElement('small'),v=document.createElement('b');
+ label.textContent=title;v.textContent=value;col.append(label,v);metric.append(col);
+}
+function batch(){
+ const head=$('metrics');
+ block(head,'道路日志 / 帧数',M.logs+' / '+O.frames);
+ block(head,'匹配框 / 参考框',O.matched+' / '+O.reference);
+ block(head,'单目平均误差',m(O.methods.camera.mae_m));
+ block(head,'整框平均误差',m(O.methods.whole.mae_m),true);
+ block(head,'中心平均误差',m(O.methods.central.mae_m));
+ $('facts').textContent='检测 '+O.detections+' 个框，其中 '+O.unmatched_detections+' 个未匹配，另有 '+O.missed_labels+' 个参考框没有匹配。最大时间差为 '+num(M.max_abs_time_gap_ms,3)+' ms。';
+ for(const key of ['camera','whole','central','yaw']){
+  const s=O.methods[key],n=D.big[key];
+  row('compare',[names[key],m(s.mae_m),m(s.median_ae_m),m(s.rmse_m),num(100*s.within_2m,1)+'%',n],key==='whole');
+ }
+ const b=M.paired;
+ $('summary').textContent='与单目相比，中心法的平均绝对误差降低 '+num(b.observed,3)+' m。按整段日志配对重采样 '+b.replicates+' 次，降低量的 95% 区间为 '+num(b.percentile_95[0],3)+' 至 '+num(b.percentile_95[1],3)+' m。中心法的中位误差小，但个别大误差拉高了均方根误差。';
+ for(const s of M.by_log){
+  const go=document.createElement('button');go.textContent='道路 '+pad(s.log);
+  go.onclick=()=>{mode(false);const i=collections.worst.findIndex(r=>r.f.log===s.log);
+   if(i>=0)reset('worst',i);else reset('time',collections.time.findIndex(r=>r.f.log===s.log));
+   $('review').scrollIntoView({block:'nearest'});
+  };
+  row('logs',[F.some(f=>f.log===s.log)?go:go.textContent,s.frames,s.detections,s.reference,s.matched,...['camera','whole','central'].map(k=>m(s.methods[k]?.mae_m))]);
+ }
+ if(follow){
+  $('verify').hidden=false;
+  const v=follow.overall,h=follow.contrasts.whole;
+  $('checkFacts').textContent='另取 '+follow.logs+' 段不重复的验证集日志、'+v.frames+' 帧。'+v.detections+' 个检测框中 '+v.matched+' 个匹配，'+v.missed_labels+' 个参考框未匹配。分组法有 '+follow.grouped_fallback+' 个匹配框退回单目。';
+  for(const k of ['camera','whole','central','gated','grouped']){
+   const r=follow.comparison[k];row('checkRows',[names[k],m(r.mae_m),m(r.median_ae_m),m(r.p95_m),m(r.rmse_m),r.over_5m,r.over_10m],k==='grouped');
+  }
+  $('decision').textContent=(follow.replacement_supported?'本组支持替换整框法。':'本组证据不足以替换整框法。')+
+   '整框法减去分组法的平均绝对误差差值为 '+num(h.delta_m,3)+' m，按日志配对重采样的 95% 区间为 '+num(h.percentile_95_m[0],3)+' 至 '+num(h.percentile_95_m[1],3)+' m。在有配对的 '+h.n_with_matches+' 段中，分组法在 '+h.logs_won+' 段误差更小。';
+ }
+}
+function row(id,fields,focus=false){
+ const tr=document.createElement('tr');if(focus)tr.className='hl';
+ for(const f of fields){const cell=document.createElement('td');cell.append(f);tr.append(cell)}
+ $(id).append(tr);return tr
+}
+function decode(f){
+ const binary=atob(f.points),bytes=Uint8Array.from(binary,s=>s.charCodeAt(0)),q=new DataView(bytes.buffer),points=[];
+ for(let i=0;i<bytes.length;i+=6)points.push([q.getUint16(i,true)/16,q.getUint16(i+2,true)/16,q.getUint16(i+4,true)/100]);
+ return points
+}
+const shades=Array.from({length:81},(_,z)=>{
+ const t=Math.min(3,z/20),i=Math.min(2,Math.floor(t)),p=t-i;
+ const stops=[[255,128,57],[245,245,112],[104,232,205],[80,133,255]];
+ return 'rgb('+stops[i].map((x,j)=>Math.round(x*(1-p)+stops[i+1][j]*p)).join(',')+')'
+});
+const limit=(x,lo,hi)=>Math.max(lo,Math.min(hi,x));
+function paint(){
+ const {f,p,l}=selection,canvas=$('street'),c=canvas.getContext('2d'),W=canvas.width,H=canvas.height;
+ const focus=p?.box||l?.box;
+ let zoom=$('zoom').checked&&focus,scale=Math.min(W/f.w,H/f.h),x=(W-f.w*scale)/2,y=(H-f.h*scale)/2;
+ if(zoom){
+  const [a,b,d,e]=focus;
+  scale=Math.min(3.4,W/((d-a)*2.9),H/((e-b)*3.5));scale=Math.max(scale,Math.max(W/f.w,H/f.h));
+  x=limit(W/2-(a+d)*.5*scale,W-f.w*scale,0);y=limit(H/2-(b+e)*.5*scale,H-f.h*scale,0)
+ }
+ transform={x,y,scale};
+ c.fillStyle='#172633';c.fillRect(0,0,W,H);
+ if(!imageReady)return;
+ c.drawImage(photo,x,y,f.w*scale,f.h*scale);
+ if($('points').checked){
+  const size=zoom?4.3:2.7;
+  for(const [a,b,z] of dots){
+   const u=a*scale+x,v=b*scale+y;if(u<0||v<0||u>W||v>H)continue;
+   c.fillStyle=shades[Math.min(80,Math.round(z))];
+   c.fillRect(u-size/2,v-size/2,size,size)
+  }
+ }
+ function rect(obj,truth,active){
+  const [a,b,d,e]=obj.box;
+  c.save();c.lineWidth=active?3:1.45;c.strokeStyle=truth?'#fff':active?'#63ffcf':'#ffca7e';
+  c.globalAlpha=active?1:.72;c.shadowColor='#001319';c.shadowBlur=2;
+  if(truth)c.setLineDash([9,6]);
+  c.strokeRect(x+a*scale,y+b*scale,(d-a)*scale,(e-b)*scale);
+  if(active&&!truth&&$('points').checked){
+   c.setLineDash([4,5]);c.lineWidth=1.75;
+   c.strokeRect(x+(a+(d-a)*.2)*scale,y+(b+(e-b)*.2)*scale,(d-a)*.6*scale,(e-b)*.6*scale);
+  }
+  c.restore()
+ }
+ if($('truth').checked)for(const a of f.labels)if(a!==l)rect(a,true,false);
+ if($('boxes').checked)for(const a of f.detections)if(a!==p)rect(a,false,false);
+ if(l&&$('truth').checked)rect(l,true,true);
+ if(p&&$('boxes').checked)rect(p,false,true);
+}
+function histogram(s){
+ const c=$('hist').getContext('2d'),W=640,H=188;
+ c.clearRect(0,0,W,H);
+ const {p,l}=s;
+ $('sampleCount').textContent=p?p.n_center+' 点':'无检测框';
+ $('which').textContent='';
+ if(!p||!p.sample.length){
+  c.fillStyle='#536775';c.font='22px Microsoft YaHei';c.fillText('没有可用的框内投影点',32,92);return;
+ }
+ const end=Math.max(70,Math.ceil(Math.max(...p.sample,p.central,l?.depth||0)/10)*10),bars=Array(56).fill(0);
+ for(const z of p.sample)bars[Math.min(bars.length-1,Math.floor(z/end*bars.length))]++;
+ const peak=Math.max(...bars),x=z=>32+576*z/end,step=576/bars.length;
+ c.fillStyle='#f1f5f7';c.fillRect(32,35,576,110);
+ for(let i=0;i<bars.length;i++){
+  const h=106*bars[i]/peak;
+  c.fillStyle='#20897c';c.fillRect(32+i*step,145-h,step-1,h);
+ }
+ c.fillStyle='#4b6272';c.textAlign='center';c.font='19px Segoe UI';
+ for(let n=0;n<=end;n+=end<=100?10:Math.ceil(end/80)*10)c.fillText(n+'',x(n),170);
+ c.textAlign='left';c.fillText('m',615,170);
+ function marker(z,color){c.strokeStyle=color;c.lineWidth=3;c.beginPath();c.moveTo(x(z),34);c.lineTo(x(z),147);c.stroke()}
+ marker(p.central,'#d35c23');if(l)marker(l.depth,'#7257ac');
+ c.fillStyle='#ad4b1e';c.fillText('中心法 '+m(p.central),32,24);
+ if(l){c.fillStyle='#6e529d';c.fillText('参考 '+m(l.depth),336,24)}
+ $('which').textContent=matched(p)?'中央区 '+p.n_center+' 点中，'+p.inliers+' 点落在外扩 0.25 m 的三维参考框内。该统计只用于事后分析。':'颜色表示点的远近。该检测框没有配对参考，无法判断点的归属。'
+}
+function inspect(s){
+ selection=s;
+ const {f,p,l}=s,yes=matched(p);
+ $('frameLabel').textContent='LOG '+pad(f.log)+'   /   FRAME '+pad(f.frame);
+ $('meta').textContent='雷达时间戳 '+f.lidar+' ns　时差 '+num(f.gap,2)+' ms　投影 '+f.n+' 点　检测 '+f.detections.length+'　参考 '+f.labels.length;
+ $('status').textContent=yes?'IoU '+num(p.iou):p?'未配对检测':l?'未配对标注':'无可选框';
+ $('status').className='chip'+(yes?'':' warn');
+ const depth=document.createElement('strong');depth.textContent=l?'参考距离 '+m(l.depth):'无配对距离';
+ const detail=document.createElement('small');if(p)detail.textContent='检测置信度 '+num(p.score,3);
+ $('ref').replaceChildren(depth,detail);$('methods').replaceChildren();
+ for(const k of ['camera','whole','central','yaw']){
+  let tr=row('methods',[names[k],m(p?.[k]),yes?m(err(p,k)):'—'],k==='central');
+  if(yes)tr.lastChild.className=err(p,k)>5?'bad':err(p,k)<=2?'good':'';
+ }
+ let msg='';
+ if(yes){
+  const sign=p.central>p.truth?'偏远':'偏近';
+  msg='中心法估计'+sign+' '+m(err(p,'central'))+'。';
+  if(p.n_center<3)msg+='中央区少于 3 点，回退到单目估计。';
+  else if(p.inliers*2<p.n_center)msg+='中央区大部分点在目标框外，优先排查遮挡及点云归属。';
+  else if(err(p,'yaw')>err(p,'central')+2)msg+='偏航角扰动使误差增加超过 2 m，可对照相机和雷达的外参。';
+  else msg+='整框 '+p.n_full+' 点，偏航扰动后的中央区 '+p.n_shifted+' 点。';
+ }else if(p)msg='检测未匹配合格的标注框。类别、截断条件和框重叠度都可能影响匹配，不计入估距误差。';
+ else msg=l?'该参考框没有对应的检测框，计入未配对标注数量。':'该帧没有合格框，保留在全量帧浏览中。';
+ $('matchNote').textContent=msg;
+ histogram(s);
+ $('dlist').replaceChildren();
+ for(const obj of [...detected(f),...missing(f)]){
+  const btn=document.createElement('button');
+  btn.textContent=obj.p?'检测 '+(obj.i+1)+(matched(obj.p)?'':' · 未配对'):'标注 '+(obj.j+1)+' · 未配对';
+  btn.setAttribute('aria-pressed',String(obj.p?obj.p===p:obj.l===l&&!p));
+  btn.onclick=()=>jump(obj);$('dlist').append(btn)
+ }
+ if(f!==frozen){
+  frozen=f;imageReady=false;dots=decode(f);photo=new Image();
+  photo.onload=()=>{if(frozen===f){imageReady=true;paint()}};
+  photo.onerror=()=>{if(frozen===f)throw Error('无法读取本地道路缩略图')};
+  photo.src='data:image/jpeg;base64,'+f.image;
+ }
+ paint();
+}
+function reset(which,index=0){
+ $('filter').value=which;list=collections[which];if(!list.length)throw Error('空筛选集');
+ position=(index+list.length)%list.length;
+ $('position').textContent=(position+1)+' / '+list.length;
+ inspect(list[position]);
+}
+function jump(s){
+ if($('filter').value==='time'){inspect(s);return}
+ function find(arr){return arr.findIndex(t=>t.f===s.f&&(s.p?t.p===s.p:t.l===s.l&&!t.p))}
+ const current=find(list);
+ if(current>=0)reset($('filter').value,current);
+ else{let group=s.p?(matched(s.p)?'worst':'unmatched'):'missed';reset(group,find(collections[group]))}
+}
+$('street').onclick=e=>{
+ const {f}=selection,{x,y,scale}=transform,r=$('street').getBoundingClientRect();
+ const u=((e.clientX-r.left)*1140/r.width-x)/scale,v=((e.clientY-r.top)*720/r.height-y)/scale;
+ const candidates=[];
+ function pick(obj,b){
+  const [a,h,d,k]=b;
+  if(u>=a&&u<=d&&v>=h&&v<=k)candidates.push({obj,dist:Math.hypot(u-(a+d)/2,v-(k+h)/2)})
+ }
+ for(const t of detected(f)){
+  if($('boxes').checked)pick(t,t.p.box);
+  if(t.l&&$('truth').checked)pick(t,t.l.box)
+ }
+ if($('truth').checked)for(const t of missing(f))pick(t,t.l.box);
+ if(candidates.length)jump(candidates.sort((a,b)=>a.dist-b.dist)[0].obj)
+};
+$('filter').onchange=()=>reset($('filter').value);
+for(const tag of ['points','boxes','truth','zoom'])$(tag).onchange=paint;
+$('single').onclick=()=>mode(false);$('batch').onclick=()=>mode(true);
+$('prev').onclick=()=>reset($('filter').value,position-1);
+$('next').onclick=()=>reset($('filter').value,position+1);
+document.addEventListener('keydown',e=>{
+ if($('review').hidden||e.target.tagName==='SELECT'||e.altKey||e.metaKey||e.ctrlKey)return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();$(e.key==='ArrowLeft'?'prev':'next').click()}
+});
+for(const o of $('filter').options)o.disabled=!collections[o.value]?.length;
+batch();reset('worst');
+</script></body></html>

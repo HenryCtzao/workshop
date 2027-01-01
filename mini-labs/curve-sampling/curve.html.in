@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>轮廓采样实验室 · 贝塞尔曲线</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172f33;background:#f1f4f2;font:14px/1.6 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;--green:#006859;--rust:#ad410e;--line:#dce6e2;--quiet:#516666}main,header>div{width:min(1180px,94vw);margin:0 auto}header{background:#103536;color:white;border-bottom:4px solid #ffb765;padding:24px 0}h1,h2,h3,p{margin:0}h1{font-size:clamp(23px,3vw,31px);line-height:1.35}h2{font-size:18px}h3{font-size:15px}p{margin-top:7px;color:var(--quiet)}header p{color:#d8e6df}.tag{font:600 12px/1.75 monospace;letter-spacing:.19em;color:#84debf;margin-bottom:7px}
+main{padding:18px 0}nav,.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+nav{justify-content:flex-start;margin-bottom:14px;gap:8px 22px}label{display:flex;gap:8px;align-items:center;font-size:13px}
+button,select,input{font:inherit;color:inherit;cursor:pointer;accent-color:var(--green)}button,select{background:#fff;padding:7px 10px;border:1px solid #c3d0cc;border-radius:7px}
+button{font-size:13px}button:hover{background:#e2f5ed}button:focus-visible,select:focus-visible{outline:3px solid #048778}
+button[aria-pressed="true"]{background:var(--green);color:#fff;border-color:var(--green)}
+.panel{padding:17px;background:white;border:1px solid var(--line);border-radius:13px;min-width:0}
+.grid{display:grid;grid-template-columns:1.52fr 1fr;gap:14px;margin-bottom:14px}.grid.two{grid-template-columns:1fr 1fr}
+#geometry{margin-top:10px;background:#f6faf8;border:1px solid var(--line);border-radius:9px;width:100%;display:block}
+.key{font-size:12px;color:var(--quiet)}.green{color:var(--green)}.rust{color:var(--rust)}.metric{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:9px 0}
+.metric>div{background:#f2f7f6;padding:11px 12px;border-radius:7px}.metric b{display:block;font-size:clamp(18px,2.3vw,26px)}
+.scroll{overflow:auto}table{border-collapse:collapse;text-align:right;width:100%;white-space:nowrap;font-size:13px;margin-top:10px}th,td{border-bottom:1px solid var(--line);padding:8px 5px}
+th{font-weight:500;background:#f4f7f6;color:var(--quiet)}th:first-child,td:first-child{text-align:left}tr.here td{background:#e3f4ed;color:#065447;font-weight:600}
+#bars{display:flex;align-items:end;height:90px;gap:1px;border-bottom:1px solid #829b95;margin:8px 0}
+#bars button{display:block;flex:1 1 0;padding:0;border:0;min-width:1px;border-radius:2px 2px 0 0;background:#75bba8}
+#bars button.bad{background:#ba4816}#bars button.current{background:#123455;outline:1px solid #123455}
+#barbox{position:relative;margin-top:4px}#cut{position:absolute;left:0;right:0;border-top:1px dashed #b6481c;pointer-events:none}
+#range{width:100%;margin:4px 0}#segment{font:13px monospace}.hint{background:#f8f5eb;border-left:3px solid #db8c22;padding:10px 13px;font-size:13px;margin:13px 0 0}
+#desc{min-height:44px}.math{font:600 13px monospace}footer{font-size:13px;padding-bottom:10px}
+@media(max-width:910px){.grid,.grid.two{grid-template-columns:1fr}.panel{padding:13px}.grid{gap:9px}main{padding:12px 0}}
+@media(max-width:520px){.tag{font-size:11px}nav{gap:7px}label{font-size:12px;flex-wrap:wrap}select{padding:6px;max-width:230px}h2{font-size:16px}.panel{padding:11px}.metric>div{padding:9px 7px}table{font-size:12px}.row{gap:7px}.key{font-size:11.5px}#segment{font-size:11.5px}#bars{gap:0}}
+</style>
+<header><div><div class="tag">GEOMETRY　/　BEZIER　·　OFFLINE</div>
+<h1>一条曲线，50 条线段应该怎么分？</h1><p>把点留给急弯，同时检查整条轮廓的误差与弧长。下方只使用合成曲线，尺寸单位为毫米。</p></div></header>
+<main>
+<nav><label>测试形状<select id="case"></select></label><label>采样方法<select id="method"></select></label>
+<label><input type="checkbox" id="controls">显示控制多边形</label><button id="failure">查看反例</button></nav>
+<div class="grid">
+<article class="panel"><div class="row"><h2>轮廓与采样点</h2><span class="key">绿色为弦段，深蓝为选中段，橙色为观测超限</span></div>
+<svg id="geometry" role="img" aria-label="三次贝塞尔曲线和各个采样位置" viewBox="0 0 650 305"></svg>
+<div class="row" style="margin-top:10px"><h3>逐段最大采样偏差</h3><button id="peak">定位最大值</button></div>
+<div id="barbox"><div id="bars"></div><div id="cut"></div></div>
+<input type="range" id="range" min="0" value="0" aria-label="选择线段">
+<div class="row"><span id="segment"></span><span class="key">虚线 0.05 mm · 点击柱形定位</span></div></article>
+<article class="panel"><div class="row"><h2 id="which"></h2><span class="key" id="seed"></span></div>
+<div class="metric" id="metrics" aria-live="polite"></div>
+<p id="desc"></p><div class="scroll"><table><thead><tr><th>方法</th><th>段数</th><th>最大偏差</th><th>偏差上界</th></tr></thead><tbody id="compare"></tbody></table></div>
+<p id="arc" class="key"></p><p class="hint" id="tip"></p></article></div>
+<section class="grid two">
+<article class="panel"><h2>先看固定 50 段的比较</h2>
+<div id="trial" class="row" style="margin-top:9px;justify-content:start"><button data-id="0">第一批 · 二分</button><button data-id="1">第二批 · 网格规划</button></div>
+<div class="scroll"><table><thead><tr><th>形状</th><th>均匀</th><th>二分</th><th id="extra">网格</th><th>改善条数</th></tr></thead><tbody id="families"></tbody></table></div>
+<p class="key" id="detail"></p></article>
+<article class="panel"><h2>再看两种误差约束</h2>
+<p>第一批 300 条曲线，每种方法对整条曲线给出几何偏差上界及弧长区间。两项分别要求 ≤ 0.05 mm 和 ≤ 0.02 mm。</p>
+<div class="scroll"><table><thead><tr><th>方法</th><th>段数中位数</th><th>几何合格数</th><th>弧长合格数</th></tr></thead><tbody id="count"></tbody></table></div>
+<p class="hint">控制轮廓偏差并不保证弧长估计同样精确。双约束法会为需要更窄弧长区间的曲线增加分段数。</p></article>
+</section><footer><p>图中的实测偏差来自每段 65 个等距参数点。首轮统计为每段 33 点，第二批为 65 点。上界用于几何筛查，受浮点舍入影响。未测试加工设备、机械运动或工艺公差。</p></footer>
+</main>
+<script>
+'use strict';
+const [first,second,cases]=/*CURVES*/null;
+const $=id=>document.getElementById(id), f=(x,n=4)=>x.toFixed(n),
+families={shallow:'浅拱',steep:'陡拱',inflection:'反曲',return:'回折',closed:'近闭合'},
+names={uniform:'均匀参数',budget:'优先二分',grid:'网格规划',tolerance:'几何约束',joint:'双约束'},
+notes={uniform:'等距参数不保证等弧长。先看原始固定步长方法在哪些地方误差较大。',budget:'每次平分当前上界最大的片段。固定段数时，二分粒度不一定适合整条曲线。',grid:'从 201 个等距参数位置里选 51 个节点，动态规划最小化最坏的局部偏差上界。',tolerance:'按需增加线段，直到每一段的几何偏差上界都不超过 0.05 mm。',joint:'先限制几何偏差，再细分弧长区间最宽的片段，直到总宽度不超过 0.02 mm。'};
+let ex,m,method,ix,points;
+cases.forEach((v,i)=>$('case').add(new Option((i<5?'':i===5?'二分反例 · ':'网格反例 · ')+families[v.family]+' · '+v.seed,i)));
+Object.entries(names).forEach(([k,v])=>$('method').add(new Option(v,k)));
+const line=(a,b,color,stroke=1,dash='')=>'<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+color+'" stroke-width="'+stroke+'" stroke-dasharray="'+dash+'" stroke-linecap="round"/>';
+const mark=(a,r,color)=>'<circle cx="'+a[0]+'" cy="'+a[1]+'" r="'+r+'" stroke="white" stroke-width=".9" fill="'+color+'"/>';
+function draw(){
+ const show=$('controls').checked,world=show?ex.control:m.points;
+ const X=world.map(p=>p[0]),Y=world.map(p=>p[1]),a=Math.min(...X),b=Math.max(...X),c=Math.min(...Y),d=Math.max(...Y);
+ const scale=Math.min(574/Math.max(.001,b-a),230/Math.max(.001,d-c));
+ const project=p=>[325+scale*(p[0]-(a+b)/2),149-scale*(p[1]-(c+d)/2)];
+ const path=ex.control.map(project),P=m.points.map(project);
+ let fig='';
+ for(let i=25;i<650;i+=30)fig+=line([i,0],[i,305],'#e6efeb');
+ for(let i=3;i<305;i+=30)fig+=line([0,i],[650,i],'#e6efeb');
+ if(show){
+  for(let i=0;i<3;i++)fig+=line(path[i],path[i+1],'#8b9794',1.5,'5 4');
+  for(let i=0;i<4;i++)fig+=mark(path[i],4.5,'#7e8f89')+'<text x="'+path[i][0]+'" y="'+(path[i][1]-9)+'" text-anchor="middle" fill="#536662">P'+i+'</text>';
+ }
+ fig+='<path d="M'+path[0].join(' ')+' C'+path.slice(1).map(v=>v.join(' ')).join(' ')+'" stroke="#9ac5b8" stroke-width="4" fill="none"/>';
+ for(let i=0;i<m.n;i++)fig+=line(P[i],P[i+1],m.errors[i]>.05?'#ba4816':'#006859',1.5);
+ for(const p of P)fig+=mark(p,m.n>70?1.8:2.6,'#006859');
+ fig+=line(P[ix],P[ix+1],'#133758',5)+mark(P[ix],5,'#133758')+mark(P[ix+1],5,'#133758');
+ const length=[50,20,10,5,2,1].find(z=>z*scale<125)||1;
+ fig+=line([24,282],[24+length*scale,282],'#49625b',2)+'<text x="24" y="274" font-size="12" fill="#536662">'+length+' mm</text>';
+ $('geometry').innerHTML=fig;
+}
+function locate(i){
+ ix=i;$('range').value=i;
+ const end=m.starts[i+1]??1;
+ $('segment').textContent='第 '+(i+1)+' / '+m.n+' 段　t ∈ ['+f(m.starts[i],3)+', '+f(end,3)+']　'+f(m.errors[i],5)+' mm';
+ [...$('bars').children].forEach((v,j)=>v.classList.toggle('current',j===ix));draw();
+}
+function peak(){locate(m.errors.indexOf(m.worst))}
+function pair(t,v,flag=false){
+ return '<div><span class="key">'+t+'</span><b class="'+(flag?'rust':'green')+'">'+v+'</b></div>'
+}
+const td=row=>row.map(z=>'<td>'+z+'</td>').join('');
+function refresh(){
+ ex=cases[+$('case').value];method=$('method').value;m=ex.methods[method];
+ $('which').textContent=names[method];$('seed').textContent=families[ex.family]+'　/　种子 '+ex.seed;
+ $('metrics').innerHTML=pair('线段数',m.n)+pair('最坏偏差 · mm',f(m.worst),m.worst>.05)+pair('偏差上界 · mm',f(m.bound),m.bound>.05)+pair('弧长区间宽度 · mm',f(m.gap),m.gap>.02);
+ $('desc').textContent=notes[method];
+ $('compare').innerHTML=Object.entries(names).map(([k,name])=>{
+  const w=ex.methods[k];return '<tr class="'+(k===method?'here':'')+'">'+td([name,w.n,f(w.worst),f(w.bound)])+'</tr>';
+ }).join('');
+ $('arc').textContent='弧长区间 ['+f(m.lower,5)+', '+f(m.upper,5)+'] mm。数值积分约 '+f(ex.length,5)+' mm。';
+ $('tip').textContent=+$('case').value===6?'这条近闭合曲线是网格法的反例。它的上界没有超过均匀法，采样到的实际最大偏差却略大。':+$('case').value===5?'这里二分后的最大偏差超过均匀法两倍。可切换采样方法，观察未被继续平分的区段。':'拖动滑块看每一段，或点击“查看反例”检验为什么优化上界也可能增大实际偏差。';
+ const high=Math.max(.055,m.worst*1.07);
+ $('cut').style.bottom=(.05/high*100)+'%';
+ $('bars').replaceChildren();
+ m.errors.forEach((e,j)=>{
+  const b=document.createElement('button');
+  b.title='第 '+(j+1)+' 段 · '+f(e,5)+' mm';b.setAttribute('aria-label',b.title);b.tabIndex=-1;
+  b.style.height=Math.max(2,100*e/high)+'%';if(e>.05)b.classList.add('bad');
+  b.onclick=()=>locate(j);$('bars').append(b);
+ });
+ $('range').max=m.n-1;peak();
+}
+function trial(i){
+ const study=i?second:first,interval=study.interval95_mm;
+ document.querySelectorAll('#trial button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.id===i)));
+ $('extra').hidden=!i;
+ $('families').innerHTML=Object.entries({...study.families,total:study.overall}).map(([k,row])=>{
+  const e=z=>f(i?row.tables[z].mean_error_mm:row.methods[z].error_mean);
+  return '<tr>'+td([families[k]||'全部',e('uniform'),e('budget'),...(i?[e('grid')]:[]),row.improved+' / '+(row.n??row.count)])+'</tr>';
+ }).join('');
+ let r=study.overall;
+ $('detail').textContent='每条路径最大采样偏差的均值，单位 mm。均匀法减'+(i?'网格规划':'二分法')+'的均值为 '+f(r.mean_delta_mm??r.mean_reduction_mm,5)+' mm，按种子重抽的 95% 区间为 ['+interval.map(x=>f(x,5)).join(', ')+']。其中 '+r.worse+' 条变差，'+r.tied+' 条持平。';
+}
+$('count').innerHTML=Object.entries(first.overall.methods).map(([k,v])=>'<tr>'+td([names[k],v.n_median,v.geometric_pass,v.length_pass])+'</tr>').join('');
+document.querySelectorAll('#trial button').forEach(b=>b.onclick=()=>trial(+b.dataset.id));
+$('case').onchange=refresh;$('method').onchange=refresh;$('controls').onchange=draw;
+$('range').oninput=e=>locate(+e.target.value);$('peak').onclick=peak;
+$('failure').onclick=()=>{$('case').value='6';$('method').value='grid';refresh()};
+$('case').value='3';$('method').value='grid';trial(1);refresh();
+</script></html>

@@ -1,0 +1,7 @@
+local/
+__pycache__/
+.pytest_cache/
+*.sqlite*
+*.db*
+*.jsonl
+*.html.tmp

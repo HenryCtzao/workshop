@@ -1,0 +1,568 @@
+{
+  "source": "Synthetic observations only",
+  "seeds": 60,
+  "motions": [
+    "straight",
+    "wrap",
+    "turn"
+  ],
+  "episodes_per_condition": 180,
+  "ticks_per_episode": 221,
+  "primary": {
+    "contrast": "arrival minus replay trajectory RMSE in metres",
+    "seeds": 60,
+    "motions_per_seed": 3,
+    "resamples": 5000,
+    "observed_m": 0.17277969330956167,
+    "percentile95_m": [
+      0.16911019681594028,
+      0.17643210082462363
+    ],
+    "positive_lower_bound": true,
+    "trajectories_improved": 180
+  },
+  "scenarios": {
+    "synchronous": {
+      "lidar": {
+        "mean": {
+          "position_rmse_m": 0.1852469414957632,
+          "velocity_rmse_mps": 0.648272576627067,
+          "fraction_over_2m": 0.0,
+          "ellipse95_coverage": 0.9770739064856713,
+          "max_error_m": 0.4594224746114085,
+          "processed": 120.0,
+          "ignored": 240.0,
+          "late": 0.0,
+          "rejected": 0.3611111111111111,
+          "recomputed": 0.0,
+          "peak": 3.0
+        },
+        "trajectory_median_rmse_m": 0.18460781054653988,
+        "trajectory_p95_rmse_m": 0.20454639441933894,
+        "worst_rmse_m": 0.21866946438286092,
+        "worst_motion": "wrap",
+        "worst_seed": 18,
+        "largest_position_error_m": 0.9412913482294326,
+        "max_history_items": 3
+      },
+      "arrival": {
+        "mean": {
+          "position_rmse_m": 0.12842593791412826,
+          "velocity_rmse_mps": 0.49098317126191415,
+          "fraction_over_2m": 0.0,
+          "ellipse95_coverage": 0.9713172448466565,
+          "max_error_m": 0.37037986731806594,
+          "processed": 360.0,
+          "ignored": 0.0,
+          "late": 0.0,
+          "rejected": 1.75,
+          "recomputed": 0.0,
+          "peak": 0.0
+        },
+        "trajectory_median_rmse_m": 0.1285158302337758,
+        "trajectory_p95_rmse_m": 0.15074617232921414,
+        "worst_rmse_m": 0.16252417075190664,
+        "worst_motion": "turn",
+        "worst_seed": 53,
+        "largest_position_error_m": 0.7942552467249996,
+        "max_history_items": 0
+      },
+      "drop": {
+        "mean": {
+          "position_rmse_m": 0.12842593791412826,
+          "velocity_rmse_mps": 0.49098317126191415,
+          "fraction_over_2m": 0.0,
+          "ellipse95_coverage": 0.9713172448466565,
+          "max_error_m": 0.37037986731806594,
+          "processed": 360.0,
+          "ignored": 0.0,
+          "late": 0.0,
+          "rejected": 1.75,
+          "recomputed": 0.0,
+          "peak": 0.0
+        },
+        "trajectory_median_rmse_m": 0.1285158302337758,
+        "trajectory_p95_rmse_m": 0.15074617232921414,
+        "worst_rmse_m": 0.16252417075190664,
+        "worst_motion": "turn",
+        "worst_seed": 53,
+        "largest_position_error_m": 0.7942552467249996,
+        "max_history_items": 0
+      },
+      "plain": {
+        "mean": {
+          "position_rmse_m": 0.12640405992493153,
+          "velocity_rmse_mps": 0.48863682680857534,
+          "fraction_over_2m": 0.0,
+          "ellipse95_coverage": 0.972674710910005,
+          "max_error_m": 0.35758081821880194,
+          "processed": 360.0,
+          "ignored": 0.0,
+          "late": 0.0,
+          "rejected": 0.0,
+          "recomputed": 0.0,
+          "peak": 9.0
+        },
+        "trajectory_median_rmse_m": 0.12680292279862293,
+        "trajectory_p95_rmse_m": 0.1475279443810332,
+        "worst_rmse_m": 0.16144357239870838,
+        "worst_motion": "turn",
+        "worst_seed": 55,
+        "largest_position_error_m": 0.5665968620133705,
+        "max_history_items": 9
+      },
+      "replay": {
+        "mean": {
+          "position_rmse_m": 0.12842593791412826,
+          "velocity_rmse_mps": 0.49098317126191415,
+          "fraction_over_2m": 0.0,
+          "ellipse95_coverage": 0.9713172448466565,
+          "max_error_m": 0.37037986731806594,
+          "processed": 360.0,
+          "ignored": 0.0,
+          "late": 0.0,
+          "rejected": 1.75,
+          "recomputed": 0.0,
+          "peak": 9.0
+        },
+        "trajectory_median_rmse_m": 0.1285158302337758,
+        "trajectory_p95_rmse_m": 0.15074617232921414,
+        "worst_rmse_m": 0.16252417075190664,
+        "worst_motion": "turn",
+        "worst_seed": 53,
+        "largest_position_error_m": 0.7942552467249996,
+        "max_history_items": 9
+      }
+    },
+    "delay": {
+      "lidar": {
+        "mean": {
+          "position_rmse_m": 0.24966970772604963,
+          "velocity_rmse_mps": 0.6835516869299283,
+          "fraction_over_2m": 0.0,
+          "ellipse95_coverage": 0.9927601809954751,
+          "max_error_m": 0.6189588184121303,
+          "processed": 116.92222222222222,
+          "ignored": 239.28333333333333,
+          "late": 1.6444444444444444,
+          "rejected": 0.32222222222222224,
+          "recomputed": 5.072222222222222,
+          "peak": 3.0
+        },
+        "trajectory_median_rmse_m": 0.24812868922232933,
+        "trajectory_p95_rmse_m": 0.28444594272643253,
+        "worst_rmse_m": 0.29475615425586127,
+        "worst_motion": "turn",
+        "worst_seed": 9,
+        "largest_position_error_m": 1.125442939954176,
+        "max_history_items": 3
+      },
+      "arrival": {
+        "mean": {
+          "position_rmse_m": 0.3826896431822028,
+          "velocity_rmse_mps": 0.5680562096599449,
+          "fraction_over_2m": 0.0,
+          "ellipse95_coverage": 0.04891905480140775,
+          "max_error_m": 0.7060420749481611,
+          "processed": 357.85,
+          "ignored": 0.0,
+          "late": 0.0,
+          "rejected": 22.82777777777778,
+          "recomputed": 0.0,
+          "peak": 0.0
+        },
+        "trajectory_median_rmse_m": 0.3822909530974093,
+        "trajectory_p95_rmse_m": 0.43311285140539724,
+        "worst_rmse_m": 0.4743094180940977,
+        "worst_motion": "turn",
+        "worst_seed": 42,
+        "largest_position_error_m": 1.1549761309272248,
+        "max_history_items": 0
+      },
+      "drop": {
+        "mean": {
+          "position_rmse_m": 0.2267949910457283,
+          "velocity_rmse_mps": 0.5945991645347585,
+          "fraction_over_2m": 0.0,
+          "ellipse95_coverage": 0.978129713423831,
+          "max_error_m": 0.6917336441133818,
+          "processed": 253.43333333333334,
+          "ignored": 0.0,
+          "late": 104.41666666666667,
+          "rejected": 1.0277777777777777,
+          "recomputed": 0.0,
+          "peak": 0.0
+        },
+        "trajectory_median_rmse_m": 0.22398325022520682,
+        "trajectory_p95_rmse_m": 0.3175052481905557,
+        "worst_rmse_m": 0.38015074692676076,
+        "worst_motion": "turn",
+        "worst_seed": 43,
+        "largest_position_error_m": 1.3416675934822677,
+        "max_history_items": 0
+      },
+      "plain": {
+        "mean": {
+          "position_rmse_m": 0.1634732833938035,
+          "velocity_rmse_mps": 0.5275475537633992,
+          "fraction_over_2m": 0.0,
+          "ellipse95_coverage": 0.9829813976872801,
+          "max_error_m": 0.47474644391747084,
+          "processed": 356.2055555555556,
+          "ignored": 0.0,
+          "late": 1.6444444444444444,
+          "rejected": 0.0,
+          "recomputed": 181.77777777777777,
+          "peak": 8.0
+        },
+        "trajectory_median_rmse_m": 0.16264250957449783,
+        "trajectory_p95_rmse_m": 0.19917668266878036,
+        "worst_rmse_m": 0.2196445900642179,
+        "worst_motion": "turn",
+        "worst_seed": 55,
+        "largest_position_error_m": 0.7492805950825645,
+        "max_history_items": 8
+      },
+      "replay": {
+        "mean": {
+          "position_rmse_m": 0.16491452171994517,
+          "velocity_rmse_mps": 0.5283261698217042,
+          "fraction_over_2m": 0.0,
+          "ellipse95_coverage": 0.9823278029160382,
+          "max_error_m": 0.4814820498671907,
+          "processed": 356.2055555555556,
+          "ignored": 0.0,
+          "late": 1.6444444444444444,
+          "rejected": 1.7055555555555555,
+          "recomputed": 181.77777777777777,
+          "peak": 8.0
+        },
+        "trajectory_median_rmse_m": 0.1642337997841516,
+        "trajectory_p95_rmse_m": 0.2004834889267895,
+        "worst_rmse_m": 0.22124474748601577,
+        "worst_motion": "turn",
+        "worst_seed": 52,
+        "largest_position_error_m": 0.8351720439217672,
+        "max_history_items": 8
+      }
+    },
+    "spike": {
+      "lidar": {
+        "mean": {
+          "position_rmse_m": 0.2534740145614066,
+          "velocity_rmse_mps": 0.6865138939051143,
+          "fraction_over_2m": 0.0,
+          "ellipse95_coverage": 0.9925087983911514,
+          "max_error_m": 0.6421789263268146,
+          "processed": 116.92222222222222,
+          "ignored": 239.28333333333333,
+          "late": 1.6444444444444444,
+          "rejected": 3.8944444444444444,
+          "recomputed": 5.072222222222222,
+          "peak": 3.0
+        },
+        "trajectory_median_rmse_m": 0.2528387449946615,
+        "trajectory_p95_rmse_m": 0.2879904498004268,
+        "worst_rmse_m": 0.30506390155946456,
+        "worst_motion": "turn",
+        "worst_seed": 22,
+        "largest_position_error_m": 1.1254430406227545,
+        "max_history_items": 3
+      },
+      "arrival": {
+        "mean": {
+          "position_rmse_m": 0.38437010089609563,
+          "velocity_rmse_mps": 0.5722510655378867,
+          "fraction_over_2m": 0.0,
+          "ellipse95_coverage": 0.052438411261940675,
+          "max_error_m": 0.7171726114619291,
+          "processed": 357.85,
+          "ignored": 0.0,
+          "late": 0.0,
+          "rejected": 32.45,
+          "recomputed": 0.0,
+          "peak": 0.0
+        },
+        "trajectory_median_rmse_m": 0.3832858112242218,
+        "trajectory_p95_rmse_m": 0.4344105601129697,
+        "worst_rmse_m": 0.4960032010335683,
+        "worst_motion": "turn",
+        "worst_seed": 50,
+        "largest_position_error_m": 1.3475473741493202,
+        "max_history_items": 0
+      },
+      "drop": {
+        "mean": {
+          "position_rmse_m": 0.22967105471177643,
+          "velocity_rmse_mps": 0.5965490144104242,
+          "fraction_over_2m": 0.0,
+          "ellipse95_coverage": 0.9774007038712921,
+          "max_error_m": 0.7022116216788712,
+          "processed": 253.43333333333334,
+          "ignored": 0.0,
+          "late": 104.41666666666667,
+          "rejected": 8.227777777777778,
+          "recomputed": 0.0,
+          "peak": 0.0
+        },
+        "trajectory_median_rmse_m": 0.22693413988665362,
+        "trajectory_p95_rmse_m": 0.3251929182191489,
+        "worst_rmse_m": 0.3932903738055941,
+        "worst_motion": "turn",
+        "worst_seed": 43,
+        "largest_position_error_m": 1.3399664250321592,
+        "max_history_items": 0
+      },
+      "plain": {
+        "mean": {
+          "position_rmse_m": 0.5033060736973544,
+          "velocity_rmse_mps": 1.2901120137718047,
+          "fraction_over_2m": 0.01689291101055807,
+          "ellipse95_coverage": 0.5434389140271493,
+          "max_error_m": 3.1666531828198003,
+          "processed": 356.2055555555556,
+          "ignored": 0.0,
+          "late": 1.6444444444444444,
+          "rejected": 0.0,
+          "recomputed": 181.77777777777777,
+          "peak": 8.0
+        },
+        "trajectory_median_rmse_m": 0.49126867640448646,
+        "trajectory_p95_rmse_m": 0.8190196543991063,
+        "worst_rmse_m": 1.0711985094160819,
+        "worst_motion": "turn",
+        "worst_seed": 39,
+        "largest_position_error_m": 5.820596235308051,
+        "max_history_items": 8
+      },
+      "replay": {
+        "mean": {
+          "position_rmse_m": 0.1672050676742929,
+          "velocity_rmse_mps": 0.5315293670845977,
+          "fraction_over_2m": 0.0,
+          "ellipse95_coverage": 0.9829813976872801,
+          "max_error_m": 0.49059019466270765,
+          "processed": 356.2055555555556,
+          "ignored": 0.0,
+          "late": 1.6444444444444444,
+          "rejected": 12.022222222222222,
+          "recomputed": 181.77777777777777,
+          "peak": 8.0
+        },
+        "trajectory_median_rmse_m": 0.1653224943050396,
+        "trajectory_p95_rmse_m": 0.20606409716548432,
+        "worst_rmse_m": 0.22163990742049375,
+        "worst_motion": "turn",
+        "worst_seed": 55,
+        "largest_position_error_m": 0.8243992199987557,
+        "max_history_items": 8
+      }
+    },
+    "blackout": {
+      "lidar": {
+        "mean": {
+          "position_rmse_m": 1.2588625206190747,
+          "velocity_rmse_mps": 1.0285979278593944,
+          "fraction_over_2m": 0.05829562594268477,
+          "ellipse95_coverage": 0.9756158873805933,
+          "max_error_m": 4.0607322035624955,
+          "processed": 87.29444444444445,
+          "ignored": 239.28333333333333,
+          "late": 1.2722222222222221,
+          "rejected": 4.516666666666667,
+          "recomputed": 3.5277777777777777,
+          "peak": 3.0
+        },
+        "trajectory_median_rmse_m": 0.612406321306728,
+        "trajectory_p95_rmse_m": 5.014588338988903,
+        "worst_rmse_m": 22.8378519437029,
+        "worst_motion": "turn",
+        "worst_seed": 8,
+        "largest_position_error_m": 52.297786784606906,
+        "max_history_items": 3
+      },
+      "arrival": {
+        "mean": {
+          "position_rmse_m": 0.37662836737210104,
+          "velocity_rmse_mps": 0.599868413443978,
+          "fraction_over_2m": 0.0,
+          "ellipse95_coverage": 0.08896430367018603,
+          "max_error_m": 0.7920234087870791,
+          "processed": 327.85,
+          "ignored": 0.0,
+          "late": 0.0,
+          "rejected": 27.883333333333333,
+          "recomputed": 0.0,
+          "peak": 0.0
+        },
+        "trajectory_median_rmse_m": 0.3732280621541969,
+        "trajectory_p95_rmse_m": 0.4362626993467526,
+        "worst_rmse_m": 0.4798831863895096,
+        "worst_motion": "turn",
+        "worst_seed": 44,
+        "largest_position_error_m": 1.316260432658354,
+        "max_history_items": 0
+      },
+      "drop": {
+        "mean": {
+          "position_rmse_m": 0.2463359106367337,
+          "velocity_rmse_mps": 0.616832633111354,
+          "fraction_over_2m": 0.0,
+          "ellipse95_coverage": 0.9769733534439417,
+          "max_error_m": 0.7441281881108477,
+          "processed": 246.24444444444444,
+          "ignored": 0.0,
+          "late": 81.60555555555555,
+          "rejected": 8.011111111111111,
+          "recomputed": 0.0,
+          "peak": 0.0
+        },
+        "trajectory_median_rmse_m": 0.24960793880215432,
+        "trajectory_p95_rmse_m": 0.3517350826293393,
+        "worst_rmse_m": 0.4016384039083317,
+        "worst_motion": "turn",
+        "worst_seed": 43,
+        "largest_position_error_m": 1.4977430261578524,
+        "max_history_items": 0
+      },
+      "plain": {
+        "mean": {
+          "position_rmse_m": 0.45721296534324285,
+          "velocity_rmse_mps": 1.1145490373769449,
+          "fraction_over_2m": 0.011236802413273001,
+          "ellipse95_coverage": 0.5306686777275013,
+          "max_error_m": 2.7190611605286654,
+          "processed": 326.5777777777778,
+          "ignored": 0.0,
+          "late": 1.2722222222222221,
+          "rejected": 0.0,
+          "recomputed": 142.19444444444446,
+          "peak": 8.0
+        },
+        "trajectory_median_rmse_m": 0.41244757369243457,
+        "trajectory_p95_rmse_m": 0.7478210891673485,
+        "worst_rmse_m": 0.9878815435158806,
+        "worst_motion": "turn",
+        "worst_seed": 39,
+        "largest_position_error_m": 5.8207539153336105,
+        "max_history_items": 8
+      },
+      "replay": {
+        "mean": {
+          "position_rmse_m": 0.20384867406253943,
+          "velocity_rmse_mps": 0.5757221296703522,
+          "fraction_over_2m": 0.0,
+          "ellipse95_coverage": 0.9817244846656611,
+          "max_error_m": 0.6528737901364341,
+          "processed": 326.5777777777778,
+          "ignored": 0.0,
+          "late": 1.2722222222222221,
+          "rejected": 10.866666666666667,
+          "recomputed": 142.19444444444446,
+          "peak": 8.0
+        },
+        "trajectory_median_rmse_m": 0.19840471016889022,
+        "trajectory_p95_rmse_m": 0.28805682571704105,
+        "worst_rmse_m": 0.3277262867409859,
+        "worst_motion": "turn",
+        "worst_seed": 30,
+        "largest_position_error_m": 1.3666488132864174,
+        "max_history_items": 8
+      }
+    }
+  },
+  "by_motion": {
+    "synchronous": {
+      "straight": {
+        "lidar": 0.18239138902763322,
+        "arrival": 0.13026862666609826,
+        "drop": 0.13026862666609826,
+        "plain": 0.1285373142394811,
+        "replay": 0.13026862666609826
+      },
+      "wrap": {
+        "lidar": 0.18475052335865413,
+        "arrival": 0.11835181434006418,
+        "drop": 0.11835181434006418,
+        "plain": 0.11687859970132641,
+        "replay": 0.11835181434006418
+      },
+      "turn": {
+        "lidar": 0.18859891210100221,
+        "arrival": 0.13665737273622233,
+        "drop": 0.13665737273622233,
+        "plain": 0.13379626583398713,
+        "replay": 0.13665737273622233
+      }
+    },
+    "delay": {
+      "straight": {
+        "lidar": 0.24236438137097113,
+        "arrival": 0.39403684808120365,
+        "drop": 0.23185575450279783,
+        "plain": 0.16375750554069915,
+        "replay": 0.16473250254407076
+      },
+      "wrap": {
+        "lidar": 0.2437699288559477,
+        "arrival": 0.3575125471270086,
+        "drop": 0.17284472817900629,
+        "plain": 0.14442904889415328,
+        "replay": 0.14559235494137593
+      },
+      "turn": {
+        "lidar": 0.2628748129512301,
+        "arrival": 0.3965195343383961,
+        "drop": 0.2756844904553809,
+        "plain": 0.182233295746558,
+        "replay": 0.1844187076743888
+      }
+    },
+    "spike": {
+      "straight": {
+        "lidar": 0.2477398631747984,
+        "arrival": 0.3952837975402742,
+        "drop": 0.23432136267225492,
+        "plain": 0.5776328476690301,
+        "replay": 0.16675703606192813
+      },
+      "wrap": {
+        "lidar": 0.24605405385385357,
+        "arrival": 0.3586183772266813,
+        "drop": 0.1749775053962804,
+        "plain": 0.3909090073202575,
+        "replay": 0.1481332986200813
+      },
+      "turn": {
+        "lidar": 0.2666281266555678,
+        "arrival": 0.3992081279213315,
+        "drop": 0.27971429606679393,
+        "plain": 0.5413763661027755,
+        "replay": 0.1867248683408693
+      }
+    },
+    "blackout": {
+      "straight": {
+        "lidar": 0.8993722851641109,
+        "arrival": 0.39027674578353555,
+        "drop": 0.2541423749772588,
+        "plain": 0.511912570265772,
+        "replay": 0.2081569646979742
+      },
+      "wrap": {
+        "lidar": 0.778068137767402,
+        "arrival": 0.3404115904065775,
+        "drop": 0.17812950665507224,
+        "plain": 0.3777144549558301,
+        "replay": 0.1565566313997046
+      },
+      "turn": {
+        "lidar": 2.0991471389257113,
+        "arrival": 0.39919676592619013,
+        "drop": 0.3067358502778701,
+        "plain": 0.4820118708081265,
+        "replay": 0.2468324260899394
+      }
+    }
+  }
+}

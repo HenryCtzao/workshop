@@ -1,0 +1,7 @@
+# Extension · INT8 on the validation split
+
+This separate engineering exercise was specified on 2027-01-01 **after** the FP32 validation run and **before** generating quantized models. It leaves the original model, test split, training code and research question unchanged.
+
+* Use the KSDD2 contrast checkpoint from fold 0, seed 17. Choose 128 calibration frames without replacement from the fit partition with NumPy default_rng(27). MinMax calibration uses no masks. Quantize Conv with ONNX Runtime static QDQ, per-output-channel signed INT8 weights and signed INT8 activations at operator boundaries. Leave other arithmetic in floating point.
+* Use the same 460 development frames in the same order for both graphs. CPU, one thread, one frame per call, 15 warm-ups per graph. Alternate FP32 first and INT8 first each frame. Measure only session.run, excluding preprocessing, I/O, postprocessing and warm-up. Report marginal P50/P95/P99, paired median time ratio, model file sizes and provider. Concurrent workloads can affect measurements.
+* Keep the stored FP32 cutoff and zero-logit mask threshold. Compare AP, pixel and decision changes, false alarms, missed defects, positive Dice, drift and the cost 5 FN + FP. Do not choose a different cutoff or use the official test set. A candidate qualifies for further study only if it reduces P95 by at least 10%, has no newly missed positive, no higher cost, and loses at most 0.005 AP. This is a project decision rule, not an industrial guarantee. Always report failures.

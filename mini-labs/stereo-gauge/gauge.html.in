@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';img-src data:;style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>双目几何量测实验室</title>
+<style>
+:root{--fg:#192f3b;--muted:#536879;--ink:#075f58;--line:#d9e2e4;--bg:#f3f6f6;--warm:#b55022;--paper:#fff}*{box-sizing:border-box}
+body{margin:0;color:var(--fg);background:var(--bg);font:14px/1.57 "Microsoft YaHei UI",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1260px,95%);margin:0 auto;padding:28px 0}header,.row,.toggle,.readings{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.row{justify-content:space-between}
+h1,h2,p{margin:0}h1{font-size:29px;letter-spacing:.03em}h2{font-size:17px}small,.muted,p{font-size:13px;color:var(--muted)}
+.kicker{font-size:11px;color:var(--ink);font-weight:bold;letter-spacing:.17em}
+button,select{font:inherit;color:inherit;border:1px solid #c8d5d8;background:white;border-radius:6px;padding:7px 13px;cursor:pointer}
+button:hover,select:hover{border-color:var(--ink)}button.active,button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+button:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid #de8736}
+.tab{display:flex;gap:4px;border:1px solid var(--line);padding:3px;border-radius:10px;background:#fff}.tab button{border:0}
+section,article,.stats{background:var(--paper);border:1px solid var(--line);border-radius:12px;margin:15px 0;padding:18px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:16px 22px}.stats>div+div{border-left:1px solid var(--line);padding-left:24px}.stats span{font-size:12px;color:var(--muted)}.stats b{display:block;color:var(--ink);font:600 26px/1.4 "Segoe UI",sans-serif}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.img{margin:0;position:relative;overflow:hidden;border-radius:8px;background:#243036}
+.img small{position:absolute;top:10px;left:10px;color:white;background:#18373ce8;border-radius:4px;padding:2px 9px;pointer-events:none}canvas{display:block;width:100%;height:auto;cursor:crosshair}
+.readings{background:#eef6f4;padding:12px 16px;border-radius:7px;gap:12px 28px}.readings b{font-size:17px;color:var(--ink)}
+input{accent-color:var(--ink)}input[type=range]{width:100%;margin:14px 0 0}#which{font-family:Consolas,monospace}#all{display:flex;flex-wrap:wrap;gap:5px}
+.lower{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}.lower article{margin:0;min-width:0}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:10px 0 0}th,td{padding:9px 5px;text-align:right;border-bottom:1px solid var(--line)}th{font-weight:500;color:var(--muted)}
+th:first-child,td:first-child{text-align:left}tr.selected{font-weight:600;color:var(--ink);background:#edf7f4}
+.note{border-left:3px solid var(--ink);padding-left:12px;margin:12px 0}
+#hist{display:flex;height:112px;gap:5px;align-items:stretch;margin:15px 0}
+#hist button{flex:1;min-width:0;height:100%;padding:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;border:0;border-radius:3px;font-size:11px;gap:3px;background:transparent}
+#hist i{width:75%;background:#9ab9b7;min-height:2px;border-radius:3px 3px 0 0}#hist button.cur i{background:var(--ink)}#hist .worst i{border-top:4px solid #d17e38}
+.caption{font-size:12px;text-align:center;color:var(--muted);margin-top:15px}
+tr.warn td:nth-child(2){color:var(--warm)}.scroll{overflow-x:auto}
+#simrows tr.high{background:#e8f6f2}#simrows button{padding:2px 10px}
+#simmsg{margin:16px 0 0}#simview td{font-family:"Segoe UI","Microsoft YaHei",sans-serif}
+[hidden]{display:none!important}
+@media(max-width:780px){main{padding:18px 0;width:94%}h1{font-size:25px}.lower,.pair{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr;padding:14px}.stats b{font-size:21px}.stats>div+div{padding-left:8px}.stats div:nth-child(3){padding-left:0;border:0}section,article{padding:12px}button,select{padding:7px 9px}.row{gap:8px}.readings{gap:5px 16px}td,th{padding:8px 3px;font-size:12px}.img small{font-size:11px}.scroll table{min-width:530px}}
+</style></head>
+<body><main>
+<header><div><div class="kicker">VISION LAB　/　STEREO GEOMETRY</div><h1>双目几何量测实验室</h1></div>
+<div class="tab"><button id="realTab" aria-pressed="true">实拍棋盘</button><button id="simTab" aria-pressed="false">姿态仿真</button></div></header>
+<div id="real">
+<div id="stats" class="stats"></div>
+<section>
+<div class="row"><div><h2>同一条边，在左右相机中的位置</h2><p>点选任意棋盘边，或拖动下方滑块。橙色突出选中的边，青色显示其余角点。</p></div>
+<div class="toggle"><label>留出照片 <select id="view"></select></label><label>畸变模型 <select id="lens"><option value="pinhole">零畸变</option><option value="radial2">双径向</option><option selected value="standard5">五参数</option></select></label></div></div>
+<div class="pair"><div class="img"><canvas width="640" height="480" id="left" aria-label="左相机的棋盘"></canvas><small>左相机</small></div><div class="img"><canvas width="640" height="480" id="right" aria-label="右相机的棋盘"></canvas><small>右相机</small></div></div>
+<div class="readings" id="edgeval" aria-live="polite"></div>
+<input id="edge" type="range" aria-label="选择相邻边" min="0" max="92" value="19">
+<div class="row"><div class="toggle"><button id="largest">定位这张图的最大误差</button><label><input type="checkbox" id="show" checked> 显示全部边</label></div><p id="order"></p></div>
+</section>
+<div class="lower">
+<article><h2>逐对留出验证</h2><p>各用其余 12 对照片标定，轮流对留出的 1 对做三角测量。</p>
+<table><thead><tr><th>畸变模型</th><th>训练 RMS</th><th>竖直差</th><th>边长误差</th></tr></thead><tbody id="folds"></tbody></table>
+<p class="note">表格先对每张图取中位数，再跨照片取中位数。训练 RMS 和极线竖直差单位均为像素，后者统一在 500 px 焦距下计算。</p>
+<details style="padding:11px 0"><summary style="cursor:pointer;font-weight:600">两个模型的先后顺序稳定吗？</summary>
+<p class="note">下表将各组按相同的留一法重新标定，列出边长相对误差的中位数。不同执行设置下两种模型的先后顺序曾发生变化。</p>
+<table><thead><tr><th>观测</th><th>双径向</th><th>五参数</th></tr></thead><tbody id="repeat"></tbody></table>
+<p class="note">每组复跑 3 个独立进程。参考组关闭了 OpenCV 的优化路径。这里只验证数值敏感性，不能据此断定某个硬件或算法导致差异。</p>
+</details>
+</article>
+<article><div class="row"><h2>每对照片的边长误差</h2><small id="scale"></small></div><div id="hist"></div><p id="worst"></p></article>
+</div>
+</div>
+<div id="simview" hidden>
+<div id="simstats" class="stats"></div><section><h2>为什么标定板不能总对着镜头摆</h2>
+<p class="note">仿真使用 95 mm 基线、24 mm 格距和 0.25 px 的角点噪声。每组取 12 个标定姿态和 6 个全新测试姿态。两种采集方式共享测试姿态和噪声。只有这里的仿真具备毫米真值。</p>
+<div class="row"><h2>20 次配对仿真</h2><label><input id="failed" type="checkbox"> 只看失败组</label></div>
+<div id="simmsg" role="status"></div><div class="scroll"><table><thead><tr><th>种子</th><th>近正视深度误差</th><th>多姿态深度误差</th><th>近正视 RMS</th><th>多姿态 RMS</th></tr></thead><tbody id="simrows"></tbody></table></div>
+<p class="note" id="interval"></p>
+</section></div>
+<div class="caption">原始样例来自 OpenCV 4.12.0 stereo_calib.xml　/　示例只校验棋盘结构，不能证明工业零件的公差精度。</div>
+</main>
+<script>
+const D=/*DATA*/null;
+const $=id=>document.getElementById(id), keys=Object.keys(D.views), names={pinhole:"零畸变",radial2:"双径向",standard5:"五参数"};
+const f=(n,d=2)=>Number(n).toFixed(d),fmt=(key)=>String(key).padStart(2,'0'),showstat=(id,data)=>$(id).innerHTML=data.map(([k,x])=>'<div><span>'+k+'</span><b>'+x+'</b></div>').join('');
+let images=[],version=0;
+function current(){return D.views[$('view').value]}
+function metric(){return current().methods[$('lens').value]}
+function draw(){
+ const view=current(),k=+$('edge').value,model=metric();if(!model)return;
+ const [a,b]=D.edges[k], dy=[a,b].map(i=>Math.abs(model.left_rect[i][1]-model.right_rect[i][1]));
+ $('edgeval').innerHTML='<b id="which">'+(k+1)+' / 93</b><span>重建长度 <b>'+f(model.length[k],4)+'</b> 格</span><span>相对误差 <b>'+f(Math.abs(1-model.length[k])*100)+'%</b></span><span>两端竖直差均值 <b>'+f((dy[0]+dy[1])/2,3)+'</b> px</span>';
+ ['left','right'].forEach((side,j)=>{
+  const can=$(side),g=can.getContext('2d'),pts=view[side];g.clearRect(0,0,640,480);
+  if(!images[j]||!images[j].naturalWidth)return;
+  g.drawImage(images[j],0,0);g.lineCap='round';
+  function line(i,h,color,w){g.strokeStyle=color;g.lineWidth=w;g.beginPath();g.moveTo(...pts[i]);g.lineTo(...pts[h]);g.stroke()}
+  if($('show').checked){for(const [i,h] of D.edges)line(i,h,'rgba(68,247,222,.8)',1.3);
+   for(const [x,y] of pts){g.fillStyle='#4ef6d5';g.beginPath();g.arc(x,y,2.2,0,Math.PI*2);g.fill()}}
+  line(a,b,'#252521',9);line(a,b,'#ff9936',5);
+  for(const i of [a,b]){g.beginPath();g.arc(...pts[i],5.3,0,Math.PI*2);g.fillStyle='#ff9337';g.fill();g.strokeStyle='white';g.lineWidth=2;g.stroke()}
+ });
+}
+function refresh(){
+ const mode=$('lens').value,key=$('view').value,x=metric(),sum=D.quality.summary;
+ showstat('stats',[['留出照片编号（共 '+keys.length+' 对）','#'+fmt(key)],['该图边长误差中位数',f(x.median_edge_pct,3)+'%'],['该图边长误差 P95',f(x.p95_edge_pct,3)+'%'],['该图竖直差中位数',f(x.median_vertical_px,3)+' px']]);
+ $('order').textContent='54 对角点，93 条边'+(D.quality.details[key][2]?'，右图顺序已反转':'，左右顺序一致');
+ $('folds').innerHTML=Object.keys(names).map(m=>'<tr class="'+(mode===m?'selected':'')+'"><td>'+names[m]+'</td><td>'+f(sum[m].rms_fit_px,3)+'</td><td>'+f(sum[m].median_vertical_px,3)+'</td><td>'+f(sum[m].median_edge_pct,3)+'%</td></tr>').join('');
+ let max=sum[mode].worst_median_edge_pct;
+ $('hist').replaceChildren();keys.forEach(q=>{const b=document.createElement('button'),v=D.views[q].methods[mode].median_edge_pct;b.title='照片 '+fmt(q)+'，'+f(v,3)+'%';b.className=(q===key?'cur ':'')+(v===max?'worst':'');b.innerHTML='<i style="height:'+Math.round(v/max*80)+'%"></i>'+fmt(q);b.onclick=()=>{$('view').value=q;pick()};$('hist').append(b)});
+ $('scale').textContent='最高 '+f(max,3)+'%';$('worst').textContent='点击柱子切换照片。橙色标出误差中位数最高的第 '+fmt(sum[mode].worst_view)+' 对。标称边长是 1 格，实拍图不换算成毫米。';draw()
+}
+function pick(){
+ const token=++version;images=[];refresh();
+ current().images.forEach((src,j)=>{let im=new Image();im.onload=()=>{if(version===token){images[j]=im;draw()}};im.src=src})
+}
+for(let side of ['left','right'])$(side).onclick=e=>{
+ const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)*640/r.width,y=(e.clientY-r.top)*480/r.height;
+ const pts=current()[side];let best=Infinity,index=0;
+ D.edges.forEach(([i,j],k)=>{const [a,b]=pts[i],[c,d]=pts[j],dx=c-a,dy=d-b,t=Math.max(0,Math.min(1,((x-a)*dx+(y-b)*dy)/(dx*dx+dy*dy))),r=Math.hypot(a+t*dx-x,b+t*dy-y);
+ if(r<best){best=r;index=k}});
+ $('edge').value=index;draw()
+};
+$('repeat').innerHTML=[['本页',Object.fromEntries(Object.entries(D.quality.summary).map(([k,v])=>[k,v.median_edge_pct]))],
+ ...D.stability.runs.map((r,i)=>[(r.mode==='default'?'常规':'参考')+' '+(i%3+1),r.values])]
+ .map(([name,v])=>'<tr><td>'+name+'</td><td>'+f(v.radial2,4)+'%</td><td>'+f(v.standard5,4)+'%</td></tr>').join('');
+$('view').innerHTML=keys.map(k=>'<option value="'+k+'">'+fmt(k)+'</option>').join('');$('view').value=keys.includes('7')?'7':keys[0];
+$('edge').oninput=draw;$('lens').onchange=refresh;$('show').onchange=draw;$('view').onchange=pick;
+$('largest').onclick=()=>{const err=metric().length.map(v=>Math.abs(1-v));$('edge').value=err.indexOf(Math.max(...err));draw()};
+function simulation(){
+ const s=D.sim.summary,q=s.paired;
+ showstat('simstats',[['近正视有效组',s.front.valid+' / 20'],['多姿态有效组',s.diverse.valid+' / 20'],['近正视深度误差（有效组）',f(s.front.median_depth_mm)+' mm'],['多姿态深度误差（有效组）',f(s.diverse.median_depth_mm)+' mm']]);
+ const mm=x=>x.error?(x.error.includes('behind')?'点在相机后方':'校正方向不符'):f(x.median_depth_mm)+' mm',rms=x=>x.rms_fit_px?f(x.rms_fit_px,3)+' px':'—';
+ const rows=D.sim.trials.filter(t=>!$('failed').checked||t.front.error||t.diverse.error);
+ $('simmsg').textContent='展示 '+rows.length+' 组。每组先按角点、再按测试姿态取深度绝对误差的中位数。';
+ $('simrows').innerHTML=rows.map(({front:a,diverse:b})=>'<tr class="'+(a.error?'warn':'')+'"><td>'+a.seed+'</td><td>'+mm(a)+'</td><td>'+mm(b)+'</td><td>'+rms(a)+'</td><td>'+rms(b)+'</td></tr>').join('');
+ $('interval').textContent='两种方案均有效的 '+q.complete+' 组中，多姿态有 '+q.diverse_wins+' 组误差更低。配对差值中位数 '+f(q.median_depth_reduction_mm)+' mm，按种子重采样的 95% 区间为 '+q.percentile_95_mm.map(v=>f(v)).join(' 至 ')+' mm。失效组没有纳入差值，不能将此数推广到真实相机。'
+}
+function tab(sim){$('real').hidden=sim;$('simview').hidden=!sim;$('simTab').setAttribute('aria-pressed',String(sim));$('realTab').setAttribute('aria-pressed',String(!sim));if(sim)simulation()}
+$('simTab').onclick=()=>tab(true);$('realTab').onclick=()=>tab(false);$('failed').onchange=simulation;pick();
+</script></body></html>

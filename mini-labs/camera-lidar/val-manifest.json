@@ -1,0 +1,1831 @@
+{
+ "source": "Argoverse 2 Sensor",
+ "split": "val",
+ "partition": "val",
+ "logs": {
+  "02a00399-3857-444e-8db3-a8f58489c394": {
+   "frames": [
+    {
+     "lidar": 315966071359923000,
+     "camera": 315966071349927215,
+     "ok": true
+    },
+    {
+     "lidar": 315966072960394000,
+     "camera": 315966072949927217,
+     "ok": true
+    },
+    {
+     "lidar": 315966074560187000,
+     "camera": 315966074549927212,
+     "ok": true
+    },
+    {
+     "lidar": 315966076059782000,
+     "camera": 315966076049927223,
+     "ok": true
+    },
+    {
+     "lidar": 315966077660253000,
+     "camera": 315966077649927210,
+     "ok": true
+    },
+    {
+     "lidar": 315966079260045000,
+     "camera": 315966079249927213,
+     "ok": true
+    },
+    {
+     "lidar": 315966080859852000,
+     "camera": 315966080849927215,
+     "ok": true
+    },
+    {
+     "lidar": 315966082360111000,
+     "camera": 315966082349927219,
+     "ok": true
+    },
+    {
+     "lidar": 315966083959919000,
+     "camera": 315966083949927217,
+     "ok": true
+    },
+    {
+     "lidar": 315966085560373000,
+     "camera": 315966085549927220,
+     "ok": true
+    }
+   ],
+   "files": {
+    "annotations.feather": [
+     173098,
+     "fb138399c57dc1a6e11dbc8b21dba866cd702f644949c48c410493ef903ea6bf"
+    ],
+    "calibration/egovehicle_SE3_sensor.feather": [
+     4586,
+     "f109cd0bebbeae5e8acffd9064606cb404ff0d8c0e476b304750b3cb0a37abfa"
+    ],
+    "calibration/intrinsics.feather": [
+     5330,
+     "299759d358fbfb48dc53931f1dba4565f58c66fc4bc908f78be4160d57c24890"
+    ],
+    "city_SE3_egovehicle.feather": [
+     166266,
+     "6c6384b7cf575cb2a62fb773416df18da7a2699c40f7cb9f2a94fa430c9a7451"
+    ],
+    "sensors/cameras/ring_front_center/315966071349927215.jpg": [
+     264423,
+     "a9f70327932e216b3f0c93e4b728db42b462f71c5af01346ec3a38fab4e306eb"
+    ],
+    "sensors/cameras/ring_front_center/315966072949927217.jpg": [
+     277939,
+     "b4aaa9c8ae7c793b76e47cdcd13a0ea3c048a958a3a619f887ab45d9b41544cd"
+    ],
+    "sensors/cameras/ring_front_center/315966074549927212.jpg": [
+     318132,
+     "e47d2938df34e01ede13dd70e120cd477d7c247bfce2f80aa2c870bd78b2fb22"
+    ],
+    "sensors/cameras/ring_front_center/315966076049927223.jpg": [
+     394987,
+     "fa7d40e0f3c5710a1cb193967a44e78387b206eeba0044aa5769262d839fd110"
+    ],
+    "sensors/cameras/ring_front_center/315966077649927210.jpg": [
+     333816,
+     "4a53e2dda1e2dadfd29bea4faa6a9a968f776f465a7abb2abe59243c67ed8064"
+    ],
+    "sensors/cameras/ring_front_center/315966079249927213.jpg": [
+     338047,
+     "aa9eefa11ac745033c658fa91613cf92fdf057694875f9e3986dfaab3c94d60a"
+    ],
+    "sensors/cameras/ring_front_center/315966080849927215.jpg": [
+     343948,
+     "67e0e600a997df262f280fa2ef2ad7b60097c1810ab276799f92bc382a35bd41"
+    ],
+    "sensors/cameras/ring_front_center/315966082349927219.jpg": [
+     353962,
+     "e662febfa3f8e65949048457ca653de9fda90a1c62da764a2b1bdad25936ec2b"
+    ],
+    "sensors/cameras/ring_front_center/315966083949927217.jpg": [
+     416372,
+     "9c3b7726e6e21bdbb676cfc9f5951854e460477e109d27b53de65241914389a6"
+    ],
+    "sensors/cameras/ring_front_center/315966085549927220.jpg": [
+     402721,
+     "cb319d17f991f317077a3f4f218b05c40bf98ec437494f3e1c53e039976b336a"
+    ],
+    "sensors/lidar/315966071359923000.feather": [
+     1014314,
+     "d2c714d8d771e54d170f65fdf3da03028b32aab9df6a8611daa1f2f84cdfea4b"
+    ],
+    "sensors/lidar/315966072960394000.feather": [
+     1016122,
+     "72baf80b487f5cf4252ce6117fdfc348a3a9e12c4c6b33fd87dde330bed1e7bc"
+    ],
+    "sensors/lidar/315966074560187000.feather": [
+     1006914,
+     "3db146055bd212181d1cb5d90702d17140a0377c56a07e5594972620beedca84"
+    ],
+    "sensors/lidar/315966076059782000.feather": [
+     1037754,
+     "e59133dd3f1b2a433eb5e6f95787cd282627bffadcd665ba989685e5045cd8ad"
+    ],
+    "sensors/lidar/315966077660253000.feather": [
+     1044746,
+     "f4711940065cbb93e92aca70ec620c85bb4a5932071e4715723167afa1c25f94"
+    ],
+    "sensors/lidar/315966079260045000.feather": [
+     1056114,
+     "d448754849ceeae2ca82ad6df2dea398690d451b7afe50b411244c004e33aa2c"
+    ],
+    "sensors/lidar/315966080859852000.feather": [
+     1054186,
+     "23ef82849813e399803b63976ad7f617ce3a5c771b08c8fbfb7683a91c899382"
+    ],
+    "sensors/lidar/315966082360111000.feather": [
+     1048186,
+     "7dedae1cdf1a7fd62291876a8b0dd2bccdd29db2ae554d448551d3238e65a352"
+    ],
+    "sensors/lidar/315966083959919000.feather": [
+     1053922,
+     "ef188c1ba636125a48d3a6867afc246eb4971e48fe87dfa40eb8dd3d28f1872c"
+    ],
+    "sensors/lidar/315966085560373000.feather": [
+     1048730,
+     "9c7ce4f2dcd5a8b1363aaf05454968f101b533e63b7cf371f9c6fe39c771558f"
+    ]
+   }
+  },
+  "185d3943-dd15-397a-8b2e-69cd86628fb7": {
+   "frames": [
+    {
+     "lidar": 315974090760330000,
+     "camera": 315974090749927223,
+     "ok": true
+    },
+    {
+     "lidar": 315974092259935000,
+     "camera": 315974092249927223,
+     "ok": true
+    },
+    {
+     "lidar": 315974093859748000,
+     "camera": 315974093849927215,
+     "ok": true
+    },
+    {
+     "lidar": 315974095460214000,
+     "camera": 315974095449927208,
+     "ok": true
+    },
+    {
+     "lidar": 315974096959831000,
+     "camera": 315974096949927213,
+     "ok": true
+    },
+    {
+     "lidar": 315974098560295000,
+     "camera": 315974098549927211,
+     "ok": true
+    },
+    {
+     "lidar": 315974100059900000,
+     "camera": 315974100049927221,
+     "ok": true
+    },
+    {
+     "lidar": 315974101659713000,
+     "camera": 315974101649927222,
+     "ok": true
+    },
+    {
+     "lidar": 315974103260178000,
+     "camera": 315974103249927223,
+     "ok": true
+    },
+    {
+     "lidar": 315974104759795000,
+     "camera": 315974104749927216,
+     "ok": true
+    }
+   ],
+   "files": {
+    "annotations.feather": [
+     924258,
+     "8cd2dfbf07c445e2e24d24894da6ec22dd0429880e7bce39a188276d03e8730b"
+    ],
+    "calibration/egovehicle_SE3_sensor.feather": [
+     4586,
+     "6a1ba660ded334fc17194c7e9a565f030fb05fd9249839e97bcfc04ac5d3bad3"
+    ],
+    "calibration/intrinsics.feather": [
+     5330,
+     "451325813dd8888f8a52c229ad3a35e644ec42c08d98d61c4b01c605f3fb6233"
+    ],
+    "city_SE3_egovehicle.feather": [
+     165410,
+     "72af2d79b9474901eeea1f86243e3b70c04f693526ebf7e9821d0fb87a656964"
+    ],
+    "sensors/cameras/ring_front_center/315974090749927223.jpg": [
+     262338,
+     "f67e5cc9ee3bc1ae1a92b6aad5a96a727d41a96215a2124bbd7f7ef1d0775880"
+    ],
+    "sensors/cameras/ring_front_center/315974092249927223.jpg": [
+     257716,
+     "cf6d315e5dfd6c5ece1df3ee5bd9abbe2c6112a6f3d13f024f04c9de40e2cd63"
+    ],
+    "sensors/cameras/ring_front_center/315974093849927215.jpg": [
+     258933,
+     "600b8fb1f525d1e4bd86b2f8f8cbd92ffdd9bdb6f7868b74dddbb549b1887e94"
+    ],
+    "sensors/cameras/ring_front_center/315974095449927208.jpg": [
+     261561,
+     "c0b773795cbfab60cbe7d7abc1b7f5a200e511b69fabc5cc66ba7433663a0a5a"
+    ],
+    "sensors/cameras/ring_front_center/315974096949927213.jpg": [
+     261147,
+     "4d98f306a57cd3730d641dadf3d58bfde8e395e087647b4434545d713fc03c75"
+    ],
+    "sensors/cameras/ring_front_center/315974098549927211.jpg": [
+     268115,
+     "3f6eeb961eefd030e9bdc386c33a9d094912632a3196d3f3ca192896b65ff354"
+    ],
+    "sensors/cameras/ring_front_center/315974100049927221.jpg": [
+     263611,
+     "25cfed34a339cf1c24ff036cadc1e732e197006d7550324efedca60fc04bdf3b"
+    ],
+    "sensors/cameras/ring_front_center/315974101649927222.jpg": [
+     260572,
+     "9e0e116ae6aa722eb79290a07085bc4e255646b643275dd387473aa29a7ecd9d"
+    ],
+    "sensors/cameras/ring_front_center/315974103249927223.jpg": [
+     264609,
+     "351cf3fd3dd941172932db2cfb43b4420778f91cdc01d8f4e344f0722d3939a9"
+    ],
+    "sensors/cameras/ring_front_center/315974104749927216.jpg": [
+     261073,
+     "6cdf5e494a6dad37e945fa4b663dbec502fc05eb0002b8e2a4b54ffb28501a62"
+    ],
+    "sensors/lidar/315974090760330000.feather": [
+     1024042,
+     "0b588d7fdcd88b89d094d94befd6864642812d59ad09ebf28ef035992025d24d"
+    ],
+    "sensors/lidar/315974092259935000.feather": [
+     1022370,
+     "60a75a4c3259c31e51c7ef924819e4cd925cea3b406ab969e0ff4f9c853a6277"
+    ],
+    "sensors/lidar/315974093859748000.feather": [
+     1024018,
+     "f00c4108c115d7cded00f26973eaf6239a5f191d2633ec68639245d11492245e"
+    ],
+    "sensors/lidar/315974095460214000.feather": [
+     1018890,
+     "856ba5fafed3a8e3ab99cada2a3fbd2c11c75a0d009f71767f3f97ba3318985c"
+    ],
+    "sensors/lidar/315974096959831000.feather": [
+     1000122,
+     "05f9d092142d6b6f183d93660aba004cf7900624361870b06b985df802342e1d"
+    ],
+    "sensors/lidar/315974098560295000.feather": [
+     997786,
+     "826b2cfe6b450ffaac97f32d1bfe2d5f68d7342f45048f5d3c33b1062a1defe9"
+    ],
+    "sensors/lidar/315974100059900000.feather": [
+     1003610,
+     "05830ad7173834334d9fb24ad1e355474f88ae2c4f18e847dabb809c5f1545d8"
+    ],
+    "sensors/lidar/315974101659713000.feather": [
+     1012506,
+     "aa14ddd876e2bc5c11f4889d90a18ea337edbe3f6c9c08c63ad489f187a8ae57"
+    ],
+    "sensors/lidar/315974103260178000.feather": [
+     993890,
+     "ed3b77ad407f23a1b06a02b763e7dc02a8126a2e09c899942863708dd5e419a5"
+    ],
+    "sensors/lidar/315974104759795000.feather": [
+     990706,
+     "1c67a1f9bafe354de5d11050ce716601897311793970f4152ea4e5a8a5b7c353"
+    ]
+   }
+  },
+  "5c0584a3-52a6-3029-b6ff-ca45a19d8aa6": {
+   "frames": [
+    {
+     "lidar": 315967110860188000,
+     "camera": 315967110849927210,
+     "ok": true
+    },
+    {
+     "lidar": 315967112359789000,
+     "camera": 315967112349927213,
+     "ok": true
+    },
+    {
+     "lidar": 315967113960264000,
+     "camera": 315967113949927215,
+     "ok": true
+    },
+    {
+     "lidar": 315967115560062000,
+     "camera": 315967115549927219,
+     "ok": true
+    },
+    {
+     "lidar": 315967117060326000,
+     "camera": 315967117049927220,
+     "ok": true
+    },
+    {
+     "lidar": 315967118660137000,
+     "camera": 315967118649927213,
+     "ok": true
+    },
+    {
+     "lidar": 315967120159738000,
+     "camera": 315967120149927215,
+     "ok": true
+    },
+    {
+     "lidar": 315967121760213000,
+     "camera": 315967121749927216,
+     "ok": true
+    },
+    {
+     "lidar": 315967123360011000,
+     "camera": 315967123349927223,
+     "ok": true
+    },
+    {
+     "lidar": 315967124860290000,
+     "camera": 315967124849927217,
+     "ok": true
+    }
+   ],
+   "files": {
+    "annotations.feather": [
+     441442,
+     "8d771ebd4e761dc0bc5efc32fd74337ac81a6b3f0eea6dcea3970fb28311bddc"
+    ],
+    "calibration/egovehicle_SE3_sensor.feather": [
+     4586,
+     "f5c18008bee7544d9d8da7d2410d38ac310387493713f23939c622668bacebd0"
+    ],
+    "calibration/intrinsics.feather": [
+     5330,
+     "be7e4e32b87400d25ecb10dd89cebf71bd01c16c9ee5e3e78eb97c69b96616bb"
+    ],
+    "city_SE3_egovehicle.feather": [
+     164282,
+     "c59a39e00904a9776c98d6a855d8c0900ba9f3dbbcc282a9a97bb7a0cad5f431"
+    ],
+    "sensors/cameras/ring_front_center/315967110849927210.jpg": [
+     314763,
+     "15cc41a5374126e76191eef32551f2184098285e373492853fba60f8308671b9"
+    ],
+    "sensors/cameras/ring_front_center/315967112349927213.jpg": [
+     331961,
+     "2bdee471b6da4d20d8d5124bd9adcb0276225a246a834ce20c5113c300482bd1"
+    ],
+    "sensors/cameras/ring_front_center/315967113949927215.jpg": [
+     338266,
+     "fa3f0ab22be1e634e62abe2804681aedc6009a44d87ea746bfb5decea77ada9d"
+    ],
+    "sensors/cameras/ring_front_center/315967115549927219.jpg": [
+     350019,
+     "6bdcbd4fa8c5400cca2e167b261aeb993f42fa449c7904eda20a5e595ae41433"
+    ],
+    "sensors/cameras/ring_front_center/315967117049927220.jpg": [
+     333678,
+     "98b781289ca76f3d3cc7bc358789b79a8593a0f80ec548769b1abd3dc3f66a86"
+    ],
+    "sensors/cameras/ring_front_center/315967118649927213.jpg": [
+     329914,
+     "7bb83dc6d445340f1a2d13900d4be176afb4b79ff9d020d885d7af99a4108322"
+    ],
+    "sensors/cameras/ring_front_center/315967120149927215.jpg": [
+     316458,
+     "f2145e18c537d757229528f3f0e81b85635cad5710b0a3886d1d3fd08d06301d"
+    ],
+    "sensors/cameras/ring_front_center/315967121749927216.jpg": [
+     310456,
+     "b229d7f44d548dc6aede4969db251a84f98d99aa887cad8e0d72dffa2f9918c2"
+    ],
+    "sensors/cameras/ring_front_center/315967123349927223.jpg": [
+     318101,
+     "a10d387713e257c2823ce09981815c9df79314e4420f7db7f2be6ba70beceac4"
+    ],
+    "sensors/cameras/ring_front_center/315967124849927217.jpg": [
+     313040,
+     "d27364573e92b4c9276bf00338014db05854e21ec748aec42819721f0618e729"
+    ],
+    "sensors/lidar/315967110860188000.feather": [
+     1023690,
+     "e42c74b4dc886884e4e9c062da64136e8b1f84b81b77271caf05e138d3cf208d"
+    ],
+    "sensors/lidar/315967112359789000.feather": [
+     1008034,
+     "808940a73c798575e60a89a6bcfc85b3c97f56c91bab12bc866d8756606a562e"
+    ],
+    "sensors/lidar/315967113960264000.feather": [
+     1016322,
+     "55410b859e74f11585b122bb539041f9807449c9d63dcb6d1ed161e3291a7d3a"
+    ],
+    "sensors/lidar/315967115560062000.feather": [
+     1021642,
+     "b5746c521763812620910b4bcf4ffbc5f82c5402d5c49b7837a1d5c2fca70b22"
+    ],
+    "sensors/lidar/315967117060326000.feather": [
+     1017082,
+     "5354e2857127ea68245d551875bfc1c351814ce9830efe0db6554d8db2e00997"
+    ],
+    "sensors/lidar/315967118660137000.feather": [
+     1013066,
+     "74d9483cae4ee4495b856ba8755a0f5f32c7c75d0550751a0847470b8e0d4696"
+    ],
+    "sensors/lidar/315967120159738000.feather": [
+     1011514,
+     "545933bc3008260214f92cd7f3d4a5a68ead58cf4ad440fae1278539c4655fc4"
+    ],
+    "sensors/lidar/315967121760213000.feather": [
+     1010154,
+     "24b53b5282dcce73bcd5270cea4903b64c328e4c14be24610a39343d8921006f"
+    ],
+    "sensors/lidar/315967123360011000.feather": [
+     1003722,
+     "3650f11bcafca8c7e0d446778a1696a887a783b7dd223750f14c2a57d1b0d6f2"
+    ],
+    "sensors/lidar/315967124860290000.feather": [
+     1005298,
+     "3a1d7eb78103f63b6526f13f215e6a1062ce17cc8ff24fe234aa237c4a9f080f"
+    ]
+   }
+  },
+  "72cf3ca1-1a9e-3254-bca0-29c62521e454": {
+   "frames": [
+    {
+     "lidar": 315975771660152000,
+     "camera": 315975771649927221,
+     "ok": true
+    },
+    {
+     "lidar": 315975773159792000,
+     "camera": 315975773149927217,
+     "ok": true
+    },
+    {
+     "lidar": 315975774759622000,
+     "camera": 315975774749927216,
+     "ok": true
+    },
+    {
+     "lidar": 315975776360122000,
+     "camera": 315975776349927215,
+     "ok": true
+    },
+    {
+     "lidar": 315975777859757000,
+     "camera": 315975777849927215,
+     "ok": true
+    },
+    {
+     "lidar": 315975779459594000,
+     "camera": 315975779449927210,
+     "ok": true
+    },
+    {
+     "lidar": 315975780959891000,
+     "camera": 315975780949927213,
+     "ok": true
+    },
+    {
+     "lidar": 315975782559728000,
+     "camera": 315975782549927212,
+     "ok": true
+    },
+    {
+     "lidar": 315975784159565000,
+     "camera": 315975784149927220,
+     "ok": true
+    },
+    {
+     "lidar": 315975785659864000,
+     "camera": 315975785649927221,
+     "ok": true
+    }
+   ],
+   "files": {
+    "annotations.feather": [
+     287338,
+     "e72556f797c6e3d4080145dcdb162eb52b420695c05393b1be3fac98a962577c"
+    ],
+    "calibration/egovehicle_SE3_sensor.feather": [
+     4586,
+     "601c92fff81fca846b837dfee557e5b9a8ed81ebd2244f5fad31239a8737e368"
+    ],
+    "calibration/intrinsics.feather": [
+     5330,
+     "c37f626c1169110ca07c726884b7378af00123ecce3e4328c72beb4c7f259237"
+    ],
+    "city_SE3_egovehicle.feather": [
+     164218,
+     "61e06aa169a1ec38bc2d4d09c6fe33c47663ad5a7f7a64fbcf3b78a95c680e30"
+    ],
+    "sensors/cameras/ring_front_center/315975771649927221.jpg": [
+     176174,
+     "e154a49c84c5bdd5e976caebd3d886e163c727c93192c2566da55c5dbfc8526a"
+    ],
+    "sensors/cameras/ring_front_center/315975773149927217.jpg": [
+     184732,
+     "16642206df5cb2e628b172d13242f92a7fb53ac0ce29bb60a38808c9c37b3057"
+    ],
+    "sensors/cameras/ring_front_center/315975774749927216.jpg": [
+     180292,
+     "2c3bc6377838c4190ea162fe7fff32e11377bf81256d283accaacfa90d83a4de"
+    ],
+    "sensors/cameras/ring_front_center/315975776349927215.jpg": [
+     185273,
+     "318a39fcfe72c1f0bc470844352d12ac1a98c1f38ce449035fefb9339646c849"
+    ],
+    "sensors/cameras/ring_front_center/315975777849927215.jpg": [
+     191707,
+     "d95a1f0c9b0a06b0dc0501db049f3d7d9366c1a57fdba53f3777698f86588bed"
+    ],
+    "sensors/cameras/ring_front_center/315975779449927210.jpg": [
+     205538,
+     "0ced0ddb877bdb7537bbc7369a0af1e9e626d2ba728d5c8c2cd50c19c15997e1"
+    ],
+    "sensors/cameras/ring_front_center/315975780949927213.jpg": [
+     194295,
+     "4540d981506aecca42821663741eb9f5ea6998eb9c8ffe360073143802dab11b"
+    ],
+    "sensors/cameras/ring_front_center/315975782549927212.jpg": [
+     195299,
+     "540f44debefa06db7da4b4d109c8da7c78d95574ba3a7cda1d35718e9a6adf80"
+    ],
+    "sensors/cameras/ring_front_center/315975784149927220.jpg": [
+     177393,
+     "f34acff98e7d1b77ebd6629139c27cfe1268f9effd321074695545445f6f1296"
+    ],
+    "sensors/cameras/ring_front_center/315975785649927221.jpg": [
+     175749,
+     "e1eb2d4d3e90eb398370a73c850656d3c955192f450ca5699bb096826d57a262"
+    ],
+    "sensors/lidar/315975771660152000.feather": [
+     1018362,
+     "c1d708e39f12f986e19377913e64537b8b10d905cdf6f3795a1a335902d5d11f"
+    ],
+    "sensors/lidar/315975773159792000.feather": [
+     1029818,
+     "fa489e15ba5f3534e9455e0389e8a54904830f23008ea81aa02a855aa917deae"
+    ],
+    "sensors/lidar/315975774759622000.feather": [
+     1005626,
+     "92471779ab6468e801f65c12b87303b7eadd38fefeb346390672c93d7b767de8"
+    ],
+    "sensors/lidar/315975776360122000.feather": [
+     1004250,
+     "66a8d13213ff48849386dfba6da7c1ce8ab1ba335eea8b97616377b384074111"
+    ],
+    "sensors/lidar/315975777859757000.feather": [
+     1005738,
+     "be43621ea72f6027dd5ccdf2c3a5d36b13a1a7283b8f36d6eaa223dff68f1028"
+    ],
+    "sensors/lidar/315975779459594000.feather": [
+     1020050,
+     "6e79f367006fd2441529f057a538d1f4e66e6c0f7e8433246c96929703a2424d"
+    ],
+    "sensors/lidar/315975780959891000.feather": [
+     1015106,
+     "b171a51c01d060590eda7c7c22c527243abfe0579131468377e3d1dc953ba357"
+    ],
+    "sensors/lidar/315975782559728000.feather": [
+     990842,
+     "fa8c04c85a93cc71269ddaeeed1ee83f469eb68795e5ba3ee059494b403d546d"
+    ],
+    "sensors/lidar/315975784159565000.feather": [
+     993618,
+     "1f73adb16a58cb9f84d804575a678399d9836bca88f891acf9ebf285053e9177"
+    ],
+    "sensors/lidar/315975785659864000.feather": [
+     980722,
+     "fb883ca254f905d565f66baeac60b1dc8ffcf59419e902d2c0e65a6d836bcc54"
+    ]
+   }
+  },
+  "8749f79f-a30b-3c3f-8a44-dbfa682bbef1": {
+   "frames": [
+    {
+     "lidar": 315971044960100000,
+     "camera": 315971044949927215,
+     "ok": true
+    },
+    {
+     "lidar": 315971046459712000,
+     "camera": 315971046449927218,
+     "ok": true
+    },
+    {
+     "lidar": 315971048060182000,
+     "camera": 315971048049927215,
+     "ok": true
+    },
+    {
+     "lidar": 315971049559802000,
+     "camera": 315971049549927215,
+     "ok": true
+    },
+    {
+     "lidar": 315971051160274000,
+     "camera": 315971051149927220,
+     "ok": true
+    },
+    {
+     "lidar": 315971052659893000,
+     "camera": 315971052649927216,
+     "ok": true
+    },
+    {
+     "lidar": 315971054259700000,
+     "camera": 315971054249927216,
+     "ok": true
+    },
+    {
+     "lidar": 315971055759983000,
+     "camera": 315971055749927216,
+     "ok": true
+    },
+    {
+     "lidar": 315971057359792000,
+     "camera": 315971057349927221,
+     "ok": true
+    },
+    {
+     "lidar": 315971058860074000,
+     "camera": 315971058849927208,
+     "ok": true
+    }
+   ],
+   "files": {
+    "annotations.feather": [
+     635634,
+     "f894662137c6b8bf9c053ba07fb2ed18ba6555a1e1aca449f016bf7549597be5"
+    ],
+    "calibration/egovehicle_SE3_sensor.feather": [
+     4586,
+     "e18aacbaddd561e88264c75ae3b4bda146e9d5427675270c05c89987122e2932"
+    ],
+    "calibration/intrinsics.feather": [
+     5330,
+     "e02d1ce394feba37e3ab40f8b361abb0e9018e3c99329c76c219b2a0c071b374"
+    ],
+    "city_SE3_egovehicle.feather": [
+     166818,
+     "df7333f8f96f2ace0e4e2013e929b26222a6b5bbd5b874a7aac9e8d22abdd8e9"
+    ],
+    "sensors/cameras/ring_front_center/315971044949927215.jpg": [
+     397927,
+     "002e6cc179c71e973edab12c4d130b118d5c81fe2a8dde10712ea6c407cb21fd"
+    ],
+    "sensors/cameras/ring_front_center/315971046449927218.jpg": [
+     324698,
+     "f67cfe893f461b96ab486f10db9dc46e936166236d56d6d9ecfc2e2b624cfca2"
+    ],
+    "sensors/cameras/ring_front_center/315971048049927215.jpg": [
+     256999,
+     "d230efd43efee2ef81fcea9a4e9af64a2db1e5f061f985ea1fc0747878cbb2aa"
+    ],
+    "sensors/cameras/ring_front_center/315971049549927215.jpg": [
+     239620,
+     "310c99edd0c879f2eeb2fed0ee2787aa510466b19d3b929433430c843d9437f4"
+    ],
+    "sensors/cameras/ring_front_center/315971051149927220.jpg": [
+     222038,
+     "6476d90af0aa018a8edc0a58088f7161e5395f191c72c8bd1c23f4a0e272fe27"
+    ],
+    "sensors/cameras/ring_front_center/315971052649927216.jpg": [
+     201343,
+     "c49e1baa5aaf83d42f1437536234acba8ec001e825eabd120b63e7ea6a527697"
+    ],
+    "sensors/cameras/ring_front_center/315971054249927216.jpg": [
+     192053,
+     "785af5e288e205fb32239ed3404b2d1faedddc3587e36b1fecaa22c8804a72ef"
+    ],
+    "sensors/cameras/ring_front_center/315971055749927216.jpg": [
+     201315,
+     "717a63ba38958bcb539ba8cbc13092ea29b6b92cddb720d0f87d71e3034f205e"
+    ],
+    "sensors/cameras/ring_front_center/315971057349927221.jpg": [
+     222149,
+     "583b4ef36cb7b611977b9ed5309d156d0cc2d92374b6c79598ffa3f96e91d5da"
+    ],
+    "sensors/cameras/ring_front_center/315971058849927208.jpg": [
+     262634,
+     "11418469152169726ee38e3011809aebdf5039122a75b5b5a98ebe1656eaa082"
+    ],
+    "sensors/lidar/315971044960100000.feather": [
+     1019002,
+     "303e1384537a710e89a540599ab19b228f64d9bdf2b2a85f8a872fe9246e4cb0"
+    ],
+    "sensors/lidar/315971046459712000.feather": [
+     1009378,
+     "8f12f08edd8a73f1854436b23cf8b29873d2380e1ac8b44a0e8f3dac0b13d766"
+    ],
+    "sensors/lidar/315971048060182000.feather": [
+     1023442,
+     "acb517d7aaa062d198ec4b7b6836ae1f9e73eff6d341792bc17c41d8e9b5773c"
+    ],
+    "sensors/lidar/315971049559802000.feather": [
+     1011458,
+     "690a9064298468faa8b98ac182ad65c985e0962bf3938880c1c3951ca1c56c01"
+    ],
+    "sensors/lidar/315971051160274000.feather": [
+     1018626,
+     "19e3ef16f8bfa0f49e05f5fbe895c116ced8ff11adc915f1f95daac9aa38971c"
+    ],
+    "sensors/lidar/315971052659893000.feather": [
+     1020978,
+     "9e2288b13c0b1aac7960cb7f6de0c1e5835be2415b70f135a5724f0bdad942d2"
+    ],
+    "sensors/lidar/315971054259700000.feather": [
+     1014074,
+     "576333564cb52eccc5d71c6dcdd7b1bea676f740d7066722771965ca239e64b4"
+    ],
+    "sensors/lidar/315971055759983000.feather": [
+     1006610,
+     "59a4f3d98ca3f255530f8f331753a1f8467079484ad4608406f180ccefc0e191"
+    ],
+    "sensors/lidar/315971057359792000.feather": [
+     1018890,
+     "e858eaaf3f6f4883e33ba3b3cea32c0491213290add7be79dca9d7a23fee0af8"
+    ],
+    "sensors/lidar/315971058860074000.feather": [
+     1018842,
+     "1ce2fca44e6728e8ae4cec80f370bbd75e87cf65c351766d1903214bbd028289"
+    ]
+   }
+  },
+  "b5a7ff7e-d74a-3be6-b95d-3fc0042215f6": {
+   "frames": [
+    {
+     "lidar": 315977321959630000,
+     "camera": 315977321949927212,
+     "ok": true
+    },
+    {
+     "lidar": 315977323459905000,
+     "camera": 315977323449927223,
+     "ok": true
+    },
+    {
+     "lidar": 315977325059713000,
+     "camera": 315977325049927220,
+     "ok": true
+    },
+    {
+     "lidar": 315977326559996000,
+     "camera": 315977326549927218,
+     "ok": true
+    },
+    {
+     "lidar": 315977328159804000,
+     "camera": 315977328149927220,
+     "ok": true
+    },
+    {
+     "lidar": 315977329659425000,
+     "camera": 315977329649927210,
+     "ok": true
+    },
+    {
+     "lidar": 315977331259895000,
+     "camera": 315977331249927210,
+     "ok": true
+    },
+    {
+     "lidar": 315977332760179000,
+     "camera": 315977332749927222,
+     "ok": true
+    },
+    {
+     "lidar": 315977334359987000,
+     "camera": 315977334349927216,
+     "ok": true
+    },
+    {
+     "lidar": 315977335859607000,
+     "camera": 315977335849927209,
+     "ok": true
+    }
+   ],
+   "files": {
+    "annotations.feather": [
+     473938,
+     "318eab54c1d9ffaedeb05b84dbd7cbb7d8a6acebaab006af564a3bfbd71d6f03"
+    ],
+    "calibration/egovehicle_SE3_sensor.feather": [
+     4586,
+     "b7c2c1f33ae6b4538ffcca64bf51cf3d65087846e422de1b2f3e1aa387d4d018"
+    ],
+    "calibration/intrinsics.feather": [
+     5330,
+     "99c0d6d437070f0e9128d8c1e6bc94d2df044cb8665a9468b03f194434997c90"
+    ],
+    "city_SE3_egovehicle.feather": [
+     165154,
+     "218db21d82e6a7e95347ad7dd9df57de1bb4556e949a1c1c42609b11f84e4040"
+    ],
+    "sensors/cameras/ring_front_center/315977321949927212.jpg": [
+     308513,
+     "34e7d28384d912e3d9917c25640bb23e79f52c2a75496f98c75590a942678678"
+    ],
+    "sensors/cameras/ring_front_center/315977323449927223.jpg": [
+     306549,
+     "46beaf171e65534e7d4bfde4c5222ac4e0c6bebf62e414a51d27f4a40ad5b34f"
+    ],
+    "sensors/cameras/ring_front_center/315977325049927220.jpg": [
+     298559,
+     "e166797007b4eedd654bab8508f312c489261b08383a55ec1d202b6508917f6c"
+    ],
+    "sensors/cameras/ring_front_center/315977326549927218.jpg": [
+     301574,
+     "1aeb26e9179eae3e84317e352a03ef9efe68a7efed4bb5152da6c2a4a32e7d71"
+    ],
+    "sensors/cameras/ring_front_center/315977328149927220.jpg": [
+     296210,
+     "57c497d0b910643acf3a270cf4f346441119044d7d14ba104acd7774b7f8fc80"
+    ],
+    "sensors/cameras/ring_front_center/315977329649927210.jpg": [
+     302861,
+     "aa4ea32d527df3d10905a5aaf7b2e8a162c0e6de4d8fa94853fcc8dd4112d05d"
+    ],
+    "sensors/cameras/ring_front_center/315977331249927210.jpg": [
+     301231,
+     "7bc9993008f2f0ff77bc0b64fd8e0bb8c8f06deb9587371f771296214e999132"
+    ],
+    "sensors/cameras/ring_front_center/315977332749927222.jpg": [
+     300974,
+     "c1594fca0a266219c98ff65ad5c75126ecb5063fbe188c7b4d11396a3b3eb245"
+    ],
+    "sensors/cameras/ring_front_center/315977334349927216.jpg": [
+     290914,
+     "fed44de2dc4dfe99274f8c405ab3c38cfa6ea9f1b6a689a85b07fcf1ef2d36e8"
+    ],
+    "sensors/cameras/ring_front_center/315977335849927209.jpg": [
+     246076,
+     "31bb6016a58eb41e8e9923abb5e32d565960e742a22056767a83f759e5c8b085"
+    ],
+    "sensors/lidar/315977321959630000.feather": [
+     938618,
+     "4e06c5d235816fc07166da4e40c2a40a943788719a804ec71efa49bca403b122"
+    ],
+    "sensors/lidar/315977323459905000.feather": [
+     939514,
+     "5632a875e332a617f4bb9780fab14a90c022d06a2129261d3fac248912d27b0e"
+    ],
+    "sensors/lidar/315977325059713000.feather": [
+     936986,
+     "bd5afb56dee9b308d6fa7c96f9f7ddcfb82b28f6e5050b67456e19fb541628fa"
+    ],
+    "sensors/lidar/315977326559996000.feather": [
+     932690,
+     "91917f8abdfa881ed5790f315b1460d3714132fd5c8bb87de1171fbed47522d0"
+    ],
+    "sensors/lidar/315977328159804000.feather": [
+     912210,
+     "d3a7e21d9f6ec01d520c9a868c34f2d151e7159d25593421d202178bb41f7f67"
+    ],
+    "sensors/lidar/315977329659425000.feather": [
+     909378,
+     "2ffaba09ce3417e975b5f1e16ffa2706ca4c4a848d4fb2bd6ae86de81df59122"
+    ],
+    "sensors/lidar/315977331259895000.feather": [
+     906114,
+     "1428d0d13f2361e8ad1df462e415e96ed826707c384c817a10809b3bac09ccb1"
+    ],
+    "sensors/lidar/315977332760179000.feather": [
+     907594,
+     "3f48d4466c6b530efcb7a950a2fd970f6acf17e71573e3cfb733e67ee96aa366"
+    ],
+    "sensors/lidar/315977334359987000.feather": [
+     909722,
+     "e3be82f5d88894fa8d265551960eb57e0cd2d728644ab78d2de7d460c1a4b2d4"
+    ],
+    "sensors/lidar/315977335859607000.feather": [
+     917394,
+     "de472e1ae285a06cec9a9e61dd1d2a004a6bc32022a177e249ba9da569aced45"
+    ]
+   }
+  },
+  "d46ff5df-95e8-32da-a0d7-87f7b976a959": {
+   "frames": [
+    {
+     "lidar": 315971483559971000,
+     "camera": 315971483549927209,
+     "ok": true
+    },
+    {
+     "lidar": 315971485059611000,
+     "camera": 315971485049927217,
+     "ok": true
+    },
+    {
+     "lidar": 315971486660106000,
+     "camera": 315971486649927215,
+     "ok": true
+    },
+    {
+     "lidar": 315971488159746000,
+     "camera": 315971488149927219,
+     "ok": true
+    },
+    {
+     "lidar": 315971489759577000,
+     "camera": 315971489749927215,
+     "ok": true
+    },
+    {
+     "lidar": 315971491259880000,
+     "camera": 315971491249927219,
+     "ok": true
+    },
+    {
+     "lidar": 315971492859711000,
+     "camera": 315971492849927209,
+     "ok": true
+    },
+    {
+     "lidar": 315971494360014000,
+     "camera": 315971494349927217,
+     "ok": true
+    },
+    {
+     "lidar": 315971495959846000,
+     "camera": 315971495949927217,
+     "ok": true
+    },
+    {
+     "lidar": 315971497460150000,
+     "camera": 315971497449927221,
+     "ok": true
+    }
+   ],
+   "files": {
+    "annotations.feather": [
+     915634,
+     "5117e6cf2bf5bbd331e7c4ec9d3943b117bee4bcbeb317d09f6f6f41053773d0"
+    ],
+    "calibration/egovehicle_SE3_sensor.feather": [
+     4586,
+     "601c92fff81fca846b837dfee557e5b9a8ed81ebd2244f5fad31239a8737e368"
+    ],
+    "calibration/intrinsics.feather": [
+     5330,
+     "c37f626c1169110ca07c726884b7378af00123ecce3e4328c72beb4c7f259237"
+    ],
+    "city_SE3_egovehicle.feather": [
+     160658,
+     "93228e0479fee02a356590318c0091c6b9b96ec7823ddfe7aa213ebfa7219b3c"
+    ],
+    "sensors/cameras/ring_front_center/315971483549927209.jpg": [
+     302011,
+     "f2254e048aec847a39310f5bc117ef488ada535b6d0408014a448e4cf8be86e9"
+    ],
+    "sensors/cameras/ring_front_center/315971485049927217.jpg": [
+     300364,
+     "e1efafdba69c5be46e54bea189a41411b9f40f94592bc343752a17d9bfae367a"
+    ],
+    "sensors/cameras/ring_front_center/315971486649927215.jpg": [
+     286208,
+     "678e2f62a3dd34b7dec4bb992fb34ebbe614233620f2e08b02a1d9c3add5b054"
+    ],
+    "sensors/cameras/ring_front_center/315971488149927219.jpg": [
+     294447,
+     "00dd19ef082c41f25371b97a3ffd2af4680a10eb9604ebe9d43358ae4325d2dd"
+    ],
+    "sensors/cameras/ring_front_center/315971489749927215.jpg": [
+     287302,
+     "a949612c9c0c52fcda951dea5344ff996a6c02f73fa45e0c9a0e656cdeacca14"
+    ],
+    "sensors/cameras/ring_front_center/315971491249927219.jpg": [
+     284050,
+     "7ac9bef9782e6b535ea756d4596708e3c75f6f5b27dcde1c1a20d4adc5503d95"
+    ],
+    "sensors/cameras/ring_front_center/315971492849927209.jpg": [
+     289041,
+     "ed89906a879f9d8a9478bb712448bdd94a68ae4d3b5e0a0623bc50ad0fcf441f"
+    ],
+    "sensors/cameras/ring_front_center/315971494349927217.jpg": [
+     288387,
+     "ecd1b3025626ce342f4fb49e5f2e4054bd4b980e4e52d98b544ee3b9cb80a51a"
+    ],
+    "sensors/cameras/ring_front_center/315971495949927217.jpg": [
+     288708,
+     "0b4db269966240109d7d859490934af7e65b99bc3d1587d4bd98ece6393d855c"
+    ],
+    "sensors/cameras/ring_front_center/315971497449927221.jpg": [
+     288624,
+     "17554dc94a4001ed58f117b243275ddc1786f339962cfd3685a71b8482e75937"
+    ],
+    "sensors/lidar/315971483559971000.feather": [
+     1020330,
+     "69f22ca9f50d4b1dde7c841fe2f80fabeba296d5e562b802092121307faaad03"
+    ],
+    "sensors/lidar/315971485059611000.feather": [
+     1019034,
+     "57e94c24fd79070a7f8ff5868452a7af1c57dfe3c957c6ef881d8644ce4ea009"
+    ],
+    "sensors/lidar/315971486660106000.feather": [
+     1008490,
+     "f703c00a7c2a52afb961b8e076396de75c027d677a25e73cf46004e9cc36879c"
+    ],
+    "sensors/lidar/315971488159746000.feather": [
+     1017138,
+     "cf822eec5e866bfee25238191c16207e0b21613c831b67aec6c4b3c8ebcda80c"
+    ],
+    "sensors/lidar/315971489759577000.feather": [
+     1005034,
+     "bf539303b931af8d376c8f6da8971eacc226bd068e509a4d692696891ee9e283"
+    ],
+    "sensors/lidar/315971491259880000.feather": [
+     1014986,
+     "0330bf931997aa7077d75ae49d8d628b33cca9cb5d0782c51caf029e0741994b"
+    ],
+    "sensors/lidar/315971492859711000.feather": [
+     1013218,
+     "355cff4e7f1a602d6b145818d3d1b741bb3043d1a13056108f86179712d94db7"
+    ],
+    "sensors/lidar/315971494360014000.feather": [
+     1018546,
+     "eb75e2a4258b58c757e4e365317d75b42b6fdb751cd597f5302ab92f4a51fc55"
+    ],
+    "sensors/lidar/315971495959846000.feather": [
+     1017282,
+     "624f69f5284a8570001196dba6c70a7d2f2d16f746fc8d8d94ba02f0aebdebf4"
+    ],
+    "sensors/lidar/315971497460150000.feather": [
+     1014930,
+     "931b1aeb65143edf2678259f968e236d8232fa4bc36031a0f90cdab6b84a8364"
+    ]
+   }
+  },
+  "da036982-92bf-36a8-b880-4ccf4e20b74e": {
+   "frames": [
+    {
+     "lidar": 315976661159818000,
+     "camera": 315976661149927213,
+     "ok": true
+    },
+    {
+     "lidar": 315976662660103000,
+     "camera": 315976662649927213,
+     "ok": true
+    },
+    {
+     "lidar": 315976664259916000,
+     "camera": 315976664249927214,
+     "ok": true
+    },
+    {
+     "lidar": 315976665859733000,
+     "camera": 315976665849927217,
+     "ok": true
+    },
+    {
+     "lidar": 315976667360013000,
+     "camera": 315976667349927218,
+     "ok": true
+    },
+    {
+     "lidar": 315976668960495000,
+     "camera": 315976668949927214,
+     "ok": true
+    },
+    {
+     "lidar": 315976670460111000,
+     "camera": 315976670449927210,
+     "ok": true
+    },
+    {
+     "lidar": 315976672059924000,
+     "camera": 315976672049927222,
+     "ok": true
+    },
+    {
+     "lidar": 315976673659741000,
+     "camera": 315976673649927210,
+     "ok": true
+    },
+    {
+     "lidar": 315976675160686000,
+     "camera": 315976675149927214,
+     "ok": true
+    }
+   ],
+   "files": {
+    "annotations.feather": [
+     812066,
+     "5a7d45003d495964b949efa7a6e879af17afb4606cfb64e5eea04cafd1f99625"
+    ],
+    "calibration/egovehicle_SE3_sensor.feather": [
+     4586,
+     "7b6ed91af73c11caa009df30af361c03ad4d19bca28f2ba0ec0c55159af32d49"
+    ],
+    "calibration/intrinsics.feather": [
+     5330,
+     "43e8c323e4f88606d2d359991e82e5309af58591430092fb539374a08c59b26e"
+    ],
+    "city_SE3_egovehicle.feather": [
+     167098,
+     "f923f4ce928e2fec5fda75738cd8118a19820662b5ef4559a1fc89d534b2cdf3"
+    ],
+    "sensors/cameras/ring_front_center/315976661149927213.jpg": [
+     311149,
+     "5d03bb696c3b988ca88e3201246864f757a6239d173124bd9b1872b0e6a38ae6"
+    ],
+    "sensors/cameras/ring_front_center/315976662649927213.jpg": [
+     303041,
+     "c77725033b145d8ee74a28b31b3513f38ce2d80d2816827d2dfc8bcfb7737157"
+    ],
+    "sensors/cameras/ring_front_center/315976664249927214.jpg": [
+     323672,
+     "fb87c2ec34baffc622187601325776fcf83629f41a551857ace6bb806fb8ebde"
+    ],
+    "sensors/cameras/ring_front_center/315976665849927217.jpg": [
+     295875,
+     "d2240bcd67e19298d941ca76a78c9251a412f48839552a826f804ce04884ad0f"
+    ],
+    "sensors/cameras/ring_front_center/315976667349927218.jpg": [
+     274101,
+     "aeec271b7ca65816be1d11405e17c32334c0a2a8ac4093c9c4d09967c59789f4"
+    ],
+    "sensors/cameras/ring_front_center/315976668949927214.jpg": [
+     298664,
+     "baa8751d46e5f4caf4ce6b6b8a1b1b4d53a8ce06872fede150203bd55606a6c3"
+    ],
+    "sensors/cameras/ring_front_center/315976670449927210.jpg": [
+     298927,
+     "bf59e88746f1935edaffddaa973a74546f104432103cdce700d304393831fffb"
+    ],
+    "sensors/cameras/ring_front_center/315976672049927222.jpg": [
+     300915,
+     "028dc7cb635adb1234b217fa3c1a949503bbb081f7aebe6befe952068e9ffd99"
+    ],
+    "sensors/cameras/ring_front_center/315976673649927210.jpg": [
+     338101,
+     "8e277f823e1458835323ea1f34b905866aebfc3540a73ad8c77b28b5c975ce31"
+    ],
+    "sensors/cameras/ring_front_center/315976675149927214.jpg": [
+     311919,
+     "b2de14ecaf9cf0a154f7d5fce78fb28726c048c5694c554191286035cae4ed5d"
+    ],
+    "sensors/lidar/315976661159818000.feather": [
+     1019130,
+     "3f99bde5b558f173f52a08388fa4b9abe61f7aa08f67a949ffb0eeb67f7b3859"
+    ],
+    "sensors/lidar/315976662660103000.feather": [
+     1011610,
+     "56715dc8b1a0fde57cd9c0fca9e5607eff3b993e2bd3dd8814498b975cfeedbe"
+    ],
+    "sensors/lidar/315976664259916000.feather": [
+     1009706,
+     "47aed8916214fa5c9bf5678319b4c547d3a385380c9b6d3db7a1de2250d6d7b0"
+    ],
+    "sensors/lidar/315976665859733000.feather": [
+     1005722,
+     "808f1924ba543e25e3079fea6bcb8d63c00f55b60edb2150622f327555dea0d2"
+    ],
+    "sensors/lidar/315976667360013000.feather": [
+     1004282,
+     "b6b2db27c62e3bb59247362cadb8722e950d81fb1de591e380cabb9c3a4c18d4"
+    ],
+    "sensors/lidar/315976668960495000.feather": [
+     992698,
+     "1500b8f209ea6922639986dcadba2cbb1a38aca436499a0123a8320778197900"
+    ],
+    "sensors/lidar/315976670460111000.feather": [
+     993338,
+     "57b9bd17b84f0759e71e322d9a55a8de267e7f1bbb3c2c2bdfe749ddc8405f82"
+    ],
+    "sensors/lidar/315976672059924000.feather": [
+     982186,
+     "720bdc4a2e52ea3524f0848994cad2a7382217fdcd86a9d3c11146f69ab85ff2"
+    ],
+    "sensors/lidar/315976673659741000.feather": [
+     995586,
+     "a325511e7957ca2733fe951e0c608127ec20d43b26e3fef65d383300202e044b"
+    ],
+    "sensors/lidar/315976675160686000.feather": [
+     984714,
+     "8f8fd952e0d786969881c82cfdfb708e14462352f999e5bfdd6701a954523946"
+    ]
+   }
+  },
+  "dafe14f5-825c-4e7a-9009-6dfdfdd5b030": {
+   "frames": [
+    {
+     "lidar": 315977626659975000,
+     "camera": 315977626649927217,
+     "ok": true
+    },
+    {
+     "lidar": 315977628259769000,
+     "camera": 315977628249927223,
+     "ok": true
+    },
+    {
+     "lidar": 315977629760045000,
+     "camera": 315977629749927215,
+     "ok": true
+    },
+    {
+     "lidar": 315977631359838000,
+     "camera": 315977631349927213,
+     "ok": true
+    },
+    {
+     "lidar": 315977632959646000,
+     "camera": 315977632949927221,
+     "ok": true
+    },
+    {
+     "lidar": 315977634459908000,
+     "camera": 315977634449927217,
+     "ok": true
+    },
+    {
+     "lidar": 315977636059700000,
+     "camera": 315977636049927219,
+     "ok": true
+    },
+    {
+     "lidar": 315977637660174000,
+     "camera": 315977637649927215,
+     "ok": true
+    },
+    {
+     "lidar": 315977639159770000,
+     "camera": 315977639149927215,
+     "ok": true
+    },
+    {
+     "lidar": 315977640759579000,
+     "camera": 315977640749927219,
+     "ok": true
+    }
+   ],
+   "files": {
+    "annotations.feather": [
+     450218,
+     "c7910759f15f18a5e5d7bf726a7b512b1eef2d827e5de94c6865d78fd3fd5057"
+    ],
+    "calibration/egovehicle_SE3_sensor.feather": [
+     4442,
+     "2c62567a7bbf4dbe8bc3a4c3e5e2d05d45f7edc18d12b56b44a2a7678cd6efae"
+    ],
+    "calibration/intrinsics.feather": [
+     5330,
+     "7d6b27f2e2adc3229524114e0f87e415986335438223ceef45e01933e5efe0ab"
+    ],
+    "city_SE3_egovehicle.feather": [
+     166370,
+     "ddcb7b8d8e539aad5c952ca6e1a76a399a7b64d6aea35c98743e26ba0ef0520e"
+    ],
+    "sensors/cameras/ring_front_center/315977626649927217.jpg": [
+     224576,
+     "c5998b62238ef6acc38dc8f2e5e5b3e41baf7a5761116e18f3fcc18213db61e4"
+    ],
+    "sensors/cameras/ring_front_center/315977628249927223.jpg": [
+     225251,
+     "9ee33e93a3bd24b634d83b5f57fc49ff5d558fb2283458a892844a1512d2ab66"
+    ],
+    "sensors/cameras/ring_front_center/315977629749927215.jpg": [
+     211336,
+     "944e99b73d16acc3fff05058f361be0e4550027ee39db47cda24a288915268d6"
+    ],
+    "sensors/cameras/ring_front_center/315977631349927213.jpg": [
+     209206,
+     "5cb8e644842a8554af939a49972946fe1d65bdb31f4d65f9c454bf6d7cd2b6f5"
+    ],
+    "sensors/cameras/ring_front_center/315977632949927221.jpg": [
+     212077,
+     "1b19bc5c7b231f90c48c8515e08165b34ca4145c9be1f0254989e9d4f0cdad35"
+    ],
+    "sensors/cameras/ring_front_center/315977634449927217.jpg": [
+     226104,
+     "dcd0a8aa42918c1f88ed93a974168ad23d183b95b82dcbfe3381d17eee09feb6"
+    ],
+    "sensors/cameras/ring_front_center/315977636049927219.jpg": [
+     232809,
+     "b814f3ca937dd9c17d5b55b40ba82bd14e4792fa482aba1dd2b0bda20ae98908"
+    ],
+    "sensors/cameras/ring_front_center/315977637649927215.jpg": [
+     232771,
+     "e5d58021ce892cabd0da9a39c010fbb59c8c4fd13795d48a1f034319d000e1ad"
+    ],
+    "sensors/cameras/ring_front_center/315977639149927215.jpg": [
+     238811,
+     "0d21da6a882857fc3ee3740b9372e8c9019d717155f4b79d457211836b3745dd"
+    ],
+    "sensors/cameras/ring_front_center/315977640749927219.jpg": [
+     233360,
+     "97533f4c08d0e1c108e0d0af89651db88b14b65980a46c4130aa2b040b6a3b6a"
+    ],
+    "sensors/lidar/315977626659975000.feather": [
+     1007666,
+     "219a75ef0dbe2fcf19429c8cb3ea9e488438d6e299e1727dd3cf1166744daeda"
+    ],
+    "sensors/lidar/315977628259769000.feather": [
+     1000106,
+     "16ca4b0e57e1512a3df90b438914d47f8477b50a5a48a85bb088edf76e676026"
+    ],
+    "sensors/lidar/315977629760045000.feather": [
+     1027298,
+     "47a6f0a4a9941b9059369104e219afa8b8b4cc8a0e74ee8ab978501b5049cca5"
+    ],
+    "sensors/lidar/315977631359838000.feather": [
+     1031370,
+     "c465226801a6290600a29298f2710f72a1544cef152ed1102d64cf5ee1700fb3"
+    ],
+    "sensors/lidar/315977632959646000.feather": [
+     1027986,
+     "a552413e1d9a3d8dc6a38fba7abd31e42ff417652a5c4da55db56f4c7fbc4e43"
+    ],
+    "sensors/lidar/315977634459908000.feather": [
+     1006130,
+     "43167e4ed6a5c4ce343db61498eef8d9762576933cd63f9f8487431b7b56fb6c"
+    ],
+    "sensors/lidar/315977636059700000.feather": [
+     988490,
+     "efcf97c5e17a0271c1e82a8f662e57026a8ded3aeb3c8e26d908f53c8cc2802e"
+    ],
+    "sensors/lidar/315977637660174000.feather": [
+     985634,
+     "cdb77f96de584c779d1147ff627a431c055f8a462d3c84b4c98365e406d32ee9"
+    ],
+    "sensors/lidar/315977639159770000.feather": [
+     970698,
+     "453393e82b424c8bea3ed7327847b44d7bd4f3e36beda53beef2a8c041170826"
+    ],
+    "sensors/lidar/315977640759579000.feather": [
+     953330,
+     "9a255c4c7830e094f32152b7ad4eab019bf0d6a08ae825c1a7647ddeca972c30"
+    ]
+   }
+  },
+  "f1275002-842e-3571-8f7d-05816bc7cf56": {
+   "frames": [
+    {
+     "lidar": 315977574859825000,
+     "camera": 315977574849927223,
+     "ok": true
+    },
+    {
+     "lidar": 315977576360096000,
+     "camera": 315977576349927219,
+     "ok": true
+    },
+    {
+     "lidar": 315977577959910000,
+     "camera": 315977577949927213,
+     "ok": true
+    },
+    {
+     "lidar": 315977579459519000,
+     "camera": 315977579449927209,
+     "ok": true
+    },
+    {
+     "lidar": 315977581059986000,
+     "camera": 315977581049927211,
+     "ok": true
+    },
+    {
+     "lidar": 315977582560268000,
+     "camera": 315977582549927223,
+     "ok": true
+    },
+    {
+     "lidar": 315977584160072000,
+     "camera": 315977584149927208,
+     "ok": true
+    },
+    {
+     "lidar": 315977585659690000,
+     "camera": 315977585649927222,
+     "ok": true
+    },
+    {
+     "lidar": 315977587260158000,
+     "camera": 315977587249927214,
+     "ok": true
+    },
+    {
+     "lidar": 315977588759777000,
+     "camera": 315977588749927220,
+     "ok": true
+    }
+   ],
+   "files": {
+    "annotations.feather": [
+     769842,
+     "87618ab5a3faa8146a148e1deca44501ad27792580d3def19b4005e5eb20b514"
+    ],
+    "calibration/egovehicle_SE3_sensor.feather": [
+     4586,
+     "acffcf9f7269f7a198c704e2b8eca3868c549991e4a99012f46e788266836457"
+    ],
+    "calibration/intrinsics.feather": [
+     5330,
+     "b8f6ac7b73c3851e3ce0e4e6ba6f5584ed50dad4ea7b4364cfd1bb7b9c82c82e"
+    ],
+    "city_SE3_egovehicle.feather": [
+     168394,
+     "3a7e8aaa3d0d75fa4589e18d34823ccfd514d81bfce4260befc5c24035339bcc"
+    ],
+    "sensors/cameras/ring_front_center/315977574849927223.jpg": [
+     291486,
+     "801e2b35039e72c610a87e4bdceeb893a32b51c74257b13fc6e9112cccd1f701"
+    ],
+    "sensors/cameras/ring_front_center/315977576349927219.jpg": [
+     309047,
+     "18e8365c6b58b21dc36719fc5cbb79f2ef47ed705ac3cf51063d868154f7ae78"
+    ],
+    "sensors/cameras/ring_front_center/315977577949927213.jpg": [
+     304218,
+     "53ab480d72914aed520f1f2f50837246bd9f954c8941a5a3c265b7017c7ad9c1"
+    ],
+    "sensors/cameras/ring_front_center/315977579449927209.jpg": [
+     307876,
+     "78f7d64abb25d1ada1492145471999b043b3a49d8c5cce5cc823f81e9994d88f"
+    ],
+    "sensors/cameras/ring_front_center/315977581049927211.jpg": [
+     313207,
+     "ed1d67ff8c6077b34404833d69e184d2358788e3f4267c46ef5a31f27c4b9542"
+    ],
+    "sensors/cameras/ring_front_center/315977582549927223.jpg": [
+     325385,
+     "63536e3165297510e2289922488f23e63cb33a197139f7f52b5f5d6e237afb65"
+    ],
+    "sensors/cameras/ring_front_center/315977584149927208.jpg": [
+     318972,
+     "e55ec027de544caa6ec45835f3e8f0cdf37a49f6aa3369a4c1fa97492969cfca"
+    ],
+    "sensors/cameras/ring_front_center/315977585649927222.jpg": [
+     317370,
+     "44eddde4f858bf4f2980494274da872c98c9ab54b807c2732fe0b0c1d11b5d70"
+    ],
+    "sensors/cameras/ring_front_center/315977587249927214.jpg": [
+     305507,
+     "575106070517a59b6644a812ab75b91caa56a472a79b72f94180ec5cf22dd34e"
+    ],
+    "sensors/cameras/ring_front_center/315977588749927220.jpg": [
+     303985,
+     "7022b50bd4a8a65563c7c9cad181c0863cda1e7808545032ce3f25e2352fc69e"
+    ],
+    "sensors/lidar/315977574859825000.feather": [
+     1004698,
+     "6284c515bacb8d6904f9f98e579a5eaa71d9e39e304ac12de61ea3044f7b3736"
+    ],
+    "sensors/lidar/315977576360096000.feather": [
+     1009010,
+     "8bdc0c3cdeb0b859e851047c7ccb372e31d871a87f553a25aeb3b77274ce4525"
+    ],
+    "sensors/lidar/315977577959910000.feather": [
+     1007970,
+     "f83ea39af51d1ee0153d5ff7713c31a6d309c6c82e21aa7a9f50aae06c717b2a"
+    ],
+    "sensors/lidar/315977579459519000.feather": [
+     976306,
+     "475394764f70f1bebd2a75617df1f475908e1dc639ac3b6d2d2cdbf70e05459e"
+    ],
+    "sensors/lidar/315977581059986000.feather": [
+     960858,
+     "bcfca886c691935bdccad1db56d899348a850d9acb0cfd61e083eb615b6a601c"
+    ],
+    "sensors/lidar/315977582560268000.feather": [
+     978554,
+     "b904e97f552d3b5ba44d2193f2146088e3415db428cdbd75d75796d389632ae0"
+    ],
+    "sensors/lidar/315977584160072000.feather": [
+     978762,
+     "28ce5a31000c415e7977e727bbc949436a540155d617b4ad69fc98cbc833685d"
+    ],
+    "sensors/lidar/315977585659690000.feather": [
+     981906,
+     "e964797936166a4a52508737b21c903d7ae84e6e43c03c0279f97b09f6f61b71"
+    ],
+    "sensors/lidar/315977587260158000.feather": [
+     988610,
+     "4d7946ed0b94f25378d10296af3ed89bd0c06f2f64cc978e38da3e31d9ff4811"
+    ],
+    "sensors/lidar/315977588759777000.feather": [
+     989506,
+     "5b475f55f53832711e71531effe2f867d285d0a344a0a4b052fc6f78dea2591f"
+    ]
+   }
+  },
+  "f2576c8a-da9b-450e-88cf-a70af1b0eadf": {
+   "frames": [
+    {
+     "lidar": 315980500359507000,
+     "camera": 315980500349927212,
+     "ok": true
+    },
+    {
+     "lidar": 315980501959979000,
+     "camera": 315980501949927221,
+     "ok": true
+    },
+    {
+     "lidar": 315980503459578000,
+     "camera": 315980503449927217,
+     "ok": true
+    },
+    {
+     "lidar": 315980505060037000,
+     "camera": 315980505049927219,
+     "ok": true
+    },
+    {
+     "lidar": 315980506659847000,
+     "camera": 315980506649927221,
+     "ok": true
+    },
+    {
+     "lidar": 315980508159446000,
+     "camera": 315980508149927223,
+     "ok": true
+    },
+    {
+     "lidar": 315980509759918000,
+     "camera": 315980509749927221,
+     "ok": true
+    },
+    {
+     "lidar": 315980511359714000,
+     "camera": 315980511349927217,
+     "ok": true
+    },
+    {
+     "lidar": 315980512859990000,
+     "camera": 315980512849927217,
+     "ok": true
+    },
+    {
+     "lidar": 315980514459785000,
+     "camera": 315980514449927219,
+     "ok": true
+    }
+   ],
+   "files": {
+    "annotations.feather": [
+     1095818,
+     "eafe171342a2eb595563eae39a2171f8291cbf023187386e2f0e979f1fa5d6c5"
+    ],
+    "calibration/egovehicle_SE3_sensor.feather": [
+     4442,
+     "dff49cc0e64fc10bf8bea7610a456ebf2f6fdcbe35a92ece3a3d151ff05431b2"
+    ],
+    "calibration/intrinsics.feather": [
+     5330,
+     "caac65ca9e600c8489c8b6134aed665e76ec6a67d5ff53f9655d6f9102a92c30"
+    ],
+    "city_SE3_egovehicle.feather": [
+     167402,
+     "b2fefd11285cf55dd5225744fc3da672efe06571b2d8c6385d9b02852dc028a4"
+    ],
+    "sensors/cameras/ring_front_center/315980500349927212.jpg": [
+     311165,
+     "d8e54137cde2fa59f20032a17bc98c6db9734b141a9c1f7cb8535485181c21bd"
+    ],
+    "sensors/cameras/ring_front_center/315980501949927221.jpg": [
+     311978,
+     "ebb5000e04ec077e21796866f587b03fae5264098dad44e30799cf857a944bd4"
+    ],
+    "sensors/cameras/ring_front_center/315980503449927217.jpg": [
+     295206,
+     "f20ee971a8d3aa254029c87ce0728e00828a8b2a41e1a19745618648985eccd6"
+    ],
+    "sensors/cameras/ring_front_center/315980505049927219.jpg": [
+     321842,
+     "531154e158fe7b2211cedc216451024fde62bf9e1b33c751a032730086bd2f6a"
+    ],
+    "sensors/cameras/ring_front_center/315980506649927221.jpg": [
+     284911,
+     "c77f8e35f0fb50991a3954258436904ca572595066a4c00df0c0cda39bac0bf7"
+    ],
+    "sensors/cameras/ring_front_center/315980508149927223.jpg": [
+     309953,
+     "b987f33a2b15954387de220f59eff6d23b966136ebf35c0111eaced5045e1bab"
+    ],
+    "sensors/cameras/ring_front_center/315980509749927221.jpg": [
+     309412,
+     "e26959264abf4a7fe64a02470ef9ea7b2ea2d5c70751d39a6c3b0217060f757b"
+    ],
+    "sensors/cameras/ring_front_center/315980511349927217.jpg": [
+     301526,
+     "1c164281ff0f666654d6e116eaf3d709cf845ae302f31106d211584fbb8fab75"
+    ],
+    "sensors/cameras/ring_front_center/315980512849927217.jpg": [
+     284733,
+     "80b128180dce821fc57ab9c25d26ba1fac9107a8e6ad8f4050406e50a6691e1c"
+    ],
+    "sensors/cameras/ring_front_center/315980514449927219.jpg": [
+     265646,
+     "4b1f9f7ce3454f67aa699432484158936573de265b6974a963d496c3b1fb1319"
+    ],
+    "sensors/lidar/315980500359507000.feather": [
+     1009306,
+     "ae60e082aeab436f56b54454a56f496df612d9185784865627302f817739e84f"
+    ],
+    "sensors/lidar/315980501959979000.feather": [
+     1005738,
+     "b7aa7c369addfd6b16d8d1be939284084fede664a2df8b3bc8a9fb3b75cfa302"
+    ],
+    "sensors/lidar/315980503459578000.feather": [
+     1020786,
+     "504ae8cee15d049575dd99d7c033298ce1443d40a7a7836cb0a36ec62f9f1895"
+    ],
+    "sensors/lidar/315980505060037000.feather": [
+     1017290,
+     "d2edb4a3d3b175efbd148c0ee059554e415dfa3a7f7729793beeb1d49f999d02"
+    ],
+    "sensors/lidar/315980506659847000.feather": [
+     1031730,
+     "3afa74ded525388ff6c9f5f0dff92441089e1b122379da321bb81a909fec6e9e"
+    ],
+    "sensors/lidar/315980508159446000.feather": [
+     1028610,
+     "5be1251d24bd03eceae741ebd638337e23eb00ef0eb903bd8de9df04b959dd7c"
+    ],
+    "sensors/lidar/315980509759918000.feather": [
+     1021010,
+     "6ad058ce2a0c7d115a2d78043374c6c2d19c31733539cc2fbdabd2d7ab769d9c"
+    ],
+    "sensors/lidar/315980511359714000.feather": [
+     1019066,
+     "f6f4718d8ee3771c137f6c709872c94facbdde3906be4eb3d4e812b09426edd8"
+    ],
+    "sensors/lidar/315980512859990000.feather": [
+     1028530,
+     "337bc9507156d610ee3a653c60ae26bc6f0841016c2dc2baf9a37c3286b71f01"
+    ],
+    "sensors/lidar/315980514459785000.feather": [
+     1030402,
+     "a2a05a5d7463ea945ffc6d3b5fc3ca88512d9ded4f5dff0b04624e6be9cfe6c7"
+    ]
+   }
+  },
+  "fbd62533-2d32-3c95-8590-7fd81bd68c87": {
+   "frames": [
+    {
+     "lidar": 315978110359621000,
+     "camera": 315978110349927214,
+     "ok": true
+    },
+    {
+     "lidar": 315978111859898000,
+     "camera": 315978111849927213,
+     "ok": true
+    },
+    {
+     "lidar": 315978113459696000,
+     "camera": 315978113449927213,
+     "ok": true
+    },
+    {
+     "lidar": 315978114959973000,
+     "camera": 315978114949927215,
+     "ok": true
+    },
+    {
+     "lidar": 315978116559771000,
+     "camera": 315978116549927216,
+     "ok": true
+    },
+    {
+     "lidar": 315978118060035000,
+     "camera": 315978118049927215,
+     "ok": true
+    },
+    {
+     "lidar": 315978119659845000,
+     "camera": 315978119649927217,
+     "ok": true
+    },
+    {
+     "lidar": 315978121160110000,
+     "camera": 315978121149927219,
+     "ok": true
+    },
+    {
+     "lidar": 315978122759920000,
+     "camera": 315978122749927219,
+     "ok": true
+    },
+    {
+     "lidar": 315978124260186000,
+     "camera": 315978124249927210,
+     "ok": true
+    }
+   ],
+   "files": {
+    "annotations.feather": [
+     406578,
+     "afd34352a6041b33b9c7a8753b46baf8fef1b5b670fe271ce2d9595d27beed1f"
+    ],
+    "calibration/egovehicle_SE3_sensor.feather": [
+     4586,
+     "522313596a55017d8b85d6be3f8dfec6ef50a4ffac53006b92820d573c0c3514"
+    ],
+    "calibration/intrinsics.feather": [
+     5330,
+     "a0e055a1631bdf6162e57cf123b73634babef1a2569a7c158412273ae6f7db27"
+    ],
+    "city_SE3_egovehicle.feather": [
+     162946,
+     "0eeb5a0953cad796b6c339c50a19f7302f5322e80e0a90ce6016436525e51769"
+    ],
+    "sensors/cameras/ring_front_center/315978110349927214.jpg": [
+     384535,
+     "77f9794b45f2f0f26e42b5c44fe4731c95985fc3804b62a138b083c9638a46ea"
+    ],
+    "sensors/cameras/ring_front_center/315978111849927213.jpg": [
+     361601,
+     "bfbeb24deb7041ebe7ed79b67d190f23205e2a379d4346ddd28f4ea3d16cdd10"
+    ],
+    "sensors/cameras/ring_front_center/315978113449927213.jpg": [
+     336985,
+     "e1b7e2e606b75ba17e615644a2bb82a4a3422c7a75e4cb50cb1f8ac7968f4602"
+    ],
+    "sensors/cameras/ring_front_center/315978114949927215.jpg": [
+     320107,
+     "61434fc803ee2abf78555ad6eb551791f6cdaf1f9e7181800a6a375046218bdb"
+    ],
+    "sensors/cameras/ring_front_center/315978116549927216.jpg": [
+     300579,
+     "49f499297c26c13b2e9ba1e89891c30b5f9ef4123d9fcb11f5c37f9e1fc98eb3"
+    ],
+    "sensors/cameras/ring_front_center/315978118049927215.jpg": [
+     276746,
+     "28d68eadd1393226d099a10e8b3a8aed069fd43cffd78562dcaee83c415d80e1"
+    ],
+    "sensors/cameras/ring_front_center/315978119649927217.jpg": [
+     278384,
+     "885e348fd63f3936109ce598eeb4fc22cc183ea674e382c83d6ac73f965a6f63"
+    ],
+    "sensors/cameras/ring_front_center/315978121149927219.jpg": [
+     279126,
+     "6f643fcec2a14843d98db8d5fe0b808041c428fab4fd941f7a43b598161227ed"
+    ],
+    "sensors/cameras/ring_front_center/315978122749927219.jpg": [
+     278308,
+     "974d2c79ead4d0fc2012460b7df9f0ff8ef9d4e16cf0fb485021772e371c51ab"
+    ],
+    "sensors/cameras/ring_front_center/315978124249927210.jpg": [
+     279436,
+     "3c7270d8735d67e7a21344b89951222931f7c164498c3c3e433d28514010f4af"
+    ],
+    "sensors/lidar/315978110359621000.feather": [
+     1052466,
+     "a2fe17fbb652a9e9e958b4564227116fe12cba8e69aaf3176efd70cd896d6097"
+    ],
+    "sensors/lidar/315978111859898000.feather": [
+     1074034,
+     "3acddcbe18d2a30057ca29651f286fdadbd512c60562a2458007a69dbadd6e97"
+    ],
+    "sensors/lidar/315978113459696000.feather": [
+     1081850,
+     "0cbbb2a695f07f486fd92907dc3eb7f37852b14e771ce60b636856d21184fbe1"
+    ],
+    "sensors/lidar/315978114959973000.feather": [
+     1086490,
+     "e33786e9a2d32861c15db6da29f2a41f4b291336811264368905872006dd8b91"
+    ],
+    "sensors/lidar/315978116559771000.feather": [
+     1076778,
+     "cbd28b01681c1a862dd82c253c917e9587fadc42600e1d3dec5259599b4b48bd"
+    ],
+    "sensors/lidar/315978118060035000.feather": [
+     1072698,
+     "4ff5cf2957fe4a9643715d21b0f86e8f435cab6ca1872a6e1009d03ed402fd8b"
+    ],
+    "sensors/lidar/315978119659845000.feather": [
+     1075354,
+     "829042a11480a29e6c2b4d8ca45847ad45ab2b3e65a877de61091a13816009d8"
+    ],
+    "sensors/lidar/315978121160110000.feather": [
+     1072818,
+     "3f65294c63da2bef7dbfe2f2cf9a5199c1760c3860784efff4ecc83f4c760bfe"
+    ],
+    "sensors/lidar/315978122759920000.feather": [
+     1072178,
+     "700494ef1aca3aea607928409981263504da392724faa00a24fa5793559d40f0"
+    ],
+    "sensors/lidar/315978124260186000.feather": [
+     1073090,
+     "375078a03fd7a12d8bc2d0cdc422fcdd8cf2eecb8116323833a8e61a5307b098"
+    ]
+   }
+  }
+ }
+}

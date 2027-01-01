@@ -1,0 +1,68 @@
+{
+ "source": "Argoverse 2 Sensor",
+ "split": "pilot",
+ "partition": "train",
+ "logs": {
+  "00a6ffc1-6ce9-3bc3-a060-6006e9893a1a": {
+   "frames": [
+    {
+     "lidar": 315967377659736000,
+     "camera": 315967377649927218,
+     "ok": true
+    },
+    {
+     "lidar": 315967384660111000,
+     "camera": 315967384649927213,
+     "ok": true
+    },
+    {
+     "lidar": 315967391659823000,
+     "camera": 315967391649927221,
+     "ok": true
+    }
+   ],
+   "files": {
+    "annotations.feather": [
+     634026,
+     "61ed26923c1e58689f4dbf98ce2d6ecb7ca005108dea217bc1dfc87b44ccbb57"
+    ],
+    "calibration/egovehicle_SE3_sensor.feather": [
+     4586,
+     "6be6a4d9ba88f54d1d6d73d821d80bec8b4b651e2e92cee19de3353882b03dd7"
+    ],
+    "calibration/intrinsics.feather": [
+     5330,
+     "ca90e206cb655017d69e2a41f4d608deb0811c9813c0ee6abecb759f39104a16"
+    ],
+    "city_SE3_egovehicle.feather": [
+     167722,
+     "badece2eed2a71a6fad4c9ceba26efdf3eaa7f1399688c721932a1b3edcda3c2"
+    ],
+    "sensors/cameras/ring_front_center/315967377649927218.jpg": [
+     371902,
+     "3300eabe4d057f123b54b5b33676524f016b9193c54a550703e38d24e4335e30"
+    ],
+    "sensors/cameras/ring_front_center/315967384649927213.jpg": [
+     365368,
+     "bad07e7c352c747160ec6bb9e10cac666b57e00a516f7b0ce582188a50b30ff4"
+    ],
+    "sensors/cameras/ring_front_center/315967391649927221.jpg": [
+     342390,
+     "ffcd7baba56a278c723b7a53c108c784f772a080e059f752ccc8a6b66e047630"
+    ],
+    "sensors/lidar/315967377659736000.feather": [
+     1004386,
+     "c3894ecf4fefcc56770d32ae3f159d994dbcd1f806081407a259f2bd34b97dbc"
+    ],
+    "sensors/lidar/315967384660111000.feather": [
+     1009898,
+     "fd42d80883103509e3d74fe408038ff6270387aef73e1d537ffd604969bb5ff4"
+    ],
+    "sensors/lidar/315967391659823000.feather": [
+     1006866,
+     "f1ebfed223aeb28df3d55841c0389c45fb727bf18085a8748b8122135f36e42b"
+    ]
+   }
+  }
+ }
+}
