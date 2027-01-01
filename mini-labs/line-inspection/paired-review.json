@@ -1,0 +1,42 @@
+{
+  "ksdd": {
+    "17": {
+      "rescued": 3,
+      "new_miss": 2,
+      "avoided_fp": 0,
+      "new_fp": 0
+    },
+    "29": {
+      "rescued": 0,
+      "new_miss": 1,
+      "avoided_fp": 0,
+      "new_fp": 0
+    },
+    "43": {
+      "rescued": 3,
+      "new_miss": 3,
+      "avoided_fp": 0,
+      "new_fp": 0
+    }
+  },
+  "ksdd2": {
+    "17": {
+      "rescued": 4,
+      "new_miss": 1,
+      "avoided_fp": 6,
+      "new_fp": 35
+    },
+    "29": {
+      "rescued": 1,
+      "new_miss": 5,
+      "avoided_fp": 13,
+      "new_fp": 24
+    },
+    "43": {
+      "rescued": 2,
+      "new_miss": 2,
+      "avoided_fp": 9,
+      "new_fp": 23
+    }
+  }
+}

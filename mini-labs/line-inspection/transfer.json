@@ -1,0 +1,77 @@
+{
+  "status": "exploratory_after_test_review",
+  "source_cutoff": 10.147909164428711,
+  "adjusted_cutoff": -4.074991703033447,
+  "validation": {
+    "ap": 0.5245421870754016,
+    "source": {
+      "n": 460,
+      "tp": 0,
+      "fp": 0,
+      "fn": 61,
+      "tn": 399,
+      "cost": 305
+    },
+    "adjusted": {
+      "n": 460,
+      "tp": 37,
+      "fp": 41,
+      "fn": 24,
+      "tn": 358,
+      "cost": 161
+    },
+    "never": {
+      "n": 460,
+      "tp": 0,
+      "fp": 0,
+      "fn": 61,
+      "tn": 399,
+      "cost": 305
+    },
+    "always": {
+      "n": 460,
+      "tp": 61,
+      "fp": 399,
+      "fn": 0,
+      "tn": 0,
+      "cost": 399
+    },
+    "changed": 78
+  },
+  "test": {
+    "ap": 0.5775203731222057,
+    "source": {
+      "n": 1004,
+      "tp": 0,
+      "fp": 1,
+      "fn": 110,
+      "tn": 893,
+      "cost": 551
+    },
+    "adjusted": {
+      "n": 1004,
+      "tp": 70,
+      "fp": 112,
+      "fn": 40,
+      "tn": 782,
+      "cost": 312
+    },
+    "never": {
+      "n": 1004,
+      "tp": 0,
+      "fp": 0,
+      "fn": 110,
+      "tn": 894,
+      "cost": 550
+    },
+    "always": {
+      "n": 1004,
+      "tp": 110,
+      "fp": 894,
+      "fn": 0,
+      "tn": 0,
+      "cost": 894
+    },
+    "changed": 181
+  }
+}

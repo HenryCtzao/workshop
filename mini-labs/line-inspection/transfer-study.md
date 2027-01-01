@@ -1,0 +1,5 @@
+# Exploratory threshold transfer, 2027-01-01
+
+The primary experiment has already shown that the source threshold missed every KSDD2 test positive. This follow-up was designed after seeing that failure. Never amend the original performance table. No independent confirmation is implied.
+
+Keep the KSDD fold 0 seed 17 contrast checkpoint and the original KSDD2 test scores unchanged. Use one CPU thread on the original 460 KSDD2 validation images to pick one image cutoff with the original cost and tie rules. Do not fit any weights, change the pixel cutoff or search for an alternative cost. Save the selected cutoff before loading any test scores in this program. Then compare source, adjusted, always alarm and never alarm counts, number of changed decisions, image AP and cost. Ranking and segmentation do not change. Report the number of validation positives and validation selection cost. Distinguish correctability by threshold adjustment from discrimination. This is a diagnostic, not a production policy.
