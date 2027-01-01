@@ -154,7 +154,10 @@ if __name__ == '__main__':
     p.add_argument('--images', type=Path, default=Path('local/images'))
     p.add_argument('--out', type=Path, default=Path('results.json'))
     p.add_argument('--details', type=Path, default=Path('local/geometry.json'))
+    p.add_argument('--reference',action='store_true',help='Disable optimized OpenCV paths for the sensitivity check')
     args = p.parse_args()
+    if args.reference:
+        cv2.setUseOptimized(False)
     stats, local = experiment(args.images)
     write(args.out,stats)
     write(args.details,local,None)

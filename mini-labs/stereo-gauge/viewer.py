@@ -18,7 +18,8 @@ def build(folder=Path('local')):
             if any(model[k]!=value for k,value in gold.items()) or len(model['length'])!=93:
                 raise ValueError('Stale fold record')
     templ=Path(__file__).with_name('gauge.html.in').read_text('utf8')
-    data=dict(views=views,edges=edges().tolist(),quality=quality,sim=sim)
+    stability=json.loads(Path('stability.json').read_text('utf8'))
+    data=dict(views=views,edges=edges().tolist(),quality=quality,sim=sim,stability=stability)
     if templ.count('/*DATA*/null')!=1:
         raise ValueError('Expected one marker')
     packed=json.dumps(data,allow_nan=False,separators=(',',':')).replace('<',r'\u003c')

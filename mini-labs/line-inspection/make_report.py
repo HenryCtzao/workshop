@@ -34,11 +34,36 @@ def item(mask, score, threshold, peak, dice, pix):
 
 def cases(data, indices):
     return {int(i):dict(name=str(data['name'][i]),fold=int(data['fold'][i]),
-                        gray=encode(data['x'][i]), truth=encode(data['y'][i],True),
+                        gray=None, truth=None,
                         area=int(data['y'][i].sum()), models={}) for i in indices}
 
 
-def development(folder,key,data,filename):
+def previews(rows, data, full=False):
+    """Keep every numerical decision. Illustrations are a deterministic subset."""
+    if not rows:
+        raise ValueError('Empty report')
+    # Maximal errors first. For correct calls, prefer the least decisive ones.
+    groups = {}
+    for i,row in rows.items():
+        positive = row['area'] > 0
+        for name,model in row['models'].items():
+            gap = model['score'] - model['threshold']
+            key = name, positive, gap >= 0
+            rank = (gap if positive else -gap, row['name'], i)
+            if key not in groups or rank < groups[key]:
+                groups[key] = rank
+    keep = set(rows) if full else {rank[-1] for rank in groups.values()}
+    for i,row in rows.items():
+        if i in keep:
+            row['gray'] = encode(data['x'][i])
+            row['truth'] = encode(data['y'][i],True)
+        else:
+            for model in row['models'].values():
+                model.pop('mask')
+    return list(rows.values())
+
+
+def development(folder,key,data,filename,full=False):
     # Validation uses the actual ORT application path. No held-out results are read.
     sess,cfg = read_model(folder/'deploy'/(filename+'.onnx'))
     ix = partitions(data,key,0)[1]
@@ -50,10 +75,10 @@ def development(folder,key,data,filename):
         dice = dice_by_image(mask[None],data['y'][i:i+1])[0]
         row['fold'] = 0
         row['models']['contrast'] = item(mask,r['score'],cfg['cutoff'],logits.argmax(),dice,0.)
-    return list(rows.values())
+    return previews(rows,data,full)
 
 
-def heldout(folder,key,data):
+def heldout(folder,key,data,full=False):
     ids = np.arange(len(data['x'])) if key=='ksdd' else partitions(data,key,0)[2]
     rows = cases(data,ids)
     methods = ['contrast','gray','residual']
@@ -77,10 +102,10 @@ def heldout(folder,key,data):
                                              fields['peaks'][j],fields['dice'][j],fields['pixel_cutoff'])
     if not all(set(r['models'])==set(methods) for r in rows.values()):
         raise ValueError('Incomplete case table')
-    return list(rows.values())
+    return previews(rows,data,full)
 
 
-def build(folder,stage,out,summary_file):
+def build(folder,stage,out,summary_file,full=False):
     cv2.setNumThreads(1)
     template = Path(__file__).with_name('viewer.html.in').read_text(encoding='utf8')
     summary = json.loads(summary_file.read_text(encoding='utf8')) if stage=='test' else None
@@ -91,7 +116,7 @@ def build(folder,stage,out,summary_file):
         parity = json.loads((folder/'deploy'/(model+'-parity.json')).read_text(encoding='utf8'))
         if parity['model']!=model:
             raise ValueError('Unexpected model identity')
-        rows = development(folder,key,d,model) if stage=='validation' else heldout(folder,key,d)
+        rows = development(folder,key,d,model,full) if stage=='validation' else heldout(folder,key,d,full)
         del d
         bundle['datasets'][key] = dict(rows=rows, deployment=parity)
         print(key,stage,len(rows),flush=True)
@@ -117,7 +142,8 @@ if __name__=='__main__':
     p.add_argument('folder',type=Path)
     p.add_argument('--stage',choices=('test','validation'),default='test')
     p.add_argument('--out',type=Path)
+    p.add_argument('--full',action='store_true',help='Embed every image and mask (large files)')
     p.add_argument('--summary',type=Path,default=Path('results.json'))
     args = p.parse_args()
     name = 'inspection.html' if args.stage=='test' else 'validation.html'
-    build(args.folder,args.stage,args.out or Path('local')/name,args.summary)
+    build(args.folder,args.stage,args.out or Path('local')/name,args.summary,args.full)

@@ -40,7 +40,9 @@ python report.py
 - 原图上的[温度缩放](https://proceedings.mlr.press/v70/guo17a.html)使 12 次负对数似然均降低，但只有 9 次降低了 15 箱 ECE。基础隔离组置信度达到 0.95 的原图只占 73.76%，这部分准确率为 99.56%。模拟模糊后覆盖率降至 43.00%。只报筛选后的准确率会隐藏大量被放弃的样本。
 - 模糊为缩放后施加 5×5、σ=1.2 的高斯核。它不涵盖真实恶劣天气、相机抖动与域偏移。实验不提供车辆控制或道路安全判断。
 
-[主结果](cnn-results.json) · [按类别和置信度分箱的汇总](cnn-results.slices.json) · [敏感性结果](sensitivity.json) · [补充诊断范围](exploratory.md)
+单独从头重训基础网络的种子 42 隔离组。相同环境和单线程设置下，12 个训练损失、校准温度、探测集全部输出和按参数名排序的模型张量 SHA-256 均与原运行一致。此项逐值验证只覆盖这一组，全部 12 组均单独复算过推理指标。跨硬件或依赖版本请按数值误差复核。
+
+[训练损失与模型指纹](training.json) · [主结果](cnn-results.json) · [按类别和置信度分箱的汇总](cnn-results.slices.json) · [敏感性结果](sensitivity.json) · [补充诊断范围](exploratory.md)
 
 ## 从官方压缩包重训
 
@@ -53,6 +55,7 @@ python prepare.py $work --stage train --download
 $env:GTSRB_CACHE = $work
 python -m unittest -v
 python sign_train.py $work --threads 1
+python fit_evidence.py $work --out "$work/retrained.json"
 python overlap.py $work --download
 python sign_eval.py $work
 python sensitivity.py $work

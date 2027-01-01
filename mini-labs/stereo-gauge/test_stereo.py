@@ -11,6 +11,29 @@ from simulation import PITCH, examples, ground_truth, describe
 from stereo import fit, measure, rectify, experiment
 
 
+class StabilityTests(unittest.TestCase):
+    def test_intervention_only_moves_one_corner(self):
+        from stability import shift,signature
+        src=[View(str(i),np.zeros((N,2)),np.ones((N,2)),(640,480)) for i in (1,9)]
+        original=signature(src)
+        changed=shift(src,1.12)
+        self.assertEqual(changed[1].left[27,0],1.12)
+        self.assertEqual(sum(int((x.left!=y.left).sum()) for x,y in zip(src,changed)),1)
+        self.assertEqual(original,signature(src))
+        self.assertNotEqual(original,signature(changed))
+        with self.assertRaises(ValueError):
+            shift(src[:1],0.)
+
+    def test_repeatability_record(self):
+        import json
+        data=json.loads(Path('stability.json').read_text('utf8'))
+        self.assertEqual(len(data['runs']),6)
+        for run in data['runs']:
+            v=run['values']
+            self.assertAlmostEqual(v['gap_pp'],v['standard5']-v['radial2'])
+        self.assertEqual([r['dx_px'] for r in data['intervention']],[-1.12,-.5,0.,.5,1.12])
+
+
 class Geometry(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

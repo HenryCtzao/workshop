@@ -48,6 +48,11 @@ tr.warn td:nth-child(2){color:var(--warm)}.scroll{overflow-x:auto}
 <article><h2>逐对留出验证</h2><p>各用其余 12 对照片标定，轮流对留出的 1 对做三角测量。</p>
 <table><thead><tr><th>畸变模型</th><th>训练 RMS</th><th>竖直差</th><th>边长误差</th></tr></thead><tbody id="folds"></tbody></table>
 <p class="note">表格先对每张图取中位数，再跨照片取中位数。训练 RMS 和极线竖直差单位均为像素，后者统一在 500 px 焦距下计算。</p>
+<details style="padding:11px 0"><summary style="cursor:pointer;font-weight:600">两个模型的先后顺序稳定吗？</summary>
+<p class="note">下表将各组按相同的留一法重新标定，列出边长相对误差的中位数。不同执行设置下两种模型的先后顺序曾发生变化。</p>
+<table><thead><tr><th>观测</th><th>双径向</th><th>五参数</th></tr></thead><tbody id="repeat"></tbody></table>
+<p class="note">每组复跑 3 个独立进程。参考组关闭了 OpenCV 的优化路径。这里只验证数值敏感性，不能据此断定某个硬件或算法导致差异。</p>
+</details>
 </article>
 <article><div class="row"><h2>每对照片的边长误差</h2><small id="scale"></small></div><div id="hist"></div><p id="worst"></p></article>
 </div>
@@ -103,6 +108,9 @@ for(let side of ['left','right'])$(side).onclick=e=>{
  if(r<best){best=r;index=k}});
  $('edge').value=index;draw()
 };
+$('repeat').innerHTML=[['本页',Object.fromEntries(Object.entries(D.quality.summary).map(([k,v])=>[k,v.median_edge_pct]))],
+ ...D.stability.runs.map((r,i)=>[(r.mode==='default'?'常规':'参考')+' '+(i%3+1),r.values])]
+ .map(([name,v])=>'<tr><td>'+name+'</td><td>'+f(v.radial2,4)+'%</td><td>'+f(v.standard5,4)+'%</td></tr>').join('');
 $('view').innerHTML=keys.map(k=>'<option value="'+k+'">'+fmt(k)+'</option>').join('');$('view').value=keys.includes('7')?'7':keys[0];
 $('edge').oninput=draw;$('lens').onchange=refresh;$('show').onchange=draw;$('view').onchange=pick;
 $('largest').onclick=()=>{const err=metric().length.map(v=>Math.abs(1-v));$('edge').value=err.indexOf(Math.max(...err));draw()};

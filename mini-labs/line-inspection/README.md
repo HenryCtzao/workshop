@@ -70,6 +70,8 @@ $env:INSPECTION_CACHE = (Resolve-Path $work).Path
 python -m pytest -q
 ~~~
 
+默认报告保留每一行的分数、冻结阈值、标注和预测像素数等数值。每个方法在命中、漏检、误报、正常四类中各选一张存在的样本，错误选择离阈值最远的，正确选择离阈值最近的。各方法取并集，便于在同一张图上对比。可取消“只列出附图样本”查看所有数值。命令增加 `--full` 会嵌入所有图片与掩膜，文件较大。
+
 运行后双击 `local/validation.html`。它根据验证图重新调用 ORT 并打包掩膜。用自己的测试图可执行 `python infer.py local/work/deploy/ksdd2-0-contrast-17.onnx example.png --mask local/predicted.png`。量化、算子审计、图改写和证据核对的命令会更新当前工作副本的汇总文件，建议在独立副本运行。
 
 完整学习实验用 24 次训练。重复执行 fit 时跳过配置一致的已完成实验。可用 `--rest-ms` 在每个更新后短暂让出资源。改变设备和依赖版本可能产生数值差异。

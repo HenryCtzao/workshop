@@ -15,6 +15,7 @@ header{background:#122d29;color:white}.wrap{max-width:1430px;padding:0 3.8%;marg
 .fighead{padding:11px 15px;gap:7px}.fighead button{font-size:12px;padding:5px 9px}.fighead strong{overflow-wrap:anywhere}.images{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px 12px 17px;background:#172724;min-height:250px}figure{text-align:center;color:#dce9e4;line-height:1.5}figcaption{font-size:12px;margin:0 0 8px}canvas{display:block;background:#344843;margin:auto;max-width:100%;width:clamp(106px,21vh,175px);height:auto;aspect-ratio:3/8;cursor:zoom-in}.dot{display:inline-block;width:7px;height:7px;margin:0 6px 1px 0;border-radius:100%}.gold{background:#ffbb61}.cyan{background:#44e5ed}.tools{padding:11px 15px;font-size:12px;justify-content:space-between}.tools label{display:flex;align-items:center;gap:4px}.details{display:flex;flex-direction:column;gap:10px}.decision{font-size:23px;line-height:1.5;font-weight:600}.line{height:1px;background:var(--border);margin:3px 0}.details .row{justify-content:space-between;font-size:13px;gap:7px}.details .num{font-weight:bold}.callout{background:#f0f5f1;border-radius:8px;padding:11px 13px;font-size:12px;color:#395a54;line-height:1.75}.note{font-size:12px;color:var(--muted);margin-top:12px}.empty{padding:42px 20px;text-align:center}.bench{display:grid;gap:12px}.bench p{margin:6px 0 2px;max-width:86ch}.bench .note{margin:10px 0}.table{overflow:auto;margin:14px -2px 5px}table{border-collapse:collapse;width:100%;text-align:right;white-space:nowrap}td,th{padding:10px 12px;border-bottom:1px solid #e5ebe6}th{color:var(--muted);font-size:12px;background:#f1f5f2}td:first-child,th:first-child{text-align:left}.bars{display:grid;grid-template-columns:110px 1fr 70px;gap:9px;align-items:center;margin-top:18px}.track{height:11px;background:#edf0ef;border-radius:2px;overflow:hidden}.fill{height:100%;background:#278978}.dual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}footer{padding:20px 0 26px;color:var(--muted);font-size:12px}details>summary{cursor:pointer;font-weight:600}
 @media(max-width:1100px){.grid{grid-template-columns:215px minmax(0,1fr)}.details{grid-column:span 2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 22px}.details .line{display:none}.details .callout,.details .sub{grid-column:1/-1}.details .row,.details .decision{align-self:center}.details .decision{font-size:18px}.metric{padding:10px 13px}}
 @media(max-width:750px){.wrap{padding:0 12px}.heading{padding:15px 0 9px}.pill{display:none}h1{font-size:20px}.bar{margin:11px 0;gap:8px}.bar .row{gap:6px}.bar select{max-width:100%;font-size:13px;padding:6px}.metrics{gap:4px}.metric{padding:8px 6px}.metric b{font-size:20px}.metric span{font-size:11px}.grid,.dual{grid-template-columns:minmax(0,1fr)}.left{order:3}.items{flex:auto;height:215px}.details{grid-column:1;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 12px}.pad{padding:14px}.details .row{font-size:12px}.fighead{padding:9px}.tools{padding:8px 10px;gap:8px}.images{gap:5px;padding:10px 7px 12px}.images canvas{width:100%}.fighead strong{font-size:12px}nav{gap:20px}nav button{font-size:13px}.bars{grid-template-columns:91px 1fr 62px;font-size:12px}.stage{font-size:11px}.es{font-size:10px}.badge{padding:2px 6px}}
+#subset{display:flex;align-items:center;gap:5px;margin:8px 0 1px;font-size:12px;cursor:pointer;color:var(--muted)}#subset input{width:auto;padding:0;margin:0}#subset[hidden],.tools[hidden]{display:none!important}.empty{max-width:100%;line-height:1.8;text-wrap:balance}.sample small{white-space:normal}
 </style>
 </head>
 <body>
@@ -26,7 +27,7 @@ header{background:#122d29;color:white}.wrap{max-width:1430px;padding:0 3.8%;marg
 <section id="review">
 <div id="metrics" class="metrics" aria-label="按核验结果筛选"></div>
 <div class="grid">
-<aside class="card left"><div class="queue"><div class="row spread"><h3>复核队列</h3><small id="found"></small></div><input id="query" type="search" placeholder="搜索图像编号" aria-label="搜索图像编号"></div>
+<aside class="card left"><div class="queue"><div class="row spread"><h3>复核队列</h3><small id="found"></small></div><input id="query" type="search" placeholder="搜索图像编号" aria-label="搜索图像编号"><label id="subset"><input type="checkbox" id="illustrated" checked>只列出附图样本</label></div>
 <div class="items"><div id="items"></div></div>
 <div class="pager"><button id="prev" title="上一张 ←">← 上一张</button><span class="mono" id="position"></span><button id="next" title="下一张 →">下一张 →</button></div></aside>
 <article class="card" id="stageCard">
@@ -63,6 +64,10 @@ let ds='ksdd2',method='contrast',status='all',tab='review',idx=0,version=0,all=[
 function clear(n){n.replaceChildren()}
 function init(){
  ds=$('dataset').value;
+ const n=data.datasets[ds].rows.filter(row=>!!row.gray).length;
+ const total=data.datasets[ds].rows.length;
+ $('illustrated').checked=n<total;
+ $('subset').hidden=n===total;
  let m=$('method');clear(m);
  const methods=Object.keys(data.datasets[ds].rows[0].models);
  if(!methods.includes(method))method='contrast';
@@ -72,6 +77,10 @@ function init(){
  $('stage').className='stage'+(val?'':' test');
  $('scope').textContent=val?'ONNX Runtime · 第 0 折 · 种子 17':(ds==='ksdd'?'三折去重 · 逐图展示':'官方测试集 · 逐图展示');
  $('caption').textContent=val?'本页用验证集检查部署和复核操作。模型选择与阈值确定均使用过这些图片，不据此推断泛化性能。':'逐图展示种子 17 的结果，规则法无随机种子。实验对照页汇总全部预设种子。图像得分取网格最高的 24 个值的平均值。';
+ if(n<total){
+  $('scope').textContent=$('scope').textContent.replace('逐图展示','冻结结果')+' · 附图 '+n+' / '+total;
+  $('caption').textContent+=' 统计和搜索覆盖全部记录。各模型每类结果选一张示例，错误时优先偏离阈值最远的样本，正确时优先最接近阈值的样本。取消勾选可查阅全部数值。';
+ }
  $('query').value='';status='all';mode='full';
  choose();comparison();deployment();
 }
@@ -95,13 +104,14 @@ function renderMetrics(){
 }
 function filter(){
  const q=$('query').value.trim().toLowerCase();
- shown=all.filter(e=>(status==='all'||e.type===status)&&e.r.name.toLowerCase().includes(q));
+ shown=all.filter(e=>(status==='all'||e.type===status)&&e.r.name.toLowerCase().includes(q)
+                      && (!$('illustrated').checked||!!q||!!e.r.gray));
  $('found').textContent=shown.length+' 张';idx=0;
  const list=$('items');clear(list);
  const fragment=document.createDocumentFragment();
  shown.forEach(({r,m,type},i)=>{
   let entry=node('button','','sample');entry.append(node('span',label[type],'badge '+type));
-  let title=node('span');title.append(node('strong',r.name.replace(/^(test|train)\//,'').replace(/\.(png|jpg)$/i,'')),node('small','S '+fix(m.score,3)+'  /  T '+fix(m.threshold,3)));entry.append(title);entry.onclick=()=>select(i);fragment.append(entry);
+  let title=node('span');title.append(node('strong',r.name.replace(/^(test|train)\//,'').replace(/\.(png|jpg)$/i,'')),node('small','S '+fix(m.score,3)+'  /  T '+fix(m.threshold,3)+(r.gray?'':' · 数值')));entry.append(title);entry.onclick=()=>select(i);fragment.append(entry);
  });list.append(fragment);list.parentNode.scrollTop=0;select(0);
 }
 function decode(src){
@@ -130,9 +140,11 @@ async function select(i){
  const list=$('items'), entry=list.children[i];list.querySelector('[aria-current]')?.removeAttribute('aria-current');
  $('prev').disabled=i===0;$('next').disabled=i>=shown.length-1;
  $('position').textContent=(shown.length?idx+1:0)+' / '+shown.length;
- $('images').hidden=!entry;$('empty').hidden=!!entry;
- $('stageCard').querySelector('.tools').hidden=!entry;
- $('reset').disabled=$('zoom').disabled=!entry;
+ const hasFrame=!!entry&&!!shown[i].r.gray;
+ $('images').hidden=!hasFrame;$('empty').hidden=hasFrame;
+ $('empty').textContent=entry?'此条保留了全部判定数值。请在复核队列选择附图样本查看像素，或用 --full 重新生成完整报告。':'没有符合条件的样本，请切换筛选条件。';
+ $('stageCard').querySelector('.tools').hidden=!hasFrame;
+ $('reset').disabled=$('zoom').disabled=!hasFrame;
  $('sample').textContent='';clear($('details'));
  if(!entry)return;
  entry.setAttribute('aria-current','true');
@@ -141,6 +153,7 @@ async function select(i){
  if(low>box.scrollTop+box.clientHeight)box.scrollTop=low-box.clientHeight;
  const e=shown[idx];$('sample').textContent=e.r.name+' · F'+e.r.fold;
  showDetails(e);
+ if(!hasFrame)return;
  for(const id of ['raw','actual','predicted'])$(id).getContext('2d').clearRect(0,0,144,384);
  const result=await Promise.all([decode(e.r.gray),decode(e.r.truth),decode(e.m.mask)]);
  if(ticket!==version)return;
@@ -238,6 +251,7 @@ for(const b of document.querySelectorAll('nav button'))b.onclick=()=>switchTab(b
 $('dataset').onchange=init;
 $('method').onchange=()=>{status='all';$('query').value='';choose()};
 $('query').oninput=filter;
+$('illustrated').onchange=()=>{$('query').value='';filter()};
 $('prev').onclick=()=>select(idx-1);$('next').onclick=()=>select(idx+1);
 $('zoom').onclick=()=>{mode='peak';focus=null;paint()};$('reset').onclick=()=>{mode='full';focus=null;paint()};
 $('overlap').onchange=paint;$('maskonly').onchange=paint;
